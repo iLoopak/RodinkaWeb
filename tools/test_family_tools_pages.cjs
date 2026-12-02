@@ -52,7 +52,7 @@ async function addPicture(page, editor, field = 'Vlastní fotka nebo obrázek (v
   await editor.getByText(filename, {exact: true}).waitFor();
 }
 
-async function saveExample(editor, filename) {
+async function saveExample(editor, filename, directory = examples) {
   const data = await editor.locator('.free-tool-preview').evaluate((preview) => {
     const sources = [...preview.querySelectorAll('canvas')];
     const card = document.createElement('canvas');
@@ -72,8 +72,8 @@ async function saveExample(editor, filename) {
     }
     return card.toDataURL('image/webp', 0.94).split(',')[1];
   });
-  await mkdir(examples, {recursive: true});
-  await writeFile(path.join(examples, filename), Buffer.from(data, 'base64'));
+  await mkdir(directory, {recursive: true});
+  await writeFile(path.join(directory, filename), Buffer.from(data, 'base64'));
 }
 
 async function assertLanguageMenu(page) {
@@ -203,15 +203,25 @@ async function verifyVouchers(page, url) {
   const editor = await openTool(page, url, 'rodinne-poukazky');
   const preview = editor.getByRole('img', {name: 'Tisková strana 1'});
   await preview.waitFor();
+  const frame = page.frames().find((candidate) => candidate.url().includes('/editors/vouchers/'));
+  const waitForChange = (initial) => frame.waitForFunction((previous) => {
+    const canvas = document.querySelector('.free-tool-preview canvas');
+    return canvas && canvas.toDataURL() !== previous;
+  }, initial);
+  const motif = editor.locator('details[open]').getByLabel('Vzhled poukázky');
+  for (const id of ['classic', 'ink', 'botanical']) {
+    const previous = await preview.evaluate((canvas) => canvas.toDataURL());
+    await motif.selectOption(id);
+    await waitForChange(previous);
+    if (id !== 'botanical' && process.env.RODINKA_REVIEW_DIR) {
+      await saveExample(editor, `voucher-${id}.webp`, process.env.RODINKA_REVIEW_DIR);
+    }
+  }
   const before = await preview.evaluate((canvas) => canvas.toDataURL());
   const add = editor.getByRole('button', {name: 'Přidat další poukázku'});
   await add.press('Enter');
   await editor.locator('details[open]').getByLabel('Vzhled poukázky').selectOption('confetti');
-  const frame = page.frames().find((candidate) => candidate.url().includes('/editors/vouchers/'));
-  await frame.waitForFunction((initial) => {
-    const canvas = document.querySelector('.free-tool-preview canvas');
-    return canvas && canvas.toDataURL() !== initial;
-  }, before);
+  await waitForChange(before);
   if (writeExamples) await saveExample(editor, 'rodinne-poukazky.webp');
   await add.press('Enter');
   await add.press('Enter');
@@ -279,6 +289,151 @@ async function verifyGreetings(page, url) {
   assert.match(folded.toString('latin1'), /\/DCTDecode/);
 }
 
+async function sampleJpeg(page, width, height, variant = 0) {
+  const base64 = await page.evaluate(({width: w, height: h, seed}) => {
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const g = canvas.getContext('2d');
+    g.fillStyle = '#d31b27';
+    g.fillRect(0, 0, w / 2, h);
+    g.fillStyle = '#164be1';
+    g.fillRect(w / 2, 0, w / 2, h);
+    if (seed) {
+      const gradient = g.createLinearGradient(0, 0, w, h);
+      gradient.addColorStop(0, `hsl(${seed * 23} 62% 44%)`);
+      gradient.addColorStop(1, `hsl(${seed * 23 + 85} 65% 75%)`);
+      g.fillStyle = gradient;
+      g.fillRect(0, 0, w, h);
+      g.fillStyle = '#fff6db';
+      for (let index = 0; index < 18; index += 1) {
+        g.beginPath();
+        g.arc((index * 357 + seed * 77) % w, (index * 919) % h, 90 + index * 6, 0, Math.PI * 2);
+        g.fill();
+      }
+    }
+    const data = canvas.toDataURL('image/jpeg', 0.9).split(',')[1];
+    canvas.width = canvas.height = 1;
+    return data;
+  }, {width, height, seed: variant});
+  return Buffer.from(base64, 'base64');
+}
+
+async function verifyCalendar(page, url) {
+  const editor = await openTool(page, url, 'fotokalendar');
+  const year = editor.getByLabel('Rok kalendáře');
+  await year.fill('2027');
+  const printSettings = editor.getByText('Volby tisku a kalendáře', {exact: true});
+  await printSettings.press('Enter');
+  const country = editor.getByLabel('Svátky podle země');
+  await country.selectOption('CZ');
+  await year.fill('2028');
+  assert.equal(await country.locator('option').count(), 1);
+  await year.fill('2027');
+  await country.selectOption('CZ');
+  await editor.getByLabel('Přidat čísla týdnů (ISO)').press('Space');
+  await editor.getByLabel('Nechat místo na vazbu nebo zavěšení').press('Space');
+  await editor.getByText('Narozeniny, výročí a další významné dny', {exact: true}).press('Enter');
+  await editor.getByLabel('Datum významného dne').fill('2026-03-10');
+  await editor.getByLabel('Název dne').fill(personalData[0]);
+  await editor.getByLabel('Opakovat každý rok').press('Space');
+  await editor.getByRole('button', {name: 'Přidat významný den'}).press('Enter');
+  await editor.getByText(/Významný den byl přidán/).waitFor();
+  const preview = editor.getByRole('img', {name: 'Leden 2027'});
+  await preview.waitFor();
+  const frame = page.frames().find((candidate) => candidate.url().includes('/editors/calendar/'));
+  const individual = editor.getByLabel('Vybrat nebo nahradit fotku pro tuto stranu');
+
+  if (writeExamples && process.env.CALENDAR_SAMPLE_PHOTO) {
+    const before = await preview.evaluate((canvas) => canvas.toDataURL());
+    await individual.setInputFiles(process.env.CALENDAR_SAMPLE_PHOTO);
+    await frame.waitForFunction((previous) => {
+      const canvas = document.querySelector('.free-tool-preview canvas');
+      return canvas && canvas.toDataURL() !== previous;
+    }, before);
+    await saveExample(editor, 'fotokalendar.webp');
+    await editor.getByRole('button', {name: 'Odebrat fotku', exact: true}).press('Enter');
+  }
+
+  const basic = await sampleJpeg(page, 320, 140);
+  const exif = Buffer.from('ffe100224578696600004d4d002a00000008000101120003000000010006000000000000', 'hex');
+  const rotated = Buffer.concat([basic.subarray(0, 2), exif, basic.subarray(2)]);
+  const oriented = await frame.evaluate(async (bytes) => {
+    const {preparePhotoPreview} = await import('/assets/free-tools/photos.mjs');
+    const photo = await preparePhotoPreview(new File([Uint8Array.from(bytes)], 'test-exif.jpg', {type: 'image/jpeg'}));
+    const g = photo.canvas.getContext('2d');
+    const red = g.getImageData(70, 30, 1, 1).data;
+    const blue = g.getImageData(70, 290, 1, 1).data;
+    photo.canvas.width = photo.canvas.height = 1;
+    return {width: photo.width, height: photo.height, rotated: red[0] > red[2] && blue[2] > blue[0]};
+  }, [...rotated]);
+  assert.deepEqual(oriented, {width: 140, height: 320, rotated: true});
+
+  await individual.setInputFiles({name: 'synteticky-fotokalendar-mala.jpg', mimeType: 'image/jpeg', buffer: basic});
+  await editor.getByText(/má pro tisk nízké rozlišení/).waitFor();
+  await editor.getByRole('button', {name: 'Odebrat fotku', exact: true}).press('Enter');
+  const files = [];
+  for (let index = 1; index <= 13; index += 1) {
+    files.push({name: `synteticky-fotokalendar-${index}.jpg`, mimeType: 'image/jpeg',
+      buffer: await sampleJpeg(page, 4032, 3024, index)});
+  }
+  await editor.getByLabel('Vybrat více fotek').setInputFiles(files);
+  await editor.getByText(/Přiřazeno 13 z 13/).waitFor();
+  assert.equal(await editor.getByLabel('Přidat titulní stranu').isChecked(), true);
+  await editor.getByLabel('Přiblížení').press('ArrowRight');
+  assert.equal(await editor.getByLabel('Přiblížení').inputValue(), '105');
+  await editor.getByLabel('Vodorovná pozice').press('End');
+  assert.equal(await editor.getByLabel('Vodorovná pozice').inputValue(), '100');
+  await editor.getByLabel('Přesunout nebo vyměnit fotku s').selectOption('1');
+  await editor.getByRole('button', {name: 'Přesunout fotku'}).press('Enter');
+  await editor.getByText(files[0].name, {exact: true}).waitFor();
+  await frame.evaluate(() => {
+    const slots = document.querySelectorAll('.free-tool-calendar-slot');
+    const dataTransfer = new DataTransfer();
+    slots[1].dispatchEvent(new DragEvent('dragstart', {dataTransfer}));
+    slots[2].dispatchEvent(new DragEvent('drop', {dataTransfer, cancelable: true}));
+  });
+  await editor.getByText(files[0].name, {exact: true}).waitFor();
+  await editor.getByRole('img', {name: 'Březen 2027'}).waitFor();
+
+  // During this run the sandbox tracks object URL ownership without touching
+  // any content. A live photo URL corresponds to one full-image decode.
+  const action = 'Připravit fotokalendář v PDF';
+  const button = editor.getByRole('button', {name: action});
+  await button.press('Enter');
+  const cancel = editor.getByRole('button', {name: 'Zrušit export'});
+  await cancel.waitFor();
+  await cancel.press('Enter');
+  await editor.getByText('Export byl zrušen.', {exact: true}).waitFor();
+  assert.equal(await editor.getByRole('link', {name: 'Stáhnout soubor'}).isVisible(), false);
+  const framesBefore = await frame.evaluate(() => window.calendarProbe.frames);
+  const portrait = await prepareAndDownload(page, editor, action, 'rodinny-fotokalendar.pdf');
+  assertPdf(portrait, Array.from({length: 13}, () => [210, 297]));
+  assert.equal(portrait.toString('latin1').match(/\/DCTDecode/g).length, 13);
+  assert.equal(await page.locator('[data-free-tool-app]').getByText(/Plánujte společně/).isVisible(), true);
+  assert.ok(await frame.evaluate(() => window.calendarProbe.frames) > framesBefore + 1);
+  assert.equal(await frame.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  await page.setViewportSize({width: 1350, height: 900});
+  await editor.getByLabel('Přidat titulní stranu').press('Space');
+  await editor.getByLabel('Orientace A4').selectOption('landscape');
+  await editor.getByLabel('Vzhled fotokalendáře').selectOption('notes');
+  assert.equal(await editor.getByLabel('Přidat místo na poznámky').isChecked(), true);
+  const landscape = await prepareAndDownload(page, editor, action, 'rodinny-fotokalendar.pdf');
+  assert.equal(await frame.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  assertPdf(landscape, Array.from({length: 12}, () => [297, 210]));
+  assert.equal(landscape.toString('latin1').match(/\/DCTDecode/g).length, 12);
+  const probe = await frame.evaluate(() => ({
+    live: window.calendarProbe.live.size, peak: window.calendarProbe.peak, decoded: window.calendarProbe.decoded,
+    peakHeap: window.calendarProbe.peakHeap,
+  }));
+  assert.equal(probe.live, 0);
+  assert.equal(probe.peak, 1);
+  assert.ok(probe.decoded >= 25);
+  const sizes = [portrait.length, landscape.length].map((size) => Math.round(size / 1024));
+  const heap = probe.peakHeap ? ` Browser JS heap peak: ${Math.round(probe.peakHeap / 1024 ** 2)} MiB.` : '';
+  console.log(`Calendar stress test: 13 high-resolution photos, max ${probe.peak} source URL, no retained source URLs, PDF ${sizes.join('/')} KiB.${heap}`);
+}
+
 async function main() {
   const server = spawn(process.env.PYTHON || 'python', ['tools/serve_site.py', '--port', '0'], {
     cwd: root, stdio: ['ignore', 'pipe', 'ignore'],
@@ -296,7 +451,32 @@ async function main() {
     page.on('request', (request) => requests.push([request.url(), request.method(), request.postData()]));
     await page.route('**/*', (route) => new URL(route.request().url()).origin === url.origin ? route.continue() : route.abort());
     await page.addInitScript(() => {
-      if (window !== window.top) return;
+      if (window !== window.top) {
+        if (!location.pathname.includes('/editors/calendar/')) return;
+        const probe = window.calendarProbe = {live: new Set(), peak: 0, frames: 0, decoded: 0, peakHeap: 0};
+        const create = URL.createObjectURL.bind(URL);
+        const revoke = URL.revokeObjectURL.bind(URL);
+        URL.createObjectURL = (content) => {
+          const url = create(content);
+          if (content instanceof File) {
+            probe.live.add(url);
+            probe.decoded += 1;
+            probe.peak = Math.max(probe.peak, probe.live.size);
+          }
+          return url;
+        };
+        URL.revokeObjectURL = (url) => {
+          probe.live.delete(url);
+          revoke(url);
+        };
+        const countFrame = () => {
+          probe.frames += 1;
+          probe.peakHeap = Math.max(probe.peakHeap, performance.memory?.usedJSHeapSize || 0);
+          requestAnimationFrame(countFrame);
+        };
+        requestAnimationFrame(countFrame);
+        return;
+      }
       localStorage.setItem('rodinka_analytics_consent', JSON.stringify({version: 1, analytics: 'granted'}));
       window.editorMessages = [];
       addEventListener('message', ({data}) => window.editorMessages.push(data));
@@ -312,13 +492,15 @@ async function main() {
     messages.push(await capture());
     await verifyGreetings(page, url);
     messages.push(await capture());
-    for (const value of [...personalData, 'soukroma-vanocni-fotografie', 'data:image/png;base64,', 'blob:']) {
+    await verifyCalendar(page, url);
+    messages.push(await capture());
+    for (const value of [...personalData, 'soukroma-vanocni-fotografie', 'synteticky-fotokalendar-', 'data:image/png;base64,', 'blob:']) {
       assert.equal(JSON.stringify({requests, messages}).includes(value), false);
       assert.equal(JSON.stringify(requests).includes(encodeURIComponent(value)), false);
     }
     assert.ok(requests.every(([, method, body]) => method === 'GET' && body === null));
     assert.deepEqual(errors, []);
-    console.log('Published letter, postcard, vouchers and greeting editors, exports, store links, language dropdown and privacy passed.');
+    console.log('Published family tools, exports, store links, language dropdown and privacy passed.');
   } finally {
     await browser?.close();
     lines.close();

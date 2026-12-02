@@ -100,6 +100,51 @@
 .free-tool-preview figcaption { margin-top: 0.5rem; text-align: center; font-size: 0.875rem; }
 .free-tool-faq { margin-block: 0.5rem; padding: 0.75rem 1rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-medium); }
 .free-tool-faq summary { cursor: pointer; font-weight: 700; }
+.free-tool-drop-target {
+  padding: 0.875rem;
+  border: 1px dashed var(--border-default);
+  border-radius: var(--radius-medium);
+}
+.free-tool-drop-target p { margin: 0; color: var(--text-muted); font-weight: 500; }
+.free-tool-calendar-months {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 0.5rem;
+}
+.free-tool-calendar-slot {
+  padding: 0.5rem 0.75rem;
+  min-height: 48px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-small);
+  background: var(--surface-paper);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.free-tool-calendar-slot span { display: block; font-size: 0.875rem; color: var(--text-muted); }
+.free-tool-calendar-slot[aria-pressed="true"] { border-color: var(--interactive-primary); background: var(--interactive-primary-soft); }
+.free-tool-calendar-filename { margin: 0; overflow-wrap: anywhere; }
+.free-tool-calendar-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block-end: 0.75rem;
+}
+.free-tool-calendar-pagination p { margin: 0; }
+.free-tool-calendar-pagination .button { min-height: 44px; padding-inline: 0.75rem; white-space: normal; }
+.free-tool-calendar-pagination .button:disabled {
+  cursor: default;
+  color: var(--text-muted);
+  border-color: var(--border-subtle);
+  background: var(--surface-subtle);
+}
+.free-tool-calendar-events { display: grid; gap: 0.75rem; padding: 0; list-style: none; }
+.free-tool-calendar-events li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.free-tool-calendar-events span { overflow-wrap: anywhere; max-width: 100%; }
+.free-tool-frame progress { width: min(100%, 26rem); accent-color: var(--interactive-primary); }
 .free-tool-actions { display: flex; flex-wrap: wrap; gap: 0.625rem; margin-block: 1.5rem 0.5rem; }
 .free-tool-actions .button { white-space: normal; }
 .free-tool-actions .button:disabled {
