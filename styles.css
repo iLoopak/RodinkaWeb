@@ -812,11 +812,18 @@ html:not(.js) .series-list{display:none}
   transform-origin:0 100%;
 }
 .nd-member{display:block;width:auto;margin:0 -2.2%;filter:drop-shadow(3px 6px 8px rgba(56,38,22,.12))}
+.nd-hero-situations{display:grid;gap:4px;margin:0;padding-inline-start:1.15em}
+.nd-hero .hero-lead p{margin:12px 0 0}
+.nd-hero-member{flex:0 0 20%;min-width:0;margin:0;text-align:center}
+.nd-hero-member .nd-member{max-width:100%;margin:0 auto;object-fit:contain;object-position:center bottom}
+.nd-hero-member figcaption{margin-top:4px;font-size:clamp(10px,2vw,14px);font-weight:800;line-height:1.2}
+.nd-member--babicka{height:min(32vw,190px)}
 .nd-member--tata{height:min(36vw,212px)}
 .nd-member--mama{height:min(33vw,196px)}
 .nd-member--ema{height:min(28vw,168px)}
 .nd-member--kuba{height:min(24vw,142px)}
 .nd-stage[data-state="chaos"] .nd-member{animation:nd-fuss 1.6s ease-in-out infinite}
+.nd-stage[data-state="chaos"] .nd-member--babicka{animation-delay:-.2s}
 .nd-stage[data-state="chaos"] .nd-member--mama{animation-delay:-.4s}
 .nd-stage[data-state="chaos"] .nd-member--ema{animation-delay:-.8s}
 .nd-stage[data-state="chaos"] .nd-member--kuba{animation-delay:-1.2s}
@@ -1016,6 +1023,7 @@ html:not(.js) .series-list{display:none}
   .nd-note{width:40%}
   .nd-chip{display:none}
   .nd-stage[data-state="calm"] .nd-family{transform:scale(.6)}
+  .nd-member--babicka{height:27vw}
   .nd-member--tata{height:30vw}
   .nd-member--mama{height:28vw}
   .nd-member--ema{height:23vw}
