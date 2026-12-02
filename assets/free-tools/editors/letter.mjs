@@ -47,7 +47,8 @@ const pages = () => [letterPage({
 const editor = mountChristmasEditor({
   fields: [template.wrapper, variant.wrapper, name.wrapper, greeting.wrapper, personal,
     body.wrapper, regenerate, signature.wrapper],
-  actions: [{label: 'Připravit PDF A4', filename: 'dopis-od-jeziska.pdf', format: 'pdf', paper: () => 'a4', documents: pages}],
+  actions: [{label: 'Připravit PDF A4', filename: 'dopis-od-jeziska.pdf', format: 'pdf', orientation: 'portrait',
+    paper: () => 'a4', documents: pages}],
   pages, returnTo: body.input, templateIds: motifs.map(({id}) => id),
 });
 regenerate.addEventListener('click', () => {

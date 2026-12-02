@@ -76,11 +76,11 @@ export function mountChristmasEditor({fields, actions, pages, returnTo, template
     returnTo,
   }, () => track('download', lastExport));
 
-  const buttons = actions.map(({label, filename, format, paper, documents}, index) => {
+  const buttons = actions.map(({label, filename, format, paper, orientation, documents}, index) => {
     const button = editorButton(label, index === 0);
     button.addEventListener('click', async () => {
       const current = revision;
-      const details = {format, paper_size: paper()};
+      const details = {format, paper_size: paper(), orientation};
       const snapshot = documents();
       download.clear();
       buttons.forEach((control) => { control.disabled = true; });
@@ -106,6 +106,7 @@ export function mountChristmasEditor({fields, actions, pages, returnTo, template
     return button;
   });
 
+  result.querySelector('button').className = 'button button-secondary';
   editor.append(workspace, exportButtons, exportStatus, result);
   observeEditorSize(editor);
   const display = documentPreview(preview);

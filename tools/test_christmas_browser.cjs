@@ -17,10 +17,10 @@ async function openTool(page, url, slug) {
 }
 
 async function prepareAndDownload(page, editor, action, filename) {
-  await editor.getByRole('button', {name: action, exact: true}).click();
+  await editor.getByRole('button', {name: action, exact: true}).press('Enter');
   const link = editor.getByRole('link', {name: 'Stáhnout soubor'});
   await link.waitFor({state: 'visible', timeout: 8000});
-  const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
+  const [download] = await Promise.all([page.waitForEvent('download', {timeout: 10000}), link.press('Enter')]);
   assert.equal(download.suggestedFilename(), filename);
   return readFile(await download.path());
 }
@@ -78,6 +78,11 @@ async function assertLanguageMenu(page) {
   await page.keyboard.press('Escape');
   assert.equal(await menu.getAttribute('aria-expanded'), 'false');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  await menu.click();
+  await summary.click();
+  await languages.filter({hasText: 'English'}).click();
+  await page.waitForURL('**/en/');
+  assert.equal(await page.locator('html').getAttribute('lang'), 'en');
 }
 
 async function verifyLetter(page, url) {
@@ -116,8 +121,49 @@ async function verifyLetter(page, url) {
   assert.match(await cta.locator('[data-store-platform="ios"]').getAttribute('href'), /apps\.apple\.com/);
   assert.match(await cta.locator('[data-store-platform="android"]').getAttribute('href'), /play\.google\.com/);
   assert.equal(await cta.locator('.web-app-link').getAttribute('href'), 'https://app.mojerodinka.cz');
-  await editor.getByRole('button', {name: 'Vrátit se k úpravám'}).click();
-  assert.equal(await body.evaluate((node) => node === document.activeElement), true);
+  await editor.getByRole('button', {name: 'Vrátit se k úpravám'}).press('Enter');
+  await frame.waitForFunction(() => document.activeElement?.tagName === 'TEXTAREA');
+}
+
+async function verifyPostcard(page, url) {
+  const editor = await openTool(page, url, 'pohled-od-jeziska');
+  const front = editor.getByRole('img', {name: 'Přední strana pohlednice', exact: true});
+  const back = editor.getByRole('img', {name: 'Zadní strana pohlednice', exact: true});
+  await back.waitFor();
+  await front.waitFor();
+  if (writeExamples) await saveExample(editor, 'pohled-od-jeziska.webp');
+
+  const greeting = editor.getByLabel('Vánoční pozdrav na přední straně');
+  const before = await front.evaluate((canvas) => canvas.toDataURL());
+  await greeting.uncheck();
+  const frame = page.frames().find((candidate) => candidate.url().includes('/editors/postcard/'));
+  await frame.waitForFunction((initial) => {
+    const canvas = document.querySelector('.free-tool-preview canvas');
+    return canvas && canvas.toDataURL() !== initial;
+  }, before);
+  await editor.getByLabel('Jméno dítěte (volitelné)', {exact: true}).fill(personalData[0]);
+  const message = editor.getByLabel('Vzkaz na zadní straně');
+  assert.ok((await message.inputValue()).startsWith(personalData[0]));
+  await message.fill(personalData[1]);
+  await editor.getByLabel('Podpis Ježíška na zadní straně').uncheck();
+
+  const printPdf = () => prepareAndDownload(page, editor, 'Připravit PDF k tisku', 'pohled-od-jeziska.pdf');
+  assertPdf(await printPdf(), [[148, 105], [148, 105]]);
+  await editor.getByLabel('Formát pohlednice').selectOption('a5');
+  await frame.waitForFunction(() => document.querySelector('.free-tool-preview canvas')?.width === Math.floor(210 * 96 / 25.4));
+  assertPdf(await printPdf(), [[210, 148], [210, 148]]);
+  await editor.getByLabel('PDF na A4 s ořezovými značkami').check();
+  await editor.getByRole('img', {name: 'Přední strana pohlednice na A4'}).waitFor();
+  assertPdf(await printPdf(), [[297, 210], [297, 210]]);
+
+  const frontPng = await prepareAndDownload(page, editor, 'Připravit přední PNG', 'pohled-od-jeziska-predni.png');
+  const backPng = await prepareAndDownload(page, editor, 'Připravit zadní PNG', 'pohled-od-jeziska-zadni.png');
+  for (const png of [frontPng, backPng]) {
+    assert.equal(png.subarray(1, 4).toString(), 'PNG');
+    assert.equal(png.readUInt32BE(16), Math.floor(210 * 300 / 25.4));
+    assert.equal(png.readUInt32BE(20), Math.floor(148 * 300 / 25.4));
+  }
+  assert.notDeepEqual(frontPng, backPng);
 }
 
 async function main() {
@@ -145,14 +191,17 @@ async function main() {
     await page.goto(url.href);
     await assertLanguageMenu(page);
     await verifyLetter(page, url);
-    const messages = await page.evaluate(() => ({events: window.dataLayer, bridge: window.editorMessages}));
+    const capture = () => page.evaluate(() => ({events: window.dataLayer, bridge: window.editorMessages}));
+    const letterMessages = await capture();
+    await verifyPostcard(page, url);
+    const messages = [letterMessages, await capture()];
     for (const value of personalData) {
       assert.equal(JSON.stringify({requests, messages}).includes(value), false);
       assert.equal(JSON.stringify(requests).includes(encodeURIComponent(value)), false);
     }
     assert.ok(requests.every(([, method, body]) => method === 'GET' && body === null));
     assert.deepEqual(errors, []);
-    console.log('Christmas letter editor, A4 PDF, store links, language dropdown and privacy passed.');
+    console.log('Christmas editors, A4/A5/A6 PDF, both postcard PNGs, store links, language dropdown and privacy passed.');
   } finally {
     await browser?.close();
     lines.close();
