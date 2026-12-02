@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 import founder  # noqa: E402
+import free_family_tools as ft  # noqa: E402
 import locale_de  # noqa: E402
 import locale_pl  # noqa: E402
 
@@ -72,6 +73,8 @@ LEGAL_FAMILIES = ("terms", "privacy")
 for _code, _module in (("de", locale_de), ("pl", locale_pl)):
     for _family, _path in _module.PATHS.items():
         FAMILIES[_family][_code] = _path
+
+FAMILIES.update(ft.tool_paths())
 
 EXPECTED = {
     path: (family, locale)
@@ -345,7 +348,8 @@ def main() -> int:
                 errors.append(f"{path}: social image dimensions do not match the PNG")
 
         expected_alternates = {code: canonical_url(family, code) for code in FAMILIES[family]}
-        expected_alternates["x-default"] = canonical_url(family, 'cs')
+        if "cs" in FAMILIES[family]:
+            expected_alternates["x-default"] = canonical_url(family, "cs")
         if parser.alternates != expected_alternates:
             errors.append(f"{path}: hreflang set is not complete and reciprocal")
 

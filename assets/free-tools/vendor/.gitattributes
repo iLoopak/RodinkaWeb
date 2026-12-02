@@ -1,0 +1,2 @@
+# Preserve the upstream jsPDF bundle byte for byte, including its comments.
+jspdf-4.2.1.js -text -whitespace

@@ -13,6 +13,7 @@ from pathlib import Path
 
 import comparisons as cmp
 import founder
+import free_family_tools as ft
 import locale_de
 import locale_pl
 
@@ -2100,8 +2101,11 @@ def output_path(path: str) -> Path:
 def alternates(page_key: str) -> str:
     lines = []
     for locale in LOCALE_CODES:
+        if locale not in PATHS[page_key]:
+            continue
         lines.append(f'    <link rel="alternate" hreflang="{locale}" href="{canonical(PATHS[page_key][locale])}" />')
-    lines.append(f'    <link rel="alternate" hreflang="x-default" href="{canonical(PATHS[page_key]["cs"])}" />')
+    if "cs" in PATHS[page_key]:
+        lines.append(f'    <link rel="alternate" hreflang="x-default" href="{canonical(PATHS[page_key]["cs"])}" />')
     return "\n".join(lines)
 
 
@@ -2245,7 +2249,11 @@ def head(page_key: str, locale: str, data: dict) -> str:
     path = PATHS[page_key][locale]
     other_locales = "\n".join(
         f'    <meta property="og:locale:alternate" content="{LOCALES[other]["og_locale"]}" />'
-        for other in LOCALE_CODES if other != locale
+        for other in LOCALE_CODES if other != locale and other in PATHS[page_key]
+    )
+    tool_style = (
+        f'    <link rel="stylesheet" href="{ft.ASSETS}tools.css?v={ASSET_VERSION}" />\n'
+        if page_key in FREE_TOOL_PATHS else ""
     )
     return f'''  <head>
     <meta charset="UTF-8" />
@@ -2290,7 +2298,7 @@ def head(page_key: str, locale: str, data: dict) -> str:
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <link rel="preload" href="{MANROPE_WOFF2}" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css?v={ASSET_VERSION}" />
-    <script>document.documentElement.classList.add('js');</script>
+{tool_style}    <script>document.documentElement.classList.add('js');</script>
     <script type="application/ld+json">{schema(page_key, locale, data["title"], data["description"])}</script>
   </head>'''
 
@@ -2498,7 +2506,8 @@ def language_switcher(page_key: str, locale: str) -> str:
     links = []
     for code in LOCALE_CODES:
         current = ' aria-current="page"' if code == locale else ""
-        href = canonical(PATHS[page_key][code]) if page_key in LEGAL_KEYS else PATHS[page_key][code]
+        path = PATHS[page_key].get(code, PATHS["home"][code])
+        href = canonical(path) if page_key in LEGAL_KEYS else path
         links.append(f'<a href="{href}" lang="{code}" hreflang="{code}" aria-label="{names[code]}"{current}>{labels[code]}</a>')
     return f'<div class="language-switcher" role="group" aria-label="{esc(LOCALES[locale]["language_label"])}">' + '<span aria-hidden="true">·</span>'.join(links) + "</div>"
 
@@ -2529,6 +2538,9 @@ def site_header(page_key: str, locale: str) -> str:
         f'<a href="{PATHS[key][locale]}"{current if key == page_key else ""}>{esc(cfg["nav"][key])}</a>'
         for key in NAV_KEYS
     )
+    if locale in FREE_TOOL_PATHS.get(ft.CATALOG_KEY, {}):
+        state = current if page_key == ft.CATALOG_KEY else ""
+        links += f'<a href="{PATHS[ft.CATALOG_KEY][locale]}"{state}>{esc(ft.CATALOG[locale]["nav"])}</a>'
     return f'''    <a class="skip-link" href="#main">{esc(cfg["skip"])}</a>
     <header class="site-header">
       <div class="site-header-inner">
@@ -2553,6 +2565,8 @@ def site_footer(locale: str) -> str:
     cfg = LOCALES[locale]
     founder_link = f'<li><a href="{PATHS["founder"][locale]}">{esc(founder.COPY[locale][0])}</a></li>'
     feature_links = "".join(f'<li><a href="{PATHS[key][locale]}">{esc(LLMS_LABELS[locale][key])}</a></li>' for key in FOOTER_KEYS)
+    if locale in FREE_TOOL_PATHS.get(ft.CATALOG_KEY, {}):
+        feature_links += f'<li><a href="{PATHS[ft.CATALOG_KEY][locale]}">{esc(ft.CATALOG[locale]["title"])}</a></li>'
     social_links = "".join(
         f'<li><a class="footer-social-link" href="{esc(url)}" target="_blank" rel="noopener noreferrer">'
         f'{icon(glyph)}<span>{esc(name)}</span><span class="visually-hidden"> ({esc(cfg["new_tab"])})</span></a></li>'
@@ -2581,6 +2595,10 @@ def site_footer(locale: str) -> str:
 
 
 def page_shell(page_key: str, locale: str, data: dict, main: str) -> str:
+    tool_script = (
+        f'    <script type="module" src="{ft.ASSETS}page.mjs?v={ASSET_VERSION}"></script>\n'
+        if page_key in FREE_TOOL_PATHS else ""
+    )
     return f'''<!doctype html>
 <html lang="{locale}">
 {head(page_key, locale, data)}
@@ -2593,7 +2611,7 @@ def page_shell(page_key: str, locale: str, data: dict, main: str) -> str:
 {site_footer(locale)}
 {consent_panel(locale)}
     <script src="/script.js?v={ASSET_VERSION}" defer></script>
-  </body>
+{tool_script}  </body>
 </html>
 '''
 
@@ -3526,7 +3544,7 @@ def render_sitemap() -> str:
     urls = "\n".join(
         f"  <url><loc>{canonical(PATHS[page_key][locale])}</loc></url>"
         for locale in LOCALE_CODES
-        for page_key in page_order
+        for page_key in (*page_order, *ft.page_keys(locale, FREE_TOOL_PATHS))
     )
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -3554,6 +3572,8 @@ def render_llms_txt() -> str:
             for key in ("home", *TOPIC_KEYS, *COMPARE_KEYS, *INFO_KEYS, *LEGAL_KEYS)
         )
         links += f'\n- [{founder.COPY[locale][0]}]({canonical(PATHS["founder"][locale])})'
+        if locale in FREE_TOOL_PATHS.get(ft.CATALOG_KEY, {}):
+            links += f'\n- [{ft.CATALOG[locale]["title"]}]({canonical(PATHS[ft.CATALOG_KEY][locale])})'
         sections.append(f"## {heading}\n{links}")
     body = "\n\n".join(sections)
     return f"""# Rodinka
@@ -4116,6 +4136,25 @@ def install_locale(code: str, module) -> None:
 install_locale("de", locale_de)
 install_locale("pl", locale_pl)
 
+FREE_TOOL_PATHS = ft.tool_paths()
+PATHS.update(FREE_TOOL_PATHS)
+
+
+def write_free_tool_pages(locale: str) -> None:
+    if locale not in FREE_TOOL_PATHS.get(ft.CATALOG_KEY, {}):
+        return
+    meta, content = ft.render_catalog(locale, FREE_TOOL_PATHS, store_buttons)
+    write_page(output_path(PATHS[ft.CATALOG_KEY][locale]), page_shell(ft.CATALOG_KEY, locale, meta, content))
+    for tool in ft.TOOLS:
+        if locale not in tool.editions:
+            continue
+        key = ft.PREFIX + tool.id
+        feature = tool.editions[locale].feature
+        feature_link = (PATHS[feature][locale], LLMS_LABELS[locale][feature])
+        meta, content = ft.render_tool(tool, locale, FREE_TOOL_PATHS, feature_link, store_buttons)
+        write_page(output_path(PATHS[key][locale]), page_shell(key, locale, meta, content))
+        write_page(output_path(ft.editor_url(tool.id, locale)), ft.editor_document(tool.id, locale))
+
 
 def main() -> None:
     legal = load_legal_content()
@@ -4132,6 +4171,7 @@ def main() -> None:
             write_page(output_path(PATHS[page_key][locale]), render_info(page_key, locale))
         for page_key in LEGAL_KEYS:
             write_page(output_path(PATHS[page_key][locale]), render_legal(page_key, locale, legal))
+        write_free_tool_pages(locale)
     write_page(ROOT / "sitemap.xml", render_sitemap())
     write_page(ROOT / "llms.txt", render_llms_txt())
     print(f"Generated {sum(len(locales) for locales in PATHS.values())} HTML pages, sitemap.xml and llms.txt.")

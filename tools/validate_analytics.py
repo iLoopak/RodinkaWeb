@@ -8,7 +8,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
 
-from validate_seo import FAMILIES
+from validate_seo import FAMILIES, ft
 from generate_site import STORE_URLS
 
 
@@ -62,7 +62,11 @@ class AnalyticsParser(HTMLParser):
 
 
 def main() -> int:
-    html_files = sorted(ROOT.rglob("*.html"))
+    editor_paths = ft.editor_paths()
+    html_files = sorted(
+        path for path in ROOT.rglob("*.html")
+        if f"/{path.relative_to(ROOT).as_posix()}" not in editor_paths
+    )
     errors: list[str] = []
 
     if len(html_files) != EXPECTED_PAGES:

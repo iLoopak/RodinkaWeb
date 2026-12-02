@@ -1,0 +1,58 @@
+/* Hallmark v2 | Rodinka tokens | output previews lead the catalog */
+/* Keep the editor controls and exported paper visually distinct. */
+.free-tools-layout {
+  width: var(--page);
+  max-width: 70rem;
+  margin-inline: auto;
+  padding-block: clamp(2rem, 6vw, 5rem);
+}
+.free-tools-layout h1 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+.free-tools-intro { max-width: 64ch; margin-top: 0; }
+.free-tools-layout [hidden], .free-tool-frame [hidden] { display: none; }
+.free-tool-privacy {
+  max-width: 68ch;
+  border-inline-start: 3px solid var(--interactive-primary);
+  padding-inline-start: 1rem;
+}
+.free-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 2rem;
+  margin-block: 2rem;
+  padding: 0;
+  list-style: none;
+}
+.free-tool-card { min-width: 0; }
+.free-tool-card img, .free-tool-sample {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0.75rem;
+  background: var(--surface-paper);
+}
+.free-tool-card h2, .free-tool-card h3 { margin-block: 0.25rem 0.5rem; }
+.free-tool-category { display: block; margin-block-start: 0.75rem; }
+.free-tool-seasonal { display: block; font-size: 0.875rem; }
+.free-tool-editor { display: block; width: 100%; min-height: 28rem; border: 0; }
+.free-tools-app { margin-block: 3rem; }
+.free-tool-frame { margin: 0; overflow-x: clip; }
+.free-tool-frame #editor { padding: 0.25rem; }
+.free-tool-frame label { display: grid; gap: 0.25rem; }
+.free-tool-frame :is(input, select, textarea, button, a) { max-width: 100%; }
+.free-tool-frame :is(button, a.button):active { background: var(--interactive-primary-pressed); }
+.free-tool-frame :is(input, select, textarea, button, a):focus-visible {
+  outline: 2px solid var(--interactive-primary);
+  outline-offset: 3px;
+}
+.free-tool-controls { display: grid; gap: 1rem; }
+.free-tool-preview { display: grid; gap: 1rem; }
+.free-tool-preview canvas { display: block; max-width: 100%; height: auto; }
+@media (min-width: 50rem) {
+  .free-tool-workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; }
+}
+@media print {
+  .free-tool-frame :is(.free-tool-controls, .free-tool-result) { display: none; }
+  .free-tool-preview canvas { break-after: page; }
+  .free-tool-preview canvas:last-child { break-after: auto; }
+}
