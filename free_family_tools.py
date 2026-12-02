@@ -48,6 +48,7 @@ CATALOG = {
         "related": "Další rodinné nástroje zdarma",
         "instructions": "Jak na to",
         "app": "Vyzkoušejte Rodinku pro každodenní plánování s rodinou.",
+        "app_benefit": "Mějte rodinný život na jednom místě. V Rodince s ostatními členy rodiny sdílíte kalendář, úkoly i nákupní seznam.",
         "no_script": "Pro úpravy a stažení zapněte JavaScript v prohlížeči.",
     },
 }
@@ -161,15 +162,17 @@ def render_tool(tool, locale, paths, feature_link, store_buttons):
         <noscript><p>{escape(cfg["no_script"])}</p></noscript>
         <iframe class="free-tool-editor" title="{escape(edition.title)}" sandbox="allow-scripts allow-downloads"
           loading="lazy" referrerpolicy="no-referrer" src="{escape(editor_url(tool.id, locale))}"></iframe>
+        <section class="free-tools-app" data-free-tool-app hidden>
+          <h2>{escape(edition.cta)}</h2>
+          <p>{escape(cfg["app_benefit"])}</p>
+          {store_buttons(locale, "content")}
+          <a href="{escape(feature_path)}">{escape(feature_label)}</a>
+        </section>
         <section>
           <h2>{escape(cfg["instructions"])}</h2>
           <ol>{instructions}</ol>
           <img class="free-tool-sample" src="{escape(edition.sample)}" width="640" height="480"
             loading="lazy" decoding="async" alt="{escape(edition.sample_alt)}">
-        </section>
-        <section class="free-tools-app" data-free-tool-app hidden>
-          <h2>{escape(edition.cta)}</h2>{store_buttons(locale, "content")}
-          <a href="{escape(feature_path)}">{escape(feature_label)}</a>
         </section>
         {related}
       </article>'''

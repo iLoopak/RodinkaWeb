@@ -49,6 +49,11 @@ class PublicationTests(unittest.TestCase):
             self.assertIn('sandbox="allow-scripts allow-downloads"', page)
             self.assertIn('data-free-tool-app hidden', page)
             self.assertIn(FIXTURE.instructions[0], page)
+            self.assertLess(page.index("</iframe>"), page.index("data-free-tool-app"))
+            self.assertLess(page.index("data-free-tool-app"), page.index(FIXTURE.instructions[0]))
+            self.assertIn("s ostatními členy rodiny", page)
+            self.assertLess(page.index(site.STORE_URLS["ios"]), page.index(site.APP_URL))
+            self.assertLess(page.index(site.STORE_URLS["android"]), page.index(site.APP_URL))
 
     def test_editor_shell_is_untracked_and_restricts_network(self):
         html = ft.editor_document("letter", "cs")

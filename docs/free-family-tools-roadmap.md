@@ -24,6 +24,8 @@
 
 HTML stránky mají vlastní titulek, popis, H1, canonical, OG/Twitter metadata a existující identitu `WebSite` a `WebPage` v JSON-LD. Katalog má obrázkové karty, kategorie a skutečné odkazy v HTML. Sezónní označení počítá prohlížeč podle aktuálního měsíce. Hreflang a sitemap pokrývají jen vydané edice. `x-default` vede na českou edici, pokud existuje. Přepínač jazyka vede na lokální homepage tam, kde daný nástroj ještě chybí.
 
+Jakmile je soubor připravený, editor nabídne stažení a návrat k úpravám. Hned pod editorem se zobrazí kontextové pozvání do Rodinky a krátká informace o společném rodinném plánování. Oficiální tlačítka App Store a Google Play vedou přímo do obchodů. Textový odkaz na webovou verzi zůstává vedlejší volbou.
+
 Při vydání přiložte optimalizovanou ukázku skutečného exportu s lokalizovaným alt textem. U jednotlivých nástrojů přidejte FAQ, pokud odpovídá na otázky kolem tisku, použití nebo soukromí, a doplňte strukturovaná data pouze k viditelnému obsahu. Po prvním vydání ověřte indexaci reprezentativních URL v Search Console. Sezónní texty mohou používat aktuální rok, URL zůstávají evergreen.
 
 ## Editor a šablony
