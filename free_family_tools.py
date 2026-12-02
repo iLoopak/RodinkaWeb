@@ -1,0 +1,179 @@
+"""Publication registry for the static family tools section."""
+
+from dataclasses import dataclass
+from html import escape
+
+
+@dataclass(frozen=True)
+class Edition:
+    slug: str
+    title: str
+    description: str
+    category: str
+    sample: str
+    sample_alt: str
+    instructions: tuple[str, ...]
+    cta: str
+    feature: str
+    templates: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class Tool:
+    id: str
+    months: tuple[int, ...]
+    editions: dict[str, Edition]
+
+
+# Add an edition only once its editor, exports, sample and copy ship together.
+TOOLS = (
+    Tool("letter", (11, 12), {}),
+    Tool("postcard", (11, 12), {}),
+    Tool("calendar", (11, 12, 1), {}),
+    Tool("vouchers", (12, 1, 2, 5, 6), {}),
+    Tool("greeting", (11, 12, 1), {}),
+    Tool("invitation", (), {}),
+    Tool("schedule", (8, 9), {}),
+)
+
+# Only editions with complete interface, document and SEO copy are published.
+CATALOG = {
+    "cs": {
+        "root": "/nastroje/",
+        "nav": "Nástroje",
+        "title": "Rodinné nástroje zdarma",
+        "description": "Vytvořte si rodinné dokumenty k vytištění a sdílení zdarma, přímo v prohlížeči a bez účtu.",
+        "privacy": "Vaše fotografie i osobní údaje zůstávají ve vašem zařízení. Nikam je neodesíláme.",
+        "seasonal": "Právě se hodí",
+        "related": "Další rodinné nástroje zdarma",
+        "instructions": "Jak na to",
+        "app": "Vyzkoušejte Rodinku pro každodenní plánování s rodinou.",
+        "app_benefit": "Mějte rodinný život na jednom místě. V Rodince s ostatními členy rodiny sdílíte kalendář, úkoly i nákupní seznam.",
+        "no_script": "Pro úpravy a stažení zapněte JavaScript v prohlížeči.",
+    },
+}
+
+CATALOG_KEY = "free_tools"
+PREFIX = "free_tool_"
+ASSETS = "/assets/free-tools/"
+
+
+def tool_paths():
+    paths = {}
+    for locale, cfg in CATALOG.items():
+        published = [tool for tool in TOOLS if locale in tool.editions]
+        if published:
+            paths.setdefault(CATALOG_KEY, {})[locale] = cfg["root"]
+        for tool in published:
+            path = f'{cfg["root"]}{tool.editions[locale].slug}/'
+            paths.setdefault(PREFIX + tool.id, {})[locale] = path
+    return paths
+
+
+def page_keys(locale, paths):
+    return tuple(key for key, variants in paths.items() if locale in variants)
+
+
+def editor_url(tool_id, locale):
+    return f"{ASSETS}editors/{tool_id}/{locale}/"
+
+
+def editor_paths():
+    return {
+        editor_url(tool.id, locale) + "index.html"
+        for tool in TOOLS for locale in tool.editions
+    }
+
+
+def editor_document(tool_id, locale):
+    return f'''<!doctype html>
+<html lang="{escape(locale)}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="{ASSETS}tools.css">
+    <title>{escape(tool_id)}</title>
+  </head>
+  <body class="free-tool-frame">
+    <main id="editor"></main>
+    <script type="module" src="{ASSETS}editors/{tool_id}.mjs"></script>
+  </body>
+</html>
+'''
+
+
+def metadata(title, description):
+    return {
+        "title": f"{title} | Rodinka", "description": description,
+        "og_title": title, "og_description": description, "og_alt": "Rodinka",
+    }
+
+
+def render_cards(locale, paths, *, exclude=None):
+    cards = []
+    heading = "h3" if exclude else "h2"
+    for tool in TOOLS:
+        if tool.id == exclude or locale not in tool.editions:
+            continue
+        edition = tool.editions[locale]
+        path = paths[PREFIX + tool.id][locale]
+        months = ",".join(map(str, tool.months))
+        cards.append(f'''<li class="free-tool-card" data-season="{months}">
+          <a data-free-related="{escape(tool.id)}" href="{escape(path)}">
+            <img src="{escape(edition.sample)}" width="640" height="480" loading="lazy" decoding="async" alt="{escape(edition.sample_alt)}">
+            <span class="free-tool-category">{escape(edition.category)}</span>
+            <{heading}>{escape(edition.title)}</{heading}>
+          </a>
+          <p>{escape(edition.description)}</p>
+        </li>''')
+    return "".join(cards)
+
+
+def render_catalog(locale, paths, store_buttons):
+    cfg = CATALOG[locale]
+    return metadata(cfg["title"], cfg["description"]), f'''
+      <section class="free-tools-layout" data-free-seasonal="{escape(cfg["seasonal"])}">
+        <h1>{escape(cfg["title"])}</h1>
+        <section class="direct-answer free-tools-intro" aria-label="{escape(cfg["title"])}"><p>{escape(cfg["description"])}</p></section>
+        <p class="free-tool-privacy">{escape(cfg["privacy"])}</p>
+        <ul class="free-tools-grid" role="list">{render_cards(locale, paths)}</ul>
+        <div class="free-tools-app"><h2>{escape(cfg["app"])}</h2>{store_buttons(locale, "content")}</div>
+      </section>'''
+
+
+def render_tool(tool, locale, paths, feature_link, store_buttons):
+    edition, cfg = tool.editions[locale], CATALOG[locale]
+    cards = render_cards(locale, paths, exclude=tool.id)
+    related = (f'<section><h2>{escape(cfg["related"])}</h2><ul class="free-tools-grid" role="list">{cards}</ul></section>'
+               if cards else "")
+    instructions = "".join(f"<li>{escape(step)}</li>" for step in edition.instructions)
+    catalog_path = paths[CATALOG_KEY][locale]
+    feature_path, feature_label = feature_link
+    page = f'''
+      <article class="free-tools-layout" data-free-tool="{escape(tool.id)}" data-free-templates="{escape(" ".join(edition.templates))}">
+        <a href="{escape(catalog_path)}">{escape(cfg["title"])}</a>
+        <h1>{escape(edition.title)}</h1>
+        <section class="direct-answer free-tools-intro" aria-label="{escape(edition.title)}"><p>{escape(edition.description)}</p></section>
+        <p class="free-tool-privacy">{escape(cfg["privacy"])}</p>
+        <noscript><p>{escape(cfg["no_script"])}</p></noscript>
+        <iframe class="free-tool-editor" title="{escape(edition.title)}" sandbox="allow-scripts allow-downloads"
+          loading="lazy" referrerpolicy="no-referrer" src="{escape(editor_url(tool.id, locale))}"></iframe>
+        <section class="free-tools-app" data-free-tool-app hidden>
+          <h2>{escape(edition.cta)}</h2>
+          <p>{escape(cfg["app_benefit"])}</p>
+          {store_buttons(locale, "content")}
+          <a href="{escape(feature_path)}">{escape(feature_label)}</a>
+        </section>
+        <section>
+          <h2>{escape(cfg["instructions"])}</h2>
+          <ol>{instructions}</ol>
+          <img class="free-tool-sample" src="{escape(edition.sample)}" width="640" height="480"
+            loading="lazy" decoding="async" alt="{escape(edition.sample_alt)}">
+        </section>
+        {related}
+      </article>'''
+    return metadata(edition.title, edition.description), page

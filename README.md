@@ -12,6 +12,8 @@ python -m http.server 4173
 
 Poté otevřete `http://localhost:4173/`. Hlavní CTA vedou do App Storu a Google Play. Přihlášení a sekundární webová alternativa vedou na `https://app.mojerodinka.cz`.
 
+Pro vývoj rodinných nástrojů spusťte `python tools/serve_site.py` a otevřete `http://127.0.0.1:4173/`. Server nastaví hlavičky potřebné pro izolovaný editor. Architekturu a pořadí vydání popisuje [roadmapa rodinných nástrojů](docs/free-family-tools-roadmap.md).
+
 ## Generování stránek
 
 Společná šablona, překlady a obsah stránek jsou v `generate_site.py`. Po úpravě spusťte:
