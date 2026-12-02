@@ -112,10 +112,10 @@ async function main() {
     assert.equal(cspBlocked, true);
 
     for (const format of ['PDF', 'PNG']) {
-      await editor.getByRole('button', {name: `Vytvořit ${format}`}).click();
+      await editor.getByRole('button', {name: `Vytvořit ${format}`}).press('Enter');
       await editor.getByRole('status').getByText('Soubor je připravený').waitFor();
       const [download] = await Promise.all([
-        page.waitForEvent('download'), editor.getByRole('link', {name: 'Stáhnout'}).click(),
+        page.waitForEvent('download'), editor.getByRole('link', {name: 'Stáhnout'}).press('Enter'),
       ]);
       assert.equal(download.suggestedFilename(), `rodinka.${format.toLowerCase()}`);
       const bytes = await fs.readFile(await download.path());
