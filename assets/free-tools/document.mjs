@@ -48,6 +48,20 @@ export async function renderCanvas(page, dpi = 96) {
       ctx.lineTo(x2, y2);
       ctx.stroke();
     },
+    polygon(points, color) {
+      ctx.beginPath();
+      ctx.moveTo(...points[0]);
+      for (const point of points.slice(1)) ctx.lineTo(...point);
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+    },
+    circle(x, y, radius, color) {
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, 2 * Math.PI);
+      ctx.fillStyle = color;
+      ctx.fill();
+    },
     measure(value, size) {
       ctx.font = `500 ${size}px Manrope, sans-serif`;
       return ctx.measureText(value).width;
@@ -124,6 +138,16 @@ export async function exportPdf(pages, {signal, onProgress = () => {}} = {}) {
     },
     line(x1, y1, x2, y2, color, width = 0.25) {
       pdf.setDrawColor(color).setLineWidth(width).line(x1, y1, x2, y2);
+    },
+    polygon(points, color) {
+      const [[x, y]] = points;
+      const segments = points.slice(1).map(([nextX, nextY], index) => [
+        nextX - points[index][0], nextY - points[index][1],
+      ]);
+      pdf.setFillColor(color).lines(segments, x, y, [1, 1], 'F', true);
+    },
+    circle(x, y, radius, color) {
+      pdf.setFillColor(color).circle(x, y, radius, 'F');
     },
     measure(value, size) {
       setText(value, size);

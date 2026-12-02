@@ -16,6 +16,7 @@ class Edition:
     cta: str
     feature: str
     templates: tuple[str, ...]
+    faq: tuple[tuple[str, str], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -27,8 +28,48 @@ class Tool:
 
 # Add an edition only once its editor, exports, sample and copy ship together.
 TOOLS = (
-    Tool("letter", (11, 12), {}),
-    Tool("postcard", (11, 12), {}),
+    Tool("letter", (11, 12), {"cs": Edition(
+        slug="dopis-od-jeziska",
+        title="Dopis od Ježíška zdarma k vytištění",
+        description="Vytvořte osobní dopis od Ježíška se jménem dítěte, vlastním textem a jedním ze šesti vánočních motivů. Stáhněte si PDF na A4 zdarma a bez účtu.",
+        category="Vánoce",
+        sample="/assets/free-tools/examples/dopis-od-jeziska.webp",
+        sample_alt="Ukázka dopisu od Ježíška s betlémskou hvězdou nad zasněženým lesem",
+        instructions=(
+            "Vyberte motiv a textovou předlohu. Doplňte jméno a oslovení, například Milá Eliško. Horní ilustraci můžete nahradit vlastní fotkou.",
+            "Připište pochvalu, přání nebo společný zážitek. Výsledný text i podpis můžete přepsat.",
+            "Připravte PDF a stáhněte ho. Na tiskárně vyberte papír A4 a skutečnou velikost 100 %.",
+        ),
+        cta="Uchovávejte kouzelné okamžiky dětství v rodinných vzpomínkách.",
+        feature="memories",
+        templates=("magic", "nativity", "snow", "storybook", "elegant", "ink"),
+        faq=(
+            ("Jak vytisknout dopis doma?", "Otevřete stažené PDF a vyberte A4 na výšku. Pro černobílý tisk je připravený úsporný motiv se světlým pozadím."),
+            ("Mohu napsat úplně vlastní dopis?", "Ano. Text předlohy i podpis můžete smazat nebo přepsat. Pokud se chcete vrátit k předloze, stiskněte Sestavit text z údajů."),
+        ),
+    )}),
+    Tool("postcard", (11, 12), {"cs": Edition(
+        slug="pohled-od-jeziska",
+        title="Pohled od Ježíška zdarma k vytištění",
+        description="Vyberte vánoční ilustraci a přidejte osobní vzkaz. Stáhněte pohled od Ježíška jako PDF A6 nebo A5 k tisku či obě strany jako PNG.",
+        category="Vánoce",
+        sample="/assets/free-tools/examples/pohled-od-jeziska.webp",
+        sample_alt="Přední a zadní strana vánočního pohledu s betlémem a osobním vzkazem",
+        instructions=(
+            "Vyberte ilustraci nebo přidejte vlastní fotku a zvolte formát A6 nebo A5. Přední strana může být čistě obrázková.",
+            "Na zadní stranu napište vzkaz nebo upravte text předlohy. Podpis Ježíška můžete vypnout.",
+            "Pro domácí tisk stáhněte dvoustránkové PDF. Pokud máte jen papír A4, použijte variantu s ořezovými značkami.",
+        ),
+        cta="Uchovávejte kouzelné okamžiky dětství v rodinných vzpomínkách.",
+        feature="memories",
+        templates=("magic", "nativity", "snow", "storybook", "elegant", "ink"),
+        faq=(
+            ("Jak vytisknout přední a zadní stranu na jeden list?",
+             "V tiskovém dialogu zvolte velikost papíru podle PDF, orientaci na šířku, skutečnou velikost 100 % a oboustranný tisk s otočením po kratší hraně. Při ručním tisku nejprve vytiskněte první stranu a druhou zkuste na obyčejném papíru. Směr vložení se liší podle tiskárny."),
+            ("Jak pohled vystřihnout z A4?", "Připravte PDF na A4 s ořezovými značkami. Po oboustranném tisku ve skutečné velikosti 100 % veďte řez mezi protilehlými značkami v každém rohu."),
+            ("Mohu poslat pohled jako obrázek?", "Ano. Přední a zadní stranu lze připravit a stáhnout samostatně jako PNG přímo z editoru."),
+        ),
+    )}),
     Tool("calendar", (11, 12, 1), {}),
     Tool("vouchers", (12, 1, 2, 5, 6), {}),
     Tool("greeting", (11, 12, 1), {}),
@@ -47,6 +88,7 @@ CATALOG = {
         "seasonal": "Právě se hodí",
         "related": "Další rodinné nástroje zdarma",
         "instructions": "Jak na to",
+        "faq": "Časté otázky",
         "app": "Vyzkoušejte Rodinku pro každodenní plánování s rodinou.",
         "app_benefit": "Mějte rodinný život na jednom místě. V Rodince s ostatními členy rodiny sdílíte kalendář, úkoly i nákupní seznam.",
         "no_script": "Pro úpravy a stažení zapněte JavaScript v prohlížeči.",
@@ -151,6 +193,11 @@ def render_tool(tool, locale, paths, feature_link, store_buttons):
     related = (f'<section><h2>{escape(cfg["related"])}</h2><ul class="free-tools-grid" role="list">{cards}</ul></section>'
                if cards else "")
     instructions = "".join(f"<li>{escape(step)}</li>" for step in edition.instructions)
+    questions = "".join(
+        f'<details class="free-tool-faq"><summary>{escape(question)}</summary><p>{escape(answer)}</p></details>'
+        for question, answer in edition.faq
+    )
+    faq = f'<section><h2>{escape(cfg["faq"])}</h2>{questions}</section>' if questions else ""
     catalog_path = paths[CATALOG_KEY][locale]
     feature_path, feature_label = feature_link
     page = f'''
@@ -174,6 +221,7 @@ def render_tool(tool, locale, paths, feature_link, store_buttons):
           <img class="free-tool-sample" src="{escape(edition.sample)}" width="640" height="480"
             loading="lazy" decoding="async" alt="{escape(edition.sample_alt)}">
         </section>
-        {related}
+{faq}
+{related}
       </article>'''
     return metadata(edition.title, edition.description), page

@@ -9,7 +9,7 @@ const locales = new Set(['cs', 'sk', 'en', 'de', 'pl']);
 const formats = new Set(['pdf', 'png']);
 const sizes = new Set(['a4', 'a5', 'a6', 'square', 'custom']);
 const orientations = new Set(['portrait', 'landscape']);
-const errors = new Set(['image_decode', 'unsupported_text', 'too_large', 'export_failed']);
+const errors = new Set(['image_decode', 'unsupported_text', 'text_overflow', 'too_large', 'export_failed']);
 
 export function publishTelemetry(target, tool, locale, event, details = {}, templates = []) {
   if (target.rodinkaConsent?.analytics !== 'granted' || !tools.has(tool) || !locales.has(locale)) return;

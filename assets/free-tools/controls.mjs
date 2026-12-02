@@ -35,17 +35,28 @@ export function documentPreview(container) {
   let generation = 0;
   return async (pages) => {
     const current = ++generation;
-    for (const oldCanvas of container.querySelectorAll('canvas')) oldCanvas.width = oldCanvas.height = 1;
-    container.replaceChildren();
-    for (const page of pages) {
-      const canvas = await renderCanvas(page);
-      if (current !== generation) {
-        canvas.width = canvas.height = 1;
-        return;
+    const next = document.createDocumentFragment();
+    try {
+      for (const page of pages) {
+        const canvas = await renderCanvas(page);
+        canvas.setAttribute('role', 'img');
+        canvas.setAttribute('aria-label', page.label);
+        if (pages.length === 1) {
+          next.append(canvas);
+        } else {
+          const figure = document.createElement('figure');
+          const caption = document.createElement('figcaption');
+          caption.textContent = page.label;
+          caption.setAttribute('aria-hidden', 'true');
+          figure.append(canvas, caption);
+          next.append(figure);
+        }
+        if (current !== generation) return;
       }
-      canvas.setAttribute('role', 'img');
-      canvas.setAttribute('aria-label', page.label);
-      container.append(canvas);
+      for (const canvas of container.querySelectorAll('canvas')) canvas.width = canvas.height = 1;
+      container.replaceChildren(next);
+    } finally {
+      for (const canvas of next.querySelectorAll('canvas')) canvas.width = canvas.height = 1;
     }
   };
 }

@@ -1,6 +1,7 @@
 const menuButton = document.querySelector('.menu-button');
 const nav = document.querySelector('.nav');
 const themeSwitcher = document.querySelector('[data-theme-switch]');
+const languageSwitcher = document.querySelector('.language-switcher');
 
 if (themeSwitcher) {
   const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
@@ -39,7 +40,9 @@ if (themeSwitcher) {
 }
 
 if (menuButton && nav) {
+  const closeLanguages = () => languageSwitcher?.removeAttribute('open');
   const closeMenu = () => {
+    closeLanguages();
     nav.classList.remove('open');
     menuButton.setAttribute('aria-expanded', 'false');
   };
@@ -47,14 +50,22 @@ if (menuButton && nav) {
   menuButton.addEventListener('click', () => {
     const open = nav.classList.toggle('open');
     menuButton.setAttribute('aria-expanded', String(open));
+    if (!open) closeLanguages();
   });
 
   nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && nav.classList.contains('open')) {
+    if (event.key !== 'Escape') return;
+    if (languageSwitcher?.open) {
+      closeLanguages();
+      languageSwitcher.querySelector('summary').focus();
+    } else if (nav.classList.contains('open')) {
       closeMenu();
       menuButton.focus();
     }
+  });
+  document.addEventListener('click', (event) => {
+    if (languageSwitcher?.open && !languageSwitcher.contains(event.target)) closeLanguages();
   });
 }
 

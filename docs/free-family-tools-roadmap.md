@@ -10,7 +10,7 @@
 
 ## Registry, publikace a SEO
 
-`free_family_tools.py` definuje stabilní ID nástrojů, sezónní měsíce a vydané jazykové edice. Edice spojuje slug, popis, kategorii, skutečnou ukázku, návod, přípustná ID šablon a související obsah aplikace. Katalog, navigace a patička se aktivují pro daný jazyk při vydání první edice. W1 dodává tento tok a ověřuje jej na syntetické edici v testech. Ve W2 se přidá první veřejná edice.
+`free_family_tools.py` definuje stabilní ID nástrojů, sezónní měsíce a vydané jazykové edice. Edice spojuje slug, popis, kategorii, skutečnou ukázku, návod, přípustná ID šablon a související obsah aplikace. Katalog, navigace a patička se aktivují pro daný jazyk při vydání první edice. W1 dodává tento tok a ověřuje jej na syntetické edici v testech. W2 přidává český dopis a pohled od Ježíška.
 
 | ID | Česká evergreen URL | Vlna |
 | --- | --- | --- |
@@ -31,6 +31,8 @@ Při vydání přiložte optimalizovanou ukázku skutečného exportu s lokalizo
 ## Editor a šablony
 
 Každý nástroj má vlastní vstupní ES modul v `assets/free-tools/editors/`. Veřejná stránka načte iframe líně. Modul konkrétního nástroje sestaví formulář a předá náhledu či exportu stránky ve tvaru `{width, height, label, draw(graphics, context)}`. Rozměry jsou v milimetrech. Grafické rozhraní podporuje text, čáry, výplně a fotografie. PDF export zpracovává stránky po jedné, hlásí postup a přijímá `AbortSignal`. PNG export používá stejnou definici stránky přes Canvas. Náhled má samostatné rozlišení.
+
+Vánoční editory přijímají jeden volitelný místní obrázek. Obrázek může vyplnit plochu nebo se do ní vejít celý. Náhled znovu používá poslední zmenšenou verzi. Export vytvoří tiskovou verzi obrázku a po vykreslení ji uvolní. U pohlednice se obrázek používá pouze na přední straně.
 
 Šablona verze 1 má stabilní `id`, `version: 1` a lokalizované `name`. Další pole ukládá nástroj jako datové definice podle své potřeby. Připravovaný dopis použije paletu, typografii, tiskové okraje, oblasti textu, výchozí text a klíč originálního dekoru. Fotokalendář přidá oblasti fotografie, mřížky a poznámek. Formulář přizpůsobte úloze a použijte společný výběr šablon, fotografií, náhled a stažení. Stav následujících stránek náhledu lze ve W4 virtualizovat. Pro text, barvu, font a polohu použijte nativní přístupné ovládací prvky s překlady v edici.
 
@@ -62,6 +64,8 @@ Ověření probíhá přes browser build a syntetický vícestránkový výstup 
 ## Ověřování a rizika
 
 Před každým PR spusťte `python generate_site.py`, SEO, analytics a legal validátory, `python -m unittest discover -s tools -p "test_*.py"` a browser test `node tools/test_free_tools_browser.cjs` s Playwright 1.58.2 dostupným v `NODE_PATH`. CI instaluje Playwright mimo produkční web. Lokálně lze nastavit `RODINKA_BROWSER` na cestu k nainstalovanému Chromium nebo Edge.
+
+`node tools/test_christmas_browser.cjs` ověřuje produkční stránky dopisu a pohlednice včetně stažení a fyzických rozměrů souborů. S přepínačem `--write-examples` vytvoří katalogové ukázky ze skutečného vykreslení obou nástrojů pomocí syntetických údajů.
 
 Pro nové editory rozšiřte fixture o běžné vstupy, dlouhé texty, prázdné hodnoty, chybu dekódování, poměr stran fotografie, EXIF a odmítnutí či odvolání consentu. Zaznamenávejte všechny požadavky při práci s nástrojem včetně chyby exportu. U dlouhých dokumentů ověřte počet stran a jejich fyzické rozměry, čitelnost po tisku a uvolnění zdrojů po opakovaném exportu.
 

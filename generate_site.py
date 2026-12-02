@@ -51,7 +51,7 @@ CONSENT_VERSION = 1
 OG_IMAGE_WIDTH = 1794
 OG_IMAGE_HEIGHT = 877
 OG_IMAGES = {"cs": "/og-image.png", "sk": "/og-image-sk.png", "en": "/og-image-en.png"}
-ASSET_VERSION = "20261202a"
+ASSET_VERSION = "20261202b"
 
 # Self-hosted webfont, built by tools/build_fonts.py. The app sets every word in
 # Manrope, so the site does too: one variable file (wght 500-800) carries body,
@@ -2501,15 +2501,19 @@ TOPIC_TONES = {
 # Page chrome
 
 def language_switcher(page_key: str, locale: str) -> str:
-    labels = {code: label for code, (label, _) in LANGUAGE_SWITCH.items()}
-    names = {code: name for code, (_, name) in LANGUAGE_SWITCH.items()}
+    label, name = LANGUAGE_SWITCH[locale]
     links = []
     for code in LOCALE_CODES:
+        _, option = LANGUAGE_SWITCH[code]
         current = ' aria-current="page"' if code == locale else ""
         path = PATHS[page_key].get(code, PATHS["home"][code])
         href = canonical(path) if page_key in LEGAL_KEYS else path
-        links.append(f'<a href="{href}" lang="{code}" hreflang="{code}" aria-label="{names[code]}"{current}>{labels[code]}</a>')
-    return f'<div class="language-switcher" role="group" aria-label="{esc(LOCALES[locale]["language_label"])}">' + '<span aria-hidden="true">·</span>'.join(links) + "</div>"
+        links.append(f'<li><a href="{href}" lang="{code}" hreflang="{code}"{current}>{esc(option)}</a></li>')
+    accessible_label = esc(f'{LOCALES[locale]["language_label"]} ({name})')
+    return (
+        f'<details class="language-switcher"><summary aria-label="{accessible_label}">{esc(label)}</summary>'
+        f'<ul class="language-options" role="list">{"".join(links)}</ul></details>'
+    )
 
 
 NAV_KEYS = ("calendar", "chores", "shopping", "meals", "trips", "memories")
