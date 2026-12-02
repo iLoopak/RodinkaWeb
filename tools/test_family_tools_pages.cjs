@@ -158,7 +158,8 @@ async function verifyPostcard(page, url) {
 
   const greeting = editor.getByLabel('Vánoční pozdrav na přední straně');
   const before = await front.evaluate((canvas) => canvas.toDataURL());
-  await greeting.uncheck();
+  await greeting.press('Space');
+  assert.equal(await greeting.isChecked(), false);
   const frame = page.frames().find((candidate) => candidate.url().includes('/editors/postcard/'));
   await frame.waitForFunction((initial) => {
     const canvas = document.querySelector('.free-tool-preview canvas');
@@ -168,14 +169,18 @@ async function verifyPostcard(page, url) {
   const message = editor.getByLabel('Vzkaz na zadní straně');
   assert.ok((await message.inputValue()).startsWith(personalData[0]));
   await message.fill(personalData[1]);
-  await editor.getByLabel('Podpis Ježíška na zadní straně').uncheck();
+  const signature = editor.getByLabel('Podpis Ježíška na zadní straně');
+  await signature.press('Space');
+  assert.equal(await signature.isChecked(), false);
 
   const printPdf = () => prepareAndDownload(page, editor, 'Připravit PDF k tisku', 'pohled-od-jeziska.pdf');
   assertPdf(await printPdf(), [[148, 105], [148, 105]]);
   await editor.getByLabel('Formát pohlednice').selectOption('a5');
   await frame.waitForFunction(() => document.querySelector('.free-tool-preview canvas')?.width === Math.floor(210 * 96 / 25.4));
   assertPdf(await printPdf(), [[210, 148], [210, 148]]);
-  await editor.getByLabel('PDF na A4 s ořezovými značkami').check();
+  const cropMarks = editor.getByLabel('PDF na A4 s ořezovými značkami');
+  await cropMarks.press('Space');
+  assert.equal(await cropMarks.isChecked(), true);
   await editor.getByRole('img', {name: 'Přední strana pohlednice na A4'}).waitFor();
   await addPicture(page, editor);
   await editor.getByLabel('Umístění vlastního obrázku').selectOption('cover');
