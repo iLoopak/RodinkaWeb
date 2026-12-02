@@ -36,6 +36,10 @@ Vánoční editory přijímají jeden volitelný místní obrázek. Obrázek mů
 
 W3 používá stejný editor pro rodinné poukázky a přání. Jedna sada může mít až 12 poukázek, na list A4 se skládají po třech. Přání přijímá až tři fotky. Volitelný skládací export umístí titulní stranu na pravou polovinu A4 na šířku, takže po přeložení zbývá čistý vnitřek pro vzkaz. Výchozí rok PF odpovídá aktuálnímu roku v první polovině roku a následujícímu roku od července. Výpočet používá české časové pásmo a uživatel může rok přepsat.
 
+W4 přidává fotokalendář pro roky 1900–2199 se šesti motivy a PDF A4 s 12 nebo 13 stranami. Lokální model drží originály jako objekty File. Náhled zobrazuje jednu stranu a uchovává nejvýše jednu zmenšenou zdrojovou fotku. Náhled a export sdílejí frontu dekódování, plná fotka se uvolní po vytvoření výřezu. PDF zachovává vektorovou mřížku a text, fotografie používají tiskové výřezy do 300 DPI. Export ukazuje postup po stranách a lze jej zrušit mezi kroky.
+
+České státní a ostatní svátky jsou dostupné pro Česko v ověřených letech 2026 a 2027. Přehled ověřených pohyblivých termínů je v `calendar-data.mjs`. Při rozšíření nejprve ověřte konkrétní zemi a rok. Automatický seznam jmenin tato verze neobsahuje. Vlastní události je možné opakovat každý rok. Významný den 29. února se zobrazí jen v přestupných letech. [Termíny ČNB](https://www.cnb.cz/cs/verejnost/servis-pro-media/harmonogramy-a-dalsi-informace/svatky-v-ceske-republice/index.html) · [Zákon č. 245/2000 Sb.](https://e-sbirka.gov.cz/eli/cz/sb/2000/245/2026-05-13)
+
 Šablona verze 1 má stabilní `id`, `version: 1` a lokalizované `name`. Další pole ukládá nástroj jako datové definice podle své potřeby. Připravovaný dopis použije paletu, typografii, tiskové okraje, oblasti textu, výchozí text a klíč originálního dekoru. Fotokalendář přidá oblasti fotografie, mřížky a poznámek. Formulář přizpůsobte úloze a použijte společný výběr šablon, fotografií, náhled a stažení. Stav následujících stránek náhledu lze ve W4 virtualizovat. Pro text, barvu, font a polohu použijte nativní přístupné ovládací prvky s překlady v edici.
 
 ## Volba exportní knihovny
@@ -68,6 +72,12 @@ Ověření probíhá přes browser build a syntetický vícestránkový výstup 
 Před každým PR spusťte `python generate_site.py`, SEO, analytics a legal validátory, `python -m unittest discover -s tools -p "test_*.py"` a browser test `node tools/test_free_tools_browser.cjs` s Playwright 1.58.2 dostupným v `NODE_PATH`. CI instaluje Playwright mimo produkční web. Lokálně lze nastavit `RODINKA_BROWSER` na cestu k nainstalovanému Chromium nebo Edge.
 
 `node tools/test_family_tools_pages.cjs` ověřuje produkční stránky vydaných nástrojů včetně stažení a fyzických rozměrů souborů. S přepínačem `--write-examples` vytvoří katalogové ukázky ze skutečného vykreslení pomocí syntetických údajů.
+
+`node --test tools/test_calendar_engine.mjs` ověřuje přestupné roky, lokalizaci, ISO týdny, svátky, vlastní data a rozměry všech motivů. Prohlížečový test přidává EXIF, přesun fotek, kontrolu uvolnění zdrojových Object URL a opakovaný export s 13 syntetickými snímky v rozlišení 4032 × 3024. Pro nové vykreslení katalogové ukázky nastavte `CALENDAR_SAMPLE_PHOTO` na lokální ilustrační fotku a použijte `--write-examples`.
+
+Ilustrační fotka v [katalogové ukázce fotokalendáře](../assets/free-tools/examples/fotokalendar.webp) vznikla vestavěným ImageGenem mimo editor. Zadání snímku je níže.
+
+> Create one realistic landscape family snapshot for a Czech family photo calendar example, 3:2 landscape. A candid, from-behind view of two adults and two children in warm winter coats, strolling away together along a lightly snowy track through a spruce forest in the Czech countryside. Copper, olive and oatmeal coats, soft low afternoon sun through the trees, natural documentary photography and believable proportions. Place the family near the center with generous landscape around them to allow a wide calendar crop. No type, design, frame, brand marks, or watermarks. Subjects are entirely fictional.
 
 Pro nové editory rozšiřte fixture o běžné vstupy, dlouhé texty, prázdné hodnoty, chybu dekódování, poměr stran fotografie, EXIF a odmítnutí či odvolání consentu. Zaznamenávejte všechny požadavky při práci s nástrojem včetně chyby exportu. U dlouhých dokumentů ověřte počet stran a jejich fyzické rozměry, čitelnost po tisku a uvolnění zdrojů po opakovaném exportu.
 

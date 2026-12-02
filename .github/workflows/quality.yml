@@ -34,6 +34,7 @@ jobs:
           python -m unittest discover -s tools -p "test_*.py"
           node --check script.js
           node tools/test_cta_analytics.cjs
+          node --test tools/test_calendar_engine.mjs
       - name: Verify family tool exports and privacy in Chromium
         run: |
           export NODE_PATH="$RUNNER_TEMP/rodinka-browser/node_modules"

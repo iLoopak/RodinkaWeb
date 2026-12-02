@@ -105,6 +105,7 @@ export function renderBlock(graphics, block, x, y, color) {
 }
 
 const errorCopy = {
+  calendar_year: 'Zadejte rok od 1900 do 2199.',
   invalid_year: 'Zadejte rok PF jako čtyřmístné číslo.',
   image_decode: 'Tento obrázek se nepodařilo otevřít. Zkuste třeba soubor JPG, PNG nebo WebP.',
   too_large: 'Obrázek je příliš velký. Vyberte menší soubor (nejvýše 32 MB a 50 megapixelů).',
@@ -113,7 +114,7 @@ const errorCopy = {
   export_failed: 'Soubor se nepodařilo vytvořit. Zkuste export znovu.',
 };
 
-export function mountPrintEditor({fields, actions, pages, returnTo, templateIds}) {
+export function mountPrintEditor({fields, actions, pages, returnTo, templateIds, previewControls = [], cancellable = false}) {
   const editor = document.querySelector('#editor');
   const workspace = document.createElement('div');
   workspace.className = 'free-tool-workspace';
@@ -127,7 +128,7 @@ export function mountPrintEditor({fields, actions, pages, returnTo, templateIds}
   preview.className = 'free-tool-preview';
   const previewError = document.createElement('p');
   previewError.setAttribute('role', 'status');
-  previewColumn.append(previewTitle, preview, previewError);
+  previewColumn.append(previewTitle, ...previewControls, preview, previewError);
   workspace.append(controls, previewColumn);
 
   const result = document.createElement('div');
@@ -136,8 +137,16 @@ export function mountPrintEditor({fields, actions, pages, returnTo, templateIds}
   exportButtons.className = 'free-tool-actions';
   const exportStatus = document.createElement('p');
   exportStatus.setAttribute('role', 'status');
+  const cancel = editorButton('Zrušit export');
+  cancel.hidden = true;
+  const progress = document.createElement('progress');
+  progress.setAttribute('aria-label', 'Průběh exportu');
+  progress.hidden = true;
+  let controller;
+  cancel.addEventListener('click', () => controller?.abort());
   let lastExport;
   let revision = 0;
+  let previewRevision = 0;
   let previewTimer;
   let started = false;
   const track = (event, details) => emitEditorEvent(event, details, templateIds);
@@ -157,24 +166,45 @@ export function mountPrintEditor({fields, actions, pages, returnTo, templateIds}
     const button = editorButton(label, index === 0);
     button.addEventListener('click', async () => {
       const current = revision;
-      const details = {format, paper_size: paper(), orientation};
-      const snapshot = documents();
+      const details = {format, paper_size: paper(), orientation: typeof orientation === 'function' ? orientation() : orientation};
       download.clear();
       buttons.forEach((control) => { control.disabled = true; });
       exportStatus.textContent = 'Připravuji soubor…';
       track('export_start', details);
       try {
-        const blob = format === 'pdf' ? await exportPdf(snapshot) : await exportPng(snapshot[0]);
+        const snapshot = documents();
+        controller = cancellable ? new AbortController() : undefined;
+        if (controller) {
+          cancel.hidden = progress.hidden = false;
+          progress.value = 0;
+          progress.max = snapshot.length;
+        }
+        const blob = format === 'pdf' ? await exportPdf(snapshot, {
+          signal: controller?.signal,
+          onProgress(completed, total) {
+            if (!controller || controller.signal.aborted) return;
+            progress.value = completed;
+            exportStatus.textContent = `Připraveno ${completed} z ${total} stran.`;
+          },
+        }) : await exportPng(snapshot[0]);
         if (current !== revision) return;
+        exportStatus.textContent = '';
         lastExport = details;
         download.show(blob, filename);
         track('export_success', details);
       } catch (error) {
         if (current !== revision) return;
-        exportStatus.textContent = errorCopy[error.message] || errorCopy.export_failed;
+        if (error.name === 'AbortError') {
+          exportStatus.textContent = 'Export byl zrušen.';
+          return;
+        }
+        const message = errorCopy[error.message] || errorCopy.export_failed;
+        exportStatus.textContent = error.pageLabel ? `${error.pageLabel}: ${message}` : message;
         track('export_error', {...details, error_code: Object.hasOwn(errorCopy, error.message) ? error.message : 'export_failed'});
         return;
       } finally {
+        controller = undefined;
+        cancel.hidden = progress.hidden = true;
         buttons.forEach((control) => { control.disabled = false; });
         if (exportStatus.textContent === 'Připravuji soubor…') exportStatus.textContent = '';
       }
@@ -183,21 +213,26 @@ export function mountPrintEditor({fields, actions, pages, returnTo, templateIds}
     return button;
   });
 
+  if (cancellable) exportButtons.append(cancel);
   result.querySelector('button').className = 'button button-secondary';
-  editor.append(workspace, exportButtons, exportStatus, result);
+  editor.append(workspace, exportButtons, progress, exportStatus, result);
   observeEditorSize(editor);
   const display = documentPreview(preview);
-  const refresh = () => {
-    const current = ++revision;
-    download.clear();
-    exportStatus.textContent = '';
+  const refresh = ({invalidate = true} = {}) => {
+    const current = ++previewRevision;
+    if (invalidate) {
+      revision += 1;
+      controller?.abort();
+      download.clear();
+      exportStatus.textContent = '';
+    }
     clearTimeout(previewTimer);
     previewTimer = setTimeout(async () => {
       try {
         await display(pages());
-        if (current === revision) previewError.textContent = '';
+        if (current === previewRevision) previewError.textContent = '';
       } catch (error) {
-        if (current === revision) previewError.textContent = errorCopy[error.message] || 'Náhled se nepodařilo vytvořit.';
+        if (current === previewRevision) previewError.textContent = errorCopy[error.message] || 'Náhled se nepodařilo vytvořit.';
       }
     }, 140);
   };
