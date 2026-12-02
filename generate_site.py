@@ -1179,6 +1179,7 @@ HOME_NOVAK = {
         "eyebrow": "Seznamte se: Novákovi",
         "lead": "Táta myslí, že Kubu vyzvedne máma. Máma, že táta. Ema chce vědět, kam se pojede o víkendu, a babička, jestli má přijít ve středu. Rodinka je jedno místo, kde to Novákovi mají pohromadě: kalendář, úkoly, nákupy a jídla, výlety i vzpomínky. Každý vidí to, co se ho týká.",
         "notes_label": "Otázky, které Novákovi řeší každý den",
+        "pickup": ("Babička potvrdí vyzvednutí z odkazu. Účet k tomu nepotřebuje.", "Jak potvrzení funguje"),
         "toggle": ("Dát to do Rodinky", "Ukázat zase chaos"),
         "calm": "A je jasno.",
         "phone": {
@@ -1225,6 +1226,7 @@ HOME_NOVAK = {
         "eyebrow": "Zoznámte sa: Novákovci",
         "lead": "Ocko si myslí, že Kubu vyzdvihne mama. Mama, že ocko. Ema chce vedieť, kam sa pôjde cez víkend, a babka, či má prísť v stredu. Rodinka je jedno miesto, kde to Novákovci majú pokope: kalendár, úlohy, nákupy a jedlá, výlety aj spomienky. Každý vidí to, čo sa ho týka.",
         "notes_label": "Otázky, ktoré Novákovci riešia každý deň",
+        "pickup": ("Babka potvrdí vyzdvihnutie cez odkaz. Účet na to nepotrebuje.", "Ako potvrdenie funguje"),
         "toggle": ("Dať to do Rodinky", "Ukázať zase chaos"),
         "calm": "A je jasno.",
         "phone": {
@@ -1271,6 +1273,7 @@ HOME_NOVAK = {
         "eyebrow": "Meet the Nováks",
         "lead": "Dad thinks Mom is picking Kuba up. Mom thinks Dad is. Ema wants to know where they are going this weekend, and Grandma whether she should come on Wednesday. Rodinka is the one place where the Nováks keep it all together: the calendar, chores, shopping and meals, trips and memories. Everyone sees what concerns them.",
         "notes_label": "Questions the Nováks ask every day",
+        "pickup": ("Grandma can confirm pickup from a link. She doesn’t need an account.", "See how confirmation works"),
         "toggle": ("Put it in Rodinka", "Show the chaos again"),
         "calm": "All clear.",
         "phone": {
@@ -2978,6 +2981,7 @@ def render_novak_hero(locale: str) -> str:
     data = HOME[locale]
     novak = HOME_NOVAK[locale]
     cfg = LOCALES[locale]
+    pickup_text, pickup_link = novak["pickup"]
     proof = "".join(f"<li>{esc(item)}</li>" for item in data["proof"])
     notes = "".join(
         f'<li class="nd-note" style="--x:{x}%;--y:{y}%;--r:{r}deg;--i:{index}" data-target="nd-row-{target}">'
@@ -2991,8 +2995,8 @@ def render_novak_hero(locale: str) -> str:
             <p class="eyebrow">{STATIC_MARK}{esc(novak["eyebrow"])}</p>
             <h1>{esc(data["h1"])}</h1>
             <p class="brand-line">{esc(cfg["claim"])}</p>
-            <p class="hero-lead">{esc(novak["lead"])}</p>
-            <div class="hero-actions">{store_buttons(locale, "hero")} <a class="text-link" href="#jak-to-funguje">{esc(data["how_link"])} <span aria-hidden="true">↓</span></a></div>
+            <p class="hero-lead">{esc(novak["lead"])} {esc(pickup_text)}</p>
+            <div class="hero-actions">{store_buttons(locale, "hero")} <a class="text-link" href="#jak-to-funguje">{esc(data["how_link"])} <span aria-hidden="true">↓</span></a> <a class="text-link" href="#den-babicka">{esc(pickup_link)} <span aria-hidden="true">↓</span></a></div>
             <ul class="hero-proof">{proof}</ul>
           </div>
           <div class="nd-stage-wrap">

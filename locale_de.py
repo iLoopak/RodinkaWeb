@@ -1210,6 +1210,7 @@ HOME_NOVAK = {
     "eyebrow": "Das sind die Nowaks",
     "lead": "Papa denkt, Mama holt Jakob ab. Mama denkt, Papa. Emma will wissen, wohin es am Wochenende geht, und Oma, ob sie am Mittwoch kommen soll. Rodinka ist der eine Ort, an dem die Nowaks alles beisammenhaben: Kalender, Aufgaben, Einkauf und Essen, Ausflüge und Erinnerungen. Alle sehen, was sie betrifft.",
     "notes_label": "Fragen, die die Nowaks jeden Tag beschäftigen",
+    "pickup": ("Oma kann per Link bestätigen, dass sie Jakob abholt. Ein Konto braucht sie dafür nicht.", "So funktioniert die Bestätigung"),
     "toggle": ("Alles in Rodinka packen", "Chaos zurückholen"),
     "calm": "Alles klar.",
     "phone": {

@@ -1210,6 +1210,7 @@ HOME_NOVAK = {
     "eyebrow": "Poznajcie Nowaków",
     "lead": "Tata myśli, że Kubę odbierze mama. Mama myśli, że tata. Ema chce wiedzieć, dokąd jadą w weekend, a babcia, czy ma przyjść w środę. Rodinka to jedno miejsce, w którym Nowakowie mają wszystko razem: kalendarz, obowiązki, zakupy i posiłki, wycieczki i wspomnienia. Każdy widzi to, co go dotyczy.",
     "notes_label": "Pytania, które Nowakowie zadają sobie codziennie",
+    "pickup": ("Babcia potwierdza odbiór Kuby przez link. Nie potrzebuje do tego konta.", "Zobacz, jak działa potwierdzenie"),
     "toggle": ("Wrzuć to do Rodinki", "Pokaż znów chaos"),
     "calm": "Wszystko jasne.",
     "phone": {
