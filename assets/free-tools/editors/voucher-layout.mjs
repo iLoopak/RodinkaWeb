@@ -1,0 +1,96 @@
+import {paperSize, translatedGraphics, trimMarks} from '../document.mjs';
+import {frame, sprig, star} from './christmas-art.mjs';
+import {fitBlock, renderBlock} from './print-editor.mjs';
+
+export const voucherPresets = [
+  ['hug', 'Velké objetí', 'Jedno dlouhé objetí, kdykoli budeš chtít.'],
+  ['trip', 'Společný výlet', 'Vyber místo, kam se spolu vydáme. Svačinu zabalíme.'],
+  ['board-games', 'Večer deskových her', 'Dnes vybíráš hru ty. Na stole uděláme místo.'],
+  ['video-game', 'Společné hraní videohry', 'Vyber hru a zahrajeme si spolu.'],
+  ['movie', 'Filmový večer', 'Film podle tvého výběru a velká mísa popcornu.'],
+  ['breakfast', 'Snídaně do postele', 'Pomalé ráno se snídaní, kterou ti přineseme až do postele.'],
+  ['lunch', 'Výběr dnešního oběda', 'Naplánuj, co dnes budeme mít k obědu.'],
+  ['chores', 'Den bez domácích povinností', 'Dnes máš doma volno. O běžné povinnosti se postaráme.'],
+  ['mom', 'Čas jen s mámou', 'Chvíle jen pro nás dva. Co podnikneme, vybereš ty.'],
+  ['dad', 'Čas jen s tátou', 'Chvíle jen pro nás dva. Co podnikneme, vybereš ty.'],
+  ['baking', 'Společné pečení', 'Upečeme něco dobrého podle receptu, který vybereš.'],
+  ['cinema', 'Návštěva kina', 'Vstupenka na společnou návštěvu kina a film podle tvého výběru.'],
+  ['afternoon', 'Odpoledne podle tvého přání', 'Jedno odpoledne máme vyhrazené jen pro tvůj nápad.'],
+  ['custom', 'Vlastní poukázka', ''],
+];
+
+export const voucherMotifs = [
+  {version: 1, id: 'botanical', name: 'Lístky a snítky', paper: '#f5f4e8', ink: '#253c32', land: '#557761', light: '#b67c39', accent: '#e5ecd9'},
+  {version: 1, id: 'confetti', name: 'Barevné konfety', paper: '#fff5e8', ink: '#563033', land: '#ac5859', light: '#c88a29', accent: '#f6ddd7'},
+  {version: 1, id: 'classic', name: 'Elegantní poukázka', paper: '#f7f4ff', ink: '#312a50', land: '#6a5a85', light: '#9b753c', accent: '#eae2f5'},
+  {version: 1, id: 'ink', name: 'Úsporný domácí tisk', paper: '#ffffff', ink: '#252525', land: '#616161', light: '#616161', accent: '#ffffff'},
+];
+
+const width = 174;
+const height = 72;
+
+function ornament(g, motif) {
+  if (motif.id === 'botanical') {
+    sprig(g, 150, 47, 19, -1, motif);
+    sprig(g, 149, 51, 15, 1, motif);
+    star(g, 146, 24, 5, motif.light);
+    return;
+  }
+  if (motif.id === 'confetti') {
+    for (const [x, y, size] of [[139, 20, 4], [151, 15, 2], [155, 32, 7], [140, 47, 5], [158, 53, 3]]) {
+      star(g, x, y, size, size % 2 ? motif.land : motif.light);
+      g.circle(x + 5, y + 4, 0.9, motif.light);
+    }
+    return;
+  }
+  g.polygon([[149, 15], [162, 34], [149, 53], [136, 34]], motif.land);
+  g.polygon([[149, 17], [160, 34], [149, 51], [138, 34]], motif.accent);
+  star(g, 149, 34, 7, motif.light);
+}
+
+export function voucherPage({title, description, from, to, valid, terms, picture, motif = voucherMotifs[0]}, index) {
+  return {
+    width, height, label: `Rodinná poukázka ${index + 1}`,
+    async draw(g, context) {
+      const titleBlock = fitBlock(g, title.trim() || 'Rodinná poukázka', 110, 17, 7.2, 4.7);
+      const titleY = 21;
+      const descriptionY = 21 + titleBlock.lines.length * titleBlock.lineHeight + 1.5;
+      const descriptionBlock = fitBlock(g, description.trim(), 110, 54 - descriptionY, 3.65, 2.85);
+      g.rect(0, 0, width, height, motif.paper);
+      g.rect(127, 2, 45, 68, motif.accent);
+      frame(g, 2, 2, 170, 68, motif.land);
+      g.line(127, 2, 127, 70, motif.land);
+      g.text('Rodinná poukázka', 10, 10.5, {size: 3.3, color: motif.land});
+      renderBlock(g, titleBlock, 10, titleY, motif.ink);
+      renderBlock(g, descriptionBlock, 10, descriptionY, motif.ink);
+      g.line(10, 53, 118, 53, motif.land);
+      const people = [from.trim() && `Od ${from.trim()}`, to.trim() && `Pro ${to.trim()}`].filter(Boolean).join(' | ');
+      const details = [valid && `Platí do ${valid}`, terms.trim()].filter(Boolean).join(' | ');
+      if (people) renderBlock(g, fitBlock(g, people, 109, 6, 3.5, 2.75), 10, 59, motif.ink);
+      if (details) renderBlock(g, fitBlock(g, details, 109, 7, 3.5, 2.75), 10, 65, motif.ink);
+      if (picture) await picture(g, context, 132, 9, 35, 54, motif.paper);
+      else ornament(g, motif);
+    },
+  };
+}
+
+export function voucherSheets(vouchers, marks) {
+  const paper = paperSize('a4');
+  const pages = [];
+  for (let first = 0; first < vouchers.length; first += 3) {
+    const sheet = vouchers.slice(first, first + 3);
+    pages.push({
+      ...paper,
+      label: `Tisková strana ${pages.length + 1}`,
+      async draw(g, context) {
+        const x = (paper.width - width) / 2;
+        for (const [index, voucher] of sheet.entries()) {
+          const y = 18 + index * (height + 12);
+          if (marks) trimMarks(g, x, y, width, height);
+          await voucher.draw(translatedGraphics(g, x, y), context);
+        }
+      },
+    });
+  }
+  return pages;
+}

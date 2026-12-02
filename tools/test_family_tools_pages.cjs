@@ -34,7 +34,7 @@ function assertPdf(bytes, sizes) {
   assert.match(content, /\/ToUnicode/);
 }
 
-async function addPicture(page, editor) {
+async function addPicture(page, editor, field = 'Vlastní fotka nebo obrázek (volitelné)', filename = syntheticFilename) {
   const sample = await page.evaluate(() => {
     const canvas = document.createElement('canvas');
     canvas.width = 1200;
@@ -46,10 +46,10 @@ async function addPicture(page, editor) {
     g.fillRect(0, 0, 120, 480);
     return canvas.toDataURL('image/png').split(',')[1];
   });
-  await editor.getByLabel('Vlastní fotka nebo obrázek (volitelné)').setInputFiles({
-    name: syntheticFilename, mimeType: 'image/png', buffer: Buffer.from(sample, 'base64'),
+  await editor.getByLabel(field, {exact: true}).setInputFiles({
+    name: filename, mimeType: 'image/png', buffer: Buffer.from(sample, 'base64'),
   });
-  await editor.getByText(syntheticFilename, {exact: true}).waitFor();
+  await editor.getByText(filename, {exact: true}).waitFor();
 }
 
 async function saveExample(editor, filename) {
@@ -193,6 +193,90 @@ async function verifyPostcard(page, url) {
   assert.notDeepEqual(frontPng, backPng);
 }
 
+function assertPng(bytes, width, height) {
+  assert.equal(bytes.subarray(1, 4).toString(), 'PNG');
+  assert.equal(bytes.readUInt32BE(16), Math.floor(width * 300 / 25.4));
+  assert.equal(bytes.readUInt32BE(20), Math.floor(height * 300 / 25.4));
+}
+
+async function verifyVouchers(page, url) {
+  const editor = await openTool(page, url, 'rodinne-poukazky');
+  const preview = editor.getByRole('img', {name: 'Tisková strana 1'});
+  await preview.waitFor();
+  const before = await preview.evaluate((canvas) => canvas.toDataURL());
+  const add = editor.getByRole('button', {name: 'Přidat další poukázku'});
+  await add.press('Enter');
+  await editor.locator('details[open]').getByLabel('Vzhled poukázky').selectOption('confetti');
+  const frame = page.frames().find((candidate) => candidate.url().includes('/editors/vouchers/'));
+  await frame.waitForFunction((initial) => {
+    const canvas = document.querySelector('.free-tool-preview canvas');
+    return canvas && canvas.toDataURL() !== initial;
+  }, before);
+  if (writeExamples) await saveExample(editor, 'rodinne-poukazky.webp');
+  await add.press('Enter');
+  await add.press('Enter');
+  await editor.getByRole('img', {name: 'Tisková strana 2'}).waitFor();
+  const newest = editor.locator('details[open]');
+  assert.equal(await newest.getByLabel('Předloha poukázky').locator('option').count(), 14);
+  await newest.getByLabel('Pro koho (volitelné)').fill(personalData[0]);
+  await newest.getByLabel('Platnost do (volitelné)').fill('2027-01-14');
+  await addPicture(page, newest);
+  const pdf = await prepareAndDownload(page, editor, 'Připravit sadu v PDF A4', 'rodinne-poukazky.pdf');
+  assertPdf(pdf, [[210, 297], [210, 297]]);
+  assert.match(pdf.toString('latin1'), /\/DCTDecode/);
+  assert.equal(await page.locator('[data-free-tool-app]').getByText(/poukázky/).first().isVisible(), true);
+  await editor.getByLabel('Poukázka pro samostatné PNG').selectOption('3');
+  assertPng(await prepareAndDownload(page, editor, 'Připravit vybranou poukázku jako PNG', 'rodinna-poukazka.png'), 174, 72);
+  await newest.getByRole('button', {name: 'Odebrat poukázku'}).press('Enter');
+  const booklet = await prepareAndDownload(page, editor, 'Připravit sadu v PDF A4', 'rodinne-poukazky.pdf');
+  assertPdf(booklet, [[210, 297]]);
+}
+
+async function verifyGreetings(page, url) {
+  const {suggestedPfYear} = await import('../assets/free-tools/editors/greeting-layout.mjs');
+  assert.equal(suggestedPfYear(new Date('2026-12-31T12:00:00Z')), 2027);
+  assert.equal(suggestedPfYear(new Date('2027-01-01T00:00:00Z')), 2027);
+  const editor = await openTool(page, url, 'vanocni-prani');
+  const preview = editor.getByRole('img', {name: 'Náhled vánočního přání a PF'});
+  const type = editor.getByLabel('Typ přání');
+  await preview.waitFor();
+  if (writeExamples) {
+    const before = await preview.evaluate((canvas) => canvas.toDataURL());
+    await type.selectOption('christmas');
+    const frame = page.frames().find((candidate) => candidate.url().includes('/editors/greeting/'));
+    await frame.waitForFunction((initial) => {
+      const canvas = document.querySelector('.free-tool-preview canvas');
+      return canvas && canvas.toDataURL() !== initial;
+    }, before);
+    await saveExample(editor, 'vanocni-prani.webp');
+    await type.selectOption('combined');
+  }
+  const pdf = () => prepareAndDownload(page, editor, 'Připravit PDF k tisku', 'vanocni-prani-pf.pdf');
+  const png = () => prepareAndDownload(page, editor, 'Připravit přání jako PNG', 'vanocni-prani-pf.png');
+  assertPdf(await pdf(), [[140, 140]]);
+  assertPng(await png(), 140, 140);
+  await type.selectOption('christmas');
+  assert.equal(await editor.getByLabel('Rok PF').isVisible(), false);
+  await editor.getByLabel('Formát přání').selectOption('postcard');
+  assertPdf(await pdf(), [[148, 105]]);
+  await type.selectOption('new-year');
+  await editor.getByLabel('Rok PF').fill('2040');
+  await editor.getByLabel('Text přání').fill(personalData[1]);
+  await editor.getByLabel('Formát přání').selectOption('portrait');
+  await addPicture(page, editor, 'První fotka nebo obrázek (volitelné)');
+  const collage = editor.getByLabel('Vytvořit koláž z více fotek');
+  await collage.press('Space');
+  assert.equal(await collage.isChecked(), true);
+  await addPicture(page, editor, 'Druhá fotka nebo obrázek (volitelné)', 'soukroma-vanocni-fotografie-2.png');
+  assertPng(await png(), 105, 148);
+  const fold = editor.getByLabel('Připravit skládací PDF na A4');
+  await fold.press('Space');
+  assert.equal(await fold.isChecked(), true);
+  const folded = await pdf();
+  assertPdf(folded, [[297, 210]]);
+  assert.match(folded.toString('latin1'), /\/DCTDecode/);
+}
+
 async function main() {
   const server = spawn(process.env.PYTHON || 'python', ['tools/serve_site.py', '--port', '0'], {
     cwd: root, stdio: ['ignore', 'pipe', 'ignore'],
@@ -219,16 +303,20 @@ async function main() {
     await assertLanguageMenu(page);
     await verifyLetter(page, url);
     const capture = () => page.evaluate(() => ({events: window.dataLayer, bridge: window.editorMessages}));
-    const letterMessages = await capture();
+    const messages = [await capture()];
     await verifyPostcard(page, url);
-    const messages = [letterMessages, await capture()];
-    for (const value of [...personalData, syntheticFilename, 'data:image/png;base64,', 'blob:']) {
+    messages.push(await capture());
+    await verifyVouchers(page, url);
+    messages.push(await capture());
+    await verifyGreetings(page, url);
+    messages.push(await capture());
+    for (const value of [...personalData, 'soukroma-vanocni-fotografie', 'data:image/png;base64,', 'blob:']) {
       assert.equal(JSON.stringify({requests, messages}).includes(value), false);
       assert.equal(JSON.stringify(requests).includes(encodeURIComponent(value)), false);
     }
     assert.ok(requests.every(([, method, body]) => method === 'GET' && body === null));
     assert.deepEqual(errors, []);
-    console.log('Christmas editors, A4/A5/A6 PDF, both postcard PNGs, store links, language dropdown and privacy passed.');
+    console.log('Published letter, postcard, vouchers and greeting editors, exports, store links, language dropdown and privacy passed.');
   } finally {
     await browser?.close();
     lines.close();

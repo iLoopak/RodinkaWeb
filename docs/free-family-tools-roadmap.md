@@ -34,6 +34,8 @@ Každý nástroj má vlastní vstupní ES modul v `assets/free-tools/editors/`. 
 
 Vánoční editory přijímají jeden volitelný místní obrázek. Obrázek může vyplnit plochu nebo se do ní vejít celý. Náhled znovu používá poslední zmenšenou verzi. Export vytvoří tiskovou verzi obrázku a po vykreslení ji uvolní. U pohlednice se obrázek používá pouze na přední straně.
 
+W3 používá stejný editor pro rodinné poukázky a přání. Jedna sada může mít až 12 poukázek, na list A4 se skládají po třech. Přání přijímá až tři fotky. Volitelný skládací export umístí titulní stranu na pravou polovinu A4 na šířku, takže po přeložení zbývá čistý vnitřek pro vzkaz. Výchozí rok PF odpovídá aktuálnímu roku v první polovině roku a následujícímu roku od července. Výpočet používá české časové pásmo a uživatel může rok přepsat.
+
 Šablona verze 1 má stabilní `id`, `version: 1` a lokalizované `name`. Další pole ukládá nástroj jako datové definice podle své potřeby. Připravovaný dopis použije paletu, typografii, tiskové okraje, oblasti textu, výchozí text a klíč originálního dekoru. Fotokalendář přidá oblasti fotografie, mřížky a poznámek. Formulář přizpůsobte úloze a použijte společný výběr šablon, fotografií, náhled a stažení. Stav následujících stránek náhledu lze ve W4 virtualizovat. Pro text, barvu, font a polohu použijte nativní přístupné ovládací prvky s překlady v edici.
 
 ## Volba exportní knihovny
@@ -65,7 +67,7 @@ Ověření probíhá přes browser build a syntetický vícestránkový výstup 
 
 Před každým PR spusťte `python generate_site.py`, SEO, analytics a legal validátory, `python -m unittest discover -s tools -p "test_*.py"` a browser test `node tools/test_free_tools_browser.cjs` s Playwright 1.58.2 dostupným v `NODE_PATH`. CI instaluje Playwright mimo produkční web. Lokálně lze nastavit `RODINKA_BROWSER` na cestu k nainstalovanému Chromium nebo Edge.
 
-`node tools/test_christmas_browser.cjs` ověřuje produkční stránky dopisu a pohlednice včetně stažení a fyzických rozměrů souborů. S přepínačem `--write-examples` vytvoří katalogové ukázky ze skutečného vykreslení obou nástrojů pomocí syntetických údajů.
+`node tools/test_family_tools_pages.cjs` ověřuje produkční stránky vydaných nástrojů včetně stažení a fyzických rozměrů souborů. S přepínačem `--write-examples` vytvoří katalogové ukázky ze skutečného vykreslení pomocí syntetických údajů.
 
 Pro nové editory rozšiřte fixture o běžné vstupy, dlouhé texty, prázdné hodnoty, chybu dekódování, poměr stran fotografie, EXIF a odmítnutí či odvolání consentu. Zaznamenávejte všechny požadavky při práci s nástrojem včetně chyby exportu. U dlouhých dokumentů ověřte počet stran a jejich fyzické rozměry, čitelnost po tisku a uvolnění zdrojů po opakovaném exportu.
 

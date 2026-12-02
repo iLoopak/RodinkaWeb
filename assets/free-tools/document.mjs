@@ -9,6 +9,29 @@ export function paperSize(size, orientation = 'portrait') {
   return orientation === 'landscape' ? {width: long, height: short} : {width: short, height: long};
 }
 
+export function translatedGraphics(g, x, y) {
+  return {
+    ...g,
+    rect(px, py, width, height, color) { g.rect(x + px, y + py, width, height, color); },
+    circle(px, py, radius, color) { g.circle(x + px, y + py, radius, color); },
+    line(x1, y1, x2, y2, color, weight) { g.line(x + x1, y + y1, x + x2, y + y2, color, weight); },
+    polygon(points, color) { g.polygon(points.map(([px, py]) => [x + px, y + py]), color); },
+    text(value, px, py, style) { g.text(value, x + px, y + py, style); },
+    image(photo, px, py, width, height) { return g.image(photo, x + px, y + py, width, height); },
+  };
+}
+
+export function trimMarks(g, x, y, width, height, gap = 1.5, length = 3) {
+  for (const directionX of [-1, 1]) {
+    for (const directionY of [-1, 1]) {
+      const cornerX = directionX < 0 ? x : x + width;
+      const cornerY = directionY < 0 ? y : y + height;
+      g.line(cornerX + directionX * gap, cornerY, cornerX + directionX * (gap + length), cornerY, '#222222');
+      g.line(cornerX, cornerY + directionY * gap, cornerX, cornerY + directionY * (gap + length), '#222222');
+    }
+  }
+}
+
 function validatePage(page) {
   for (const dimension of [page.width, page.height]) {
     if (!Number.isFinite(dimension) || dimension < 10 || dimension > 420) throw new RangeError('page_size');

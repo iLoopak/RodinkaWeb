@@ -1,6 +1,6 @@
-import {paperSize} from '../document.mjs';
+import {paperSize, translatedGraphics, trimMarks} from '../document.mjs';
 import {frame, motifs, star, winterScene} from './christmas-art.mjs';
-import {fitBlock, renderBlock} from './christmas-editor.mjs';
+import {fitBlock, renderBlock} from './print-editor.mjs';
 
 export const postcardDrafts = [
   ['warm', 'Vánoční pozdrav'],
@@ -85,23 +85,8 @@ export function postcardOnA4(page) {
     ...dimensions,
     label: `${page.label} na A4`,
     draw(g, context) {
-      for (const directionX of [-1, 1]) {
-        for (const directionY of [-1, 1]) {
-          const cornerX = directionX < 0 ? x : x + page.width;
-          const cornerY = directionY < 0 ? y : y + page.height;
-          g.line(cornerX + directionX * 2, cornerY, cornerX + directionX * 7, cornerY, '#222222');
-          g.line(cornerX, cornerY + directionY * 2, cornerX, cornerY + directionY * 7, '#222222');
-        }
-      }
-      return page.draw({
-        ...g,
-        rect(px, py, width, height, color) { g.rect(x + px, y + py, width, height, color); },
-        circle(px, py, radius, color) { g.circle(x + px, y + py, radius, color); },
-        line(x1, y1, x2, y2, color, weight) { g.line(x + x1, y + y1, x + x2, y + y2, color, weight); },
-        polygon(points, color) { g.polygon(points.map(([px, py]) => [x + px, y + py]), color); },
-        text(value, px, py, style) { g.text(value, x + px, y + py, style); },
-        image(photo, px, py, width, height) { return g.image(photo, x + px, y + py, width, height); },
-      }, context);
+      trimMarks(g, x, y, page.width, page.height, 2, 5);
+      return page.draw(translatedGraphics(g, x, y), context);
     },
   };
 }
