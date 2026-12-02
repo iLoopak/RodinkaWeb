@@ -3,6 +3,7 @@
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
+import argparse
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -22,6 +23,9 @@ class SiteHandler(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    with ThreadingHTTPServer(("127.0.0.1", 4173), SiteHandler) as server:
-        print("Serving http://127.0.0.1:4173/")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--port", type=int, default=4173)
+    args = parser.parse_args()
+    with ThreadingHTTPServer(("127.0.0.1", args.port), SiteHandler) as server:
+        print(f"Serving http://127.0.0.1:{server.server_port}/", flush=True)
         server.serve_forever()

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Consent Mode defaults must be queued before Google Tag Manager loads. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function() { window.dataLayer.push(arguments); };
+      window.rodinkaConsent = { key: "rodinka_analytics_consent", version: 1, analytics: "denied" };
+      (function () {
+        var analyticsConsent = "denied";
+        try {
+          var savedConsent = JSON.parse(window.localStorage.getItem(window.rodinkaConsent.key));
+          if (savedConsent && savedConsent.version === window.rodinkaConsent.version &&
+              (savedConsent.analytics === "granted" || savedConsent.analytics === "denied")) {
+            analyticsConsent = savedConsent.analytics;
+          }
+        } catch (error) {}
+        window.rodinkaConsent.analytics = analyticsConsent;
+        window.gtag("consent", "default", {
+          analytics_storage: analyticsConsent,
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied"
+        });
+      })();
+    </script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-5FM9NJHK');</script>
+    <!-- End Google Tag Manager -->
+    <title>Rodinné nástroje zdarma | Rodinka</title>
+    <meta name="description" content="Vytvořte si rodinné dokumenty k vytištění a sdílení zdarma, přímo v prohlížeči a bez účtu." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fffdf8" />
+    <script>
+      (function () {
+        var choice;
+        try { choice = localStorage.getItem('rodinka_theme'); } catch (error) {}
+        var dark = choice === 'dark' || (choice !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#282b24' : '#fffdf8';
+      })();
+    </script>
+    <meta name="application-name" content="Rodinka" />
+    <link rel="canonical" href="https://mojerodinka.cz/nastroje/" />
+    <link rel="alternate" hreflang="cs" href="https://mojerodinka.cz/nastroje/" />
+    <link rel="alternate" hreflang="x-default" href="https://mojerodinka.cz/nastroje/" />
+    <meta property="og:title" content="Rodinné nástroje zdarma" />
+    <meta property="og:description" content="Vytvořte si rodinné dokumenty k vytištění a sdílení zdarma, přímo v prohlížeči a bez účtu." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mojerodinka.cz/nastroje/" />
+    <meta property="og:site_name" content="Rodinka" />
+    <meta property="og:locale" content="cs_CZ" />
+
+    <meta property="og:image" content="https://mojerodinka.cz/og-image.png" />
+    <meta property="og:image:width" content="1794" />
+    <meta property="og:image:height" content="877" />
+    <meta property="og:image:alt" content="Rodinka" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Rodinné nástroje zdarma" />
+    <meta name="twitter:description" content="Vytvořte si rodinné dokumenty k vytištění a sdílení zdarma, přímo v prohlížeči a bez účtu." />
+    <meta name="twitter:image" content="https://mojerodinka.cz/og-image.png" />
+    <meta name="twitter:image:alt" content="Rodinka" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="preload" href="/assets/fonts/manrope-latin-ext-500-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=20261202b" />
+    <link rel="stylesheet" href="/assets/free-tools/tools.css?v=20261202b" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mojerodinka.cz/#website","url":"https://mojerodinka.cz/","name":"Rodinka","description":"Rodinka je rodinný plánovač pro sdílený kalendář, úkoly, nákupy, jídla, výlety a rodinné vzpomínky — pro rodiče, děti i ty, kdo rodině pomáhají.","inLanguage":["cs","sk","en","de","pl"]},{"@type":"WebApplication","@id":"https://mojerodinka.cz/#webapp","name":"Rodinka","url":"https://app.mojerodinka.cz","description":"Rodinka je rodinný plánovač pro sdílený kalendář, úkoly, nákupy, jídla, výlety a rodinné vzpomínky — pro rodiče, děti i ty, kdo rodině pomáhají.","applicationCategory":"LifestyleApplication","operatingSystem":"Web","isPartOf":{"@id":"https://mojerodinka.cz/#website"}},{"@type":"MobileApplication","@id":"https://mojerodinka.cz/#ios-app","name":"Rodinka","url":"https://apps.apple.com/cz/app/rodinka-family-planner/id6827545676","installUrl":"https://apps.apple.com/cz/app/rodinka-family-planner/id6827545676","operatingSystem":"iOS","applicationCategory":"LifestyleApplication","isPartOf":{"@id":"https://mojerodinka.cz/#website"}},{"@type":"MobileApplication","@id":"https://mojerodinka.cz/#android-app","name":"Rodinka","url":"https://play.google.com/store/apps/details?id=cz.rodinka.app","installUrl":"https://play.google.com/store/apps/details?id=cz.rodinka.app","operatingSystem":"Android","applicationCategory":"LifestyleApplication","isPartOf":{"@id":"https://mojerodinka.cz/#website"}},{"@type":"WebPage","@id":"https://mojerodinka.cz/nastroje/#webpage","url":"https://mojerodinka.cz/nastroje/","name":"Rodinné nástroje zdarma | Rodinka","description":"Vytvořte si rodinné dokumenty k vytištění a sdílení zdarma, přímo v prohlížeči a bez účtu.","inLanguage":"cs","isPartOf":{"@id":"https://mojerodinka.cz/#website"},"about":{"@id":"https://mojerodinka.cz/#webapp"},"primaryImageOfPage":{"@id":"https://mojerodinka.cz/og-image.png#image"}},{"@type":"ImageObject","@id":"https://mojerodinka.cz/og-image.png#image","url":"https://mojerodinka.cz/og-image.png","contentUrl":"https://mojerodinka.cz/og-image.png","width":1794,"height":877}]}</script>
+  </head>
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5FM9NJHK"
+    height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <a class="skip-link" href="#main">Přeskočit na obsah</a>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="brand" href="/" aria-label="Rodinka, Domů"><svg class="family-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M -7.452 0 A 7.452 12.195 0 0 1 7.452 0 L 7.452 1.22 A 6.707 10.976 0 0 1 0.745 12.195 L -0.745 12.195 A 6.707 10.976 0 0 1 -7.452 1.22 Z" transform="translate(13.708 32) rotate(-14)" fill="#e9785e"/><path d="M -8.13 0 A 8.13 18.293 0 0 1 8.13 0 L 8.13 1.829 A 7.317 16.463 0 0 1 0.813 18.293 L -0.813 18.293 A 7.317 16.463 0 0 1 -8.13 1.829 Z" transform="translate(32 32) rotate(0)" fill="#f2c85b"/><path d="M -7.452 0 A 7.452 14.227 0 0 1 7.452 0 L 7.452 1.423 A 6.707 12.805 0 0 1 0.745 14.227 L -0.745 14.227 A 6.707 12.805 0 0 1 -7.452 1.423 Z" transform="translate(50.293 32) rotate(12)" fill="#8bc6ad"/></svg><span>Rodinka</span></a>
+        <button class="menu-button" type="button" aria-label="Nabídka" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span></button>
+        <nav class="nav" id="main-navigation" aria-label="Hlavní navigace">
+          <a href="/rodinny-kalendar/">Kalendář</a><a href="/ukoly-pro-rodinu/">Úkoly</a><a href="/sdileny-nakupni-seznam/">Nákupy</a><a href="/planovani-jidla/">Jídla</a><a href="/rodinne-vylety/">Výlety</a><a href="/rodinne-vzpominky/">Vzpomínky</a><a href="/nastroje/" aria-current="page">Nástroje</a>
+          <a class="nav-download" href="#download">Stáhnout aplikaci</a><a class="nav-login" href="https://app.mojerodinka.cz" data-analytics-location="header">Přihlásit se</a>
+          <div class="nav-preferences">
+            <details class="language-switcher"><summary aria-label="Jazyk webu (Čeština)">CZ</summary><ul class="language-options" role="list"><li><a href="/nastroje/" lang="cs" hreflang="cs" aria-current="page">Čeština</a></li><li><a href="/sk/" lang="sk" hreflang="sk">Slovenčina</a></li><li><a href="/en/" lang="en" hreflang="en">English</a></li><li><a href="/de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/pl/" lang="pl" hreflang="pl">Polski</a></li></ul></details>
+            <button class="theme-switcher" type="button" data-theme-switch data-light-label="Přepnout na světlý režim" data-dark-label="Přepnout na tmavý režim" aria-label="Přepnout na tmavý režim" aria-pressed="false"><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+
+      <section class="free-tools-layout" data-free-seasonal="Právě se hodí">
+        <h1>Rodinné nástroje zdarma</h1>
+        <section class="direct-answer free-tools-intro" aria-label="Rodinné nástroje zdarma"><p>Vytvořte si rodinné dokumenty k vytištění a sdílení zdarma, přímo v prohlížeči a bez účtu.</p></section>
+        <p class="free-tool-privacy">Vaše fotografie i osobní údaje zůstávají ve vašem zařízení. Nikam je neodesíláme.</p>
+        <ul class="free-tools-grid" role="list"><li class="free-tool-card" data-season="11,12">
+          <a data-free-related="letter" href="/nastroje/dopis-od-jeziska/">
+            <img src="/assets/free-tools/examples/dopis-od-jeziska.webp" width="640" height="480" loading="lazy" decoding="async" alt="Ukázka dopisu od Ježíška s betlémskou hvězdou nad zasněženým lesem">
+            <span class="free-tool-category">Vánoce</span>
+            <h2>Dopis od Ježíška zdarma k vytištění</h2>
+          </a>
+          <p>Vytvořte osobní dopis od Ježíška se jménem dítěte, vlastním textem a jedním ze šesti vánočních motivů. Stáhněte si PDF na A4 zdarma a bez účtu.</p>
+        </li></ul>
+        <div class="free-tools-app"><h2>Vyzkoušejte Rodinku pro každodenní plánování s rodinou.</h2><div class="store-cta"><div class="store-buttons" role="group" aria-label="Stáhnout aplikaci"><a class="store-badge store-badge--ios" href="https://apps.apple.com/cz/app/rodinka-family-planner/id6827545676" data-store-platform="ios" data-analytics-location="content"><img src="/assets/stores/apple-cs.svg" alt="Stáhnout v App Storu" width="119.66407" height="40" /></a><a class="store-badge store-badge--android" href="https://play.google.com/store/apps/details?id=cz.rodinka.app" data-store-platform="android" data-analytics-location="content"><img src="/assets/stores/google-cs.png" alt="Stáhnout na Google Play" width="646" height="250" /></a></div><a class="web-app-link" href="https://app.mojerodinka.cz" data-analytics-location="content">Nebo pokračovat ve webové aplikaci</a></div></div>
+      </section>
+    </main>
+    <footer class="site-footer" id="download">
+      <div class="footer-download"><h2>Stáhnout aplikaci</h2><div class="store-cta"><div class="store-buttons" role="group" aria-label="Stáhnout aplikaci"><a class="store-badge store-badge--ios" href="https://apps.apple.com/cz/app/rodinka-family-planner/id6827545676" data-store-platform="ios" data-analytics-location="footer"><img src="/assets/stores/apple-cs.svg" alt="Stáhnout v App Storu" width="119.66407" height="40" /></a><a class="store-badge store-badge--android" href="https://play.google.com/store/apps/details?id=cz.rodinka.app" data-store-platform="android" data-analytics-location="footer"><img src="/assets/stores/google-cs.png" alt="Stáhnout na Google Play" width="646" height="250" /></a></div><a class="web-app-link" href="https://app.mojerodinka.cz" data-analytics-location="footer">Nebo pokračovat ve webové aplikaci</a></div></div>
+      <div class="site-footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="/"><svg class="family-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M -7.452 0 A 7.452 12.195 0 0 1 7.452 0 L 7.452 1.22 A 6.707 10.976 0 0 1 0.745 12.195 L -0.745 12.195 A 6.707 10.976 0 0 1 -7.452 1.22 Z" transform="translate(13.708 32) rotate(-14)" fill="#e9785e"/><path d="M -8.13 0 A 8.13 18.293 0 0 1 8.13 0 L 8.13 1.829 A 7.317 16.463 0 0 1 0.813 18.293 L -0.813 18.293 A 7.317 16.463 0 0 1 -8.13 1.829 Z" transform="translate(32 32) rotate(0)" fill="#f2c85b"/><path d="M -7.452 0 A 7.452 14.227 0 0 1 7.452 0 L 7.452 1.423 A 6.707 12.805 0 0 1 0.745 14.227 L -0.745 14.227 A 6.707 12.805 0 0 1 -7.452 1.423 Z" transform="translate(50.293 32) rotate(12)" fill="#8bc6ad"/></svg><span>Rodinka</span></a><span class="serif">Ať doma všechno klape.</span><p>Rodinný plánovač pro kalendář, úkoly, nákupy, výlety i vzpomínky — pro celou rodinu i ty, kdo jí pomáhají. Česky, slovensky, anglicky, německy a polsky.</p>
+          <div class="footer-social" role="group" aria-labelledby="footer-social-heading">
+            <h2 id="footer-social-heading">Sledujte Rodinku</h2>
+            <ul role="list"><li><a class="footer-social-link" href="https://www.instagram.com/mojerodinka.cz/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span><span class="visually-hidden"> (otevře se v nové kartě)</span></a></li><li><a class="footer-social-link" href="https://www.facebook.com/profile.php?id=61595033996266" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 22v-9h3l.5-4H14V7c0-1.1.3-2 2-2h2V1.4A26 26 0 0 0 15 1c-3 0-5 1.8-5 5v3H7v4h3v9Z" fill="currentColor" stroke="none"/></svg><span>Facebook</span><span class="visually-hidden"> (otevře se v nové kartě)</span></a></li><li><a class="footer-social-link" href="https://www.youtube.com/@MojeRodinkaCz" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3Z" fill="currentColor" stroke="none"/></svg><span>YouTube</span><span class="visually-hidden"> (otevře se v nové kartě)</span></a></li></ul>
+          </div>
+        </div>
+        <nav class="footer-nav" aria-label="Funkce"><h2>Funkce</h2><ul><li><a href="/rodinny-planovac/">Rodinný plánovač</a></li><li><a href="/rodinny-kalendar/">Rodinný kalendář</a></li><li><a href="/ukoly-pro-rodinu/">Úkoly pro rodinu</a></li><li><a href="/sdileny-nakupni-seznam/">Sdílený nákupní seznam</a></li><li><a href="/planovani-jidla/">Plánování jídel</a></li><li><a href="/rodinne-vylety/">Rodinné výlety</a></li><li><a href="/rodinne-vzpominky/">Rodinné vzpomínky</a></li><li><a href="/hlidani-platnosti-dokladu/">Hlídání platnosti dokladů</a></li><li><a href="/priprava-na-miminko/">Příprava na miminko</a></li><li><a href="/sirsi-rodina/">Rodina napříč generacemi</a></li><li><a href="/nastroje/">Rodinné nástroje zdarma</a></li></ul></nav>
+        <nav class="footer-nav" aria-label="Rodinka"><h2>Rodinka</h2><ul><li><a href="/aplikace-pro-rodinu/">O aplikaci Rodinka</a></li><li><a href="/jak-vznikla-rodinka/">Jak vznikla Rodinka</a></li><li><a href="https://app.mojerodinka.cz" data-analytics-location="footer">Přihlásit se</a></li><li><a href="/#rodinka-pro">Rodinka Pro</a></li><li><a href="/srovnani/">Srovnání rodinných plánovačů</a></li><li><button class="footer-link" type="button" data-cookie-settings>Nastavení cookies</button></li></ul></nav>
+        <nav class="footer-nav" aria-label="Podmínky a zásady"><h2>Podmínky a zásady</h2><ul><li><a href="/pricing/">Ceník Rodinky</a></li><li><a href="/refund-policy/">Zásady refundací</a></li><li><a href="https://app.mojerodinka.cz/terms">Podmínky používání</a></li><li><a href="https://app.mojerodinka.cz/privacy">Zásady ochrany soukromí</a></li></ul></nav>
+      </div>
+      <p class="copyright">© 2026 Rodinka</p>
+    </footer>
+    <section class="cookie-consent" data-cookie-consent hidden role="region" aria-live="polite" aria-labelledby="cookie-consent-title" aria-describedby="cookie-consent-description">
+      <div class="cookie-consent-copy">
+        <h2 id="cookie-consent-title">Analytika webu</h2>
+        <p id="cookie-consent-description">Analytiku používáme, abychom porozuměli používání webu Rodinky a mohli ho zlepšovat. Spustí se až po vašem souhlasu.</p>
+      </div>
+      <div class="cookie-consent-actions">
+        <button class="consent-button consent-allow" type="button" data-consent-choice="granted">Povolit analytiku</button>
+        <button class="consent-button consent-reject" type="button" data-consent-choice="denied">Odmítnout</button>
+      </div>
+    </section>
+    <script src="/script.js?v=20261202b" defer></script>
+    <script type="module" src="/assets/free-tools/page.mjs?v=20261202b"></script>
+  </body>
+</html>

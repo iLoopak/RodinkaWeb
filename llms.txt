@@ -25,6 +25,7 @@
 - [Podmínky používání](https://app.mojerodinka.cz/terms)
 - [Zásady ochrany soukromí](https://app.mojerodinka.cz/privacy)
 - [Jak vznikla Rodinka](https://mojerodinka.cz/jak-vznikla-rodinka/)
+- [Rodinné nástroje zdarma](https://mojerodinka.cz/nastroje/)
 
 ## Slovak
 - [Rodinka](https://mojerodinka.cz/sk/)
