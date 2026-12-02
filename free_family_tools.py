@@ -89,6 +89,7 @@ TOOLS = (
         faq=(
             ("Jak poukázky vystřihnout?", "Zapněte ořezové značky a v nastavení tisku vyberte papír A4 ve skutečné velikosti. Stříhejte v linii, kterou určují značky u rohů."),
             ("Mohu vytvořit poukázku bez data platnosti?", "Ano. Když necháte datum prázdné, na poukázce se datum nezobrazí."),
+            ("Kolik poukázek mohu připravit najednou?", "Jedna sada obsahuje až 12 poukázek. Na každý list A4 se vejdou až tři."),
         ),
     )}),
     Tool("greeting", (11, 12, 1), {"cs": Edition(

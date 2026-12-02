@@ -227,6 +227,8 @@ async function verifyVouchers(page, url) {
   assert.equal(await page.locator('[data-free-tool-app]').getByText(/poukázky/).first().isVisible(), true);
   await editor.getByLabel('Poukázka pro samostatné PNG').selectOption('3');
   assertPng(await prepareAndDownload(page, editor, 'Připravit vybranou poukázku jako PNG', 'rodinna-poukazka.png'), 174, 72);
+  await editor.getByRole('button', {name: 'Vrátit se k úpravám'}).press('Enter');
+  await frame.waitForFunction(() => document.activeElement?.classList.contains('free-tool-items'));
   await newest.getByRole('button', {name: 'Odebrat poukázku'}).press('Enter');
   const booklet = await prepareAndDownload(page, editor, 'Připravit sadu v PDF A4', 'rodinne-poukazky.pdf');
   assertPdf(booklet, [[210, 297]]);

@@ -5,6 +5,7 @@ import {voucherMotifs, voucherPage, voucherPresets, voucherSheets} from './vouch
 const cards = [];
 const list = document.createElement('div');
 list.className = 'free-tool-items';
+list.tabIndex = -1;
 const add = editorButton('Přidat další poukázku');
 const marks = checkboxField('Ořezové značky v PDF', true);
 const png = selectField('Poukázka pro samostatné PNG', [], '0');
@@ -86,7 +87,7 @@ const editor = mountPrintEditor({
     {label: 'Připravit vybranou poukázku jako PNG', filename: 'rodinna-poukazka.png', format: 'png', orientation: 'landscape',
       paper: () => 'custom', documents: () => [cards[Number(png.select.value)].page(Number(png.select.value))]},
   ],
-  pages, returnTo: add, templateIds: voucherMotifs.map(({id}) => id),
+  pages, returnTo: list, templateIds: voucherMotifs.map(({id}) => id),
 });
 add.addEventListener('click', () => {
   editor.start();
