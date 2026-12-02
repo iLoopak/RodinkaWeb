@@ -1,23 +1,24 @@
+import {t, toolLocale, toolTimeZone} from './tool-i18n.mjs';
 import {paperSize, translatedGraphics} from '../document.mjs';
 import {frame, motifs, star, winterScene} from './christmas-art.mjs';
 import {fitBlock} from './print-editor.mjs';
 
 export const greetingTypes = [
-  ['christmas', 'Vánoční přání', 'Přejeme vám klidné Vánoce plné společných chvil.'],
-  ['new-year', 'Novoroční PF', 'Do nového roku přejeme zdraví, radost a čas na to, co máte rádi.'],
-  ['combined', 'Vánoce a nový rok', 'Krásné Vánoce a do nového roku spoustu dnů, na které budete rádi vzpomínat.'],
+  ['christmas', t("Vánoční přání"), t("Přejeme vám klidné Vánoce plné společných chvil.")],
+  ['new-year', t("Novoroční PF"), t("Do nového roku přejeme zdraví, radost a čas na to, co máte rádi.")],
+  ['combined', t("Vánoce a nový rok"), t("Krásné Vánoce a do nového roku spoustu dnů, na které budete rádi vzpomínat.")],
 ];
 
 export const greetingMotifs = motifs.filter(({id}) => id !== 'nativity');
 export const greetingFormats = [
-  ['postcard', 'Klasická pohlednice (148 × 105 mm)'],
-  ['square', 'Čtverec (140 × 140 mm)'],
-  ['portrait', 'Na výšku (105 × 148 mm)'],
+  ['postcard', t("Klasická pohlednice (148 × 105 mm)")],
+  ['square', t("Čtverec (140 × 140 mm)")],
+  ['portrait', t("Na výšku (105 × 148 mm)")],
 ];
 
 export function suggestedPfYear(now = new Date()) {
-  const {year, month} = Object.fromEntries(new Intl.DateTimeFormat('cs-CZ', {
-    timeZone: 'Europe/Prague', year: 'numeric', month: 'numeric',
+  const {year, month} = Object.fromEntries(new Intl.DateTimeFormat(toolLocale, {
+    timeZone: toolTimeZone, year: 'numeric', month: 'numeric',
   }).formatToParts(now).map(({type, value}) => [type, value]));
   return Number(year) + (Number(month) >= 7 ? 1 : 0);
 }
@@ -57,12 +58,12 @@ export function greetingPage({type, format, message, signature, year, motif = gr
     : paperSize('a6', format === 'portrait' ? 'portrait' : 'landscape');
   const {width, height} = size;
   return {
-    ...size, label: 'Náhled vánočního přání a PF',
+    ...size, label: t("Náhled vánočního přání a PF"),
     async draw(g, context) {
       if (type !== 'christmas' && !/^\d{4}$/.test(year)) throw new Error('invalid_year');
       const artHeight = height * (width > height ? 0.40 : 0.46);
       const start = 6 + artHeight;
-      const title = type === 'christmas' ? 'Krásné Vánoce' : type === 'new-year' ? `PF ${year}` : `Krásné Vánoce a PF ${year}`;
+      const title = type === 'christmas' ? t("Krásné Vánoce") : type === 'new-year' ? t("PF {0}", year) : t("Krásné Vánoce a PF {0}", year);
       g.rect(5, 5, width - 10, height - 10, motif.paper);
       frame(g, 5, 5, width - 10, height - 10, motif.land);
       await artwork(g, context, pictures, 8, 8, width - 16, artHeight - 2, motif);
@@ -81,7 +82,7 @@ export function foldedGreeting(card) {
   const paper = paperSize('a4', 'landscape');
   const fold = paper.width / 2;
   return {
-    ...paper, label: 'Vnější strana skládacího přání na A4',
+    ...paper, label: t("Vnější strana skládacího přání na A4"),
     draw(g, context) {
       g.line(fold, 7, fold, 11, '#555555', 0.18);
       g.line(fold, paper.height - 11, fold, paper.height - 7, '#555555', 0.18);

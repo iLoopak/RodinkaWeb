@@ -1,7 +1,9 @@
 """Publication registry for the static family tools section."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from html import escape
+
+from free_family_tools_copy import CATALOG_COPY, TOOL_COPY
 
 
 @dataclass(frozen=True)
@@ -90,7 +92,7 @@ TOOLS = (
             ("Kolik stran má fotokalendář?", "Každý měsíc má vlastní stranu A4. S titulní stranou má PDF 13 stran, bez ní 12. Můžete tisknout na výšku i na šířku."),
             ("Musím mít fotku pro každý měsíc?", "Nemusíte. Na stránce bez fotografie zůstane ilustrační výplň z vybrané šablony."),
             ("Jak správně vytisknout kalendář?", "V tiskovém dialogu vyberte papír A4, orientaci podle PDF a skutečnou velikost 100 %. Pro vazbu nebo zavěšení si můžete nechat širší horní okraj."),
-            ("Kdy jsou k dispozici svátky?", "Pro Česko jsou ověřené termíny pro roky 2026 a 2027. Vlastní významné dny můžete přidávat v libovolném podporovaném roce."),
+            ("Kdy jsou k dispozici svátky?", "Pro Česko jsou dostupné roky 2026 a 2027. Pro rok 2027 lze zvolit také Slovensko, celostátní svátky Německa, Polsko nebo Anglii a Wales."),
         ),
     )}),
     Tool("vouchers", (12, 1, 2, 5, 6), {"cs": Edition(
@@ -193,8 +195,27 @@ CATALOG = {
         "app": "Vyzkoušejte Rodinku pro každodenní plánování s rodinou.",
         "app_benefit": "Mějte rodinný život na jednom místě. V Rodince s ostatními členy rodiny sdílíte kalendář, úkoly i nákupní seznam.",
         "no_script": "Pro úpravy a stažení zapněte JavaScript v prohlížeči.",
+        "share_catalog": "Znáte někoho, komu by se naše nástroje hodily?",
+        "share_tool": "Líbí se vám tento nástroj? Podělte se o něj.",
+        "share": "Sdílet odkaz",
+        "copy": "Zkopírovat odkaz",
+        "copied": "Odkaz byl zkopírován.",
+        "copy_manually": "Odkaz můžete zkopírovat z tohoto pole.",
     },
 }
+
+for _locale, _copy in CATALOG_COPY.items():
+    CATALOG[_locale] = dict(zip(CATALOG["cs"], _copy, strict=True))
+
+for _tool in TOOLS:
+    _base = _tool.editions["cs"]
+    for _locale, _tools in TOOL_COPY.items():
+        _slug, _title, _description, _category, _alt, _instructions, _cta, _faq = _tools[_tool.id]
+        _tool.editions[_locale] = replace(
+            _base, slug=_slug, title=_title, description=_description, category=_category,
+            sample=_base.sample.removesuffix(".webp") + f"-{_locale}.webp",
+            sample_alt=_alt, instructions=_instructions, cta=_cta, faq=_faq,
+        )
 
 CATALOG_KEY = "free_tools"
 PREFIX = "free_tool_"
@@ -228,7 +249,7 @@ def editor_paths():
     }
 
 
-def editor_document(tool_id, locale):
+def editor_document(tool_id, locale, title=None):
     return f'''<!doctype html>
 <html lang="{escape(locale)}">
   <head>
@@ -239,7 +260,7 @@ def editor_document(tool_id, locale):
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="{ASSETS}tools.css">
-    <title>{escape(tool_id)}</title>
+    <title>{escape(title or tool_id)}</title>
   </head>
   <body class="free-tool-frame">
     <main id="editor"></main>
@@ -254,6 +275,54 @@ def metadata(title, description):
         "title": f"{title} | Rodinka", "description": description,
         "og_title": title, "og_description": description, "og_alt": "Rodinka",
     }
+
+
+def tool_edition(page_key, locale):
+    return next(
+        (tool.editions.get(locale) for tool in TOOLS if PREFIX + tool.id == page_key), None,
+    )
+
+
+def schema_nodes(page_key, locale, webpage, canonical):
+    edition = tool_edition(page_key, locale)
+    if page_key == CATALOG_KEY:
+        list_id = webpage["url"] + "#tools"
+        webpage["mainEntity"] = {"@id": list_id}
+        return [{
+            "@type": "ItemList", "@id": list_id, "name": CATALOG[locale]["title"],
+            "itemListElement": [
+                {"@type": "ListItem", "position": position, "name": item.title,
+                 "url": canonical(CATALOG[locale]["root"] + item.slug + "/")}
+                for position, item in enumerate(
+                    (tool.editions[locale] for tool in TOOLS if locale in tool.editions), 1,
+                )
+            ],
+        }]
+    if not edition:
+        return []
+    tool_id = webpage["url"] + "#tool"
+    webpage["mainEntity"] = {"@id": tool_id}
+    webpage["about"] = {"@id": tool_id}
+    return [{
+        "@type": "WebApplication", "@id": tool_id, "url": webpage["url"],
+        "name": edition.title, "description": edition.description, "inLanguage": locale,
+        "applicationCategory": "LifestyleApplication", "operatingSystem": "Any",
+        "isAccessibleForFree": True, "browserRequirements": "Requires JavaScript",
+        "image": canonical(edition.sample),
+    }]
+
+
+def share_panel(cfg, *, catalog=False):
+    prompt = cfg["share_catalog" if catalog else "share_tool"]
+    return f'''<section class="free-tool-share surface" data-free-share hidden>
+          <h2>{escape(prompt)}</h2>
+          <div class="free-tool-share-actions">
+            <button type="button" class="button button-secondary" data-share-native hidden>{escape(cfg["share"])}</button>
+            <button type="button" class="button button-secondary" data-share-copy>{escape(cfg["copy"])}</button>
+          </div>
+          <p role="status" data-share-status data-copied="{escape(cfg["copied"])}" data-manual="{escape(cfg["copy_manually"])}"></p>
+          <input type="url" aria-label="{escape(cfg["share"])}" data-share-url readonly hidden>
+        </section>'''
 
 
 def render_cards(locale, paths, *, exclude=None, preferred=()):
@@ -285,6 +354,7 @@ def render_catalog(locale, paths, store_buttons):
         <section class="direct-answer free-tools-intro" aria-label="{escape(cfg["title"])}"><p>{escape(cfg["description"])}</p></section>
         <p class="free-tool-privacy">{escape(cfg["privacy"])}</p>
         <ul class="free-tools-grid" role="list">{render_cards(locale, paths)}</ul>
+        {share_panel(cfg, catalog=True)}
         <div class="free-tools-app"><h2>{escape(cfg["app"])}</h2>{store_buttons(locale, "content")}</div>
       </section>'''
 
@@ -324,6 +394,7 @@ def render_tool(tool, locale, paths, feature_link, store_buttons):
             loading="lazy" decoding="async" alt="{escape(edition.sample_alt)}">
         </section>
 {faq}
+        {share_panel(cfg)}
 {related}
       </article>'''
     return metadata(edition.title, edition.description), page

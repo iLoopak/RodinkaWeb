@@ -1,24 +1,25 @@
+import {t, toolLocale, toolTimeZone} from './tool-i18n.mjs';
 import {paperSize, wrapText} from '../document.mjs';
 
-export const scheduleDays = ['Pondělí', 'Úterý', 'Středa', 'Čtvrtek', 'Pátek'];
+export const scheduleDays = [t("Pondělí"), t("Úterý"), t("Středa"), t("Čtvrtek"), t("Pátek")];
 export const scheduleColors = [
-  ['green', 'Zelená', '#e3efe3'],
-  ['blue', 'Modrá', '#e3edf6'],
-  ['pink', 'Růžová', '#f8e6e9'],
-  ['yellow', 'Žlutá', '#fbf1ce'],
-  ['purple', 'Fialová', '#eee7f6'],
+  ['green', t("Zelená"), '#e3efe3'],
+  ['blue', t("Modrá"), '#e3edf6'],
+  ['pink', t("Růžová"), '#f8e6e9'],
+  ['yellow', t("Žlutá"), '#fbf1ce'],
+  ['purple', t("Fialová"), '#eee7f6'],
 ];
 export const scheduleMotifs = [
-  {version: 1, id: 'notebook', name: 'Školní sešit', paper: '#fffefa', ink: '#253747', header: '#e5edf6', accent: '#4d6985', rule: '#a3b6ca'},
-  {version: 1, id: 'pastel', name: 'Pastelové dny', paper: '#fffaf3', ink: '#2c3b37', header: '#e7eee6', accent: '#526b5c', rule: '#a7b9aa'},
-  {version: 1, id: 'ink', name: 'Úsporný domácí tisk', paper: '#ffffff', ink: '#242424', header: '#ffffff', accent: '#444444', rule: '#8b8b8b'},
+  {version: 1, id: 'notebook', name: t("Školní sešit"), paper: '#fffefa', ink: '#253747', header: '#e5edf6', accent: '#4d6985', rule: '#a3b6ca'},
+  {version: 1, id: 'pastel', name: t("Pastelové dny"), paper: '#fffaf3', ink: '#2c3b37', header: '#e7eee6', accent: '#526b5c', rule: '#a7b9aa'},
+  {version: 1, id: 'ink', name: t("Úsporný domácí tisk"), paper: '#ffffff', ink: '#242424', header: '#ffffff', accent: '#444444', rule: '#8b8b8b'},
 ];
 
-export const subjectKey = (name) => name.trim().normalize('NFC').toLocaleLowerCase('cs-CZ');
+export const subjectKey = (name) => name.trim().normalize('NFC').toLocaleLowerCase(toolLocale);
 
 export function defaultSchoolYear(now = new Date()) {
-  const {year, month} = Object.fromEntries(new Intl.DateTimeFormat('cs-CZ', {
-    timeZone: 'Europe/Prague', year: 'numeric', month: 'numeric',
+  const {year, month} = Object.fromEntries(new Intl.DateTimeFormat(toolLocale, {
+    timeZone: toolTimeZone, year: 'numeric', month: 'numeric',
   }).formatToParts(now).map(({type, value}) => [type, value]));
   const start = Number(year) - (Number(month) < 9 ? 1 : 0);
   return `${start}/${start + 1}`;
@@ -66,19 +67,19 @@ export function schedulePage({size, motif = scheduleMotifs[0], person, classroom
   const gridHeight = header + row * periods.length + activityHeight;
   const colorFills = new Map(scheduleColors.map(([id, , color]) => [id, color]));
   return {
-    width, height, label: 'Rozvrh hodin k tisku',
+    width, height, label: t("Rozvrh hodin k tisku"),
     draw(g) {
       g.rect(5, 5, width - 10, height - 10, motif.paper);
-      g.text('Rozvrh hodin', x, 18, {size: 8.5, color: motif.ink});
+      g.text(t("Rozvrh hodin"), x, 18, {size: 8.5, color: motif.ink});
       g.line(x, 21, width - x, 21, motif.rule, 0.3);
-      const line = blank ? 'Jméno: __________________   Třída: __________   Školní rok: ______________'
-        : [person && `Jméno: ${person}`, classroom && `Třída: ${classroom}`, schoolYear && `Školní rok: ${schoolYear}`]
+      const line = blank ? t("Jméno: __________________   Třída: __________   Školní rok: ______________")
+        : [person && t("Jméno: {0}", person), classroom && t("Třída: {0}", classroom), schoolYear && t("Školní rok: {0}", schoolYear)]
           .filter(Boolean).join('     |     ');
       for (const [index, text] of visibleLines(g, line, gridWidth, 3.2, 2).entries()) {
         g.text(text, x, 26 + index * 3.7, {size: 3.2, color: motif.ink});
       }
       g.rect(x, y, gridWidth, header, motif.header);
-      centerCell(g, 'Hodina / Čas', x, y, timeWidth, header, 3.1, motif.ink);
+      centerCell(g, t("Hodina / Čas"), x, y, timeWidth, header, 3.1, motif.ink);
       scheduleDays.forEach((day, index) => {
         centerCell(g, day, x + timeWidth + dayWidth * index, y, dayWidth, header, 3.2, motif.ink);
       });
@@ -100,7 +101,7 @@ export function schedulePage({size, motif = scheduleMotifs[0], person, classroom
       const activityTop = y + header + periods.length * row;
       if (activity) {
         g.rect(x, activityTop, timeWidth, activityHeight, motif.header);
-        centerCell(g, 'Odpoledne', x, activityTop, timeWidth, activityHeight, 3.1, motif.ink);
+        centerCell(g, t("Odpoledne"), x, activityTop, timeWidth, activityHeight, 3.1, motif.ink);
         activity.forEach((entry, day) => {
           if (!blank) centerCell(g, entry, x + timeWidth + day * dayWidth, activityTop, dayWidth, activityHeight, 3.15, motif.ink);
         });
@@ -114,7 +115,7 @@ export function schedulePage({size, motif = scheduleMotifs[0], person, classroom
       }
       if (showNotes) {
         const notesTop = y + gridHeight + 5.5;
-        g.text('Poznámky', x, notesTop, {size: 3, color: motif.accent});
+        g.text(t("Poznámky"), x, notesTop, {size: 3, color: motif.accent});
         for (const offset of [4.5, 9.5]) g.line(x, notesTop + offset, x + gridWidth, notesTop + offset, motif.rule, 0.14);
         if (!blank) {
           visibleLines(g, notes, gridWidth, 3, 2).forEach((value, index) => {

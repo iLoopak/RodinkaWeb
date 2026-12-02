@@ -1,10 +1,11 @@
+import {t} from './tool-i18n.mjs';
 export const motifs = [
-  {version: 1, id: 'magic', name: 'Kouzelné Vánoce', paper: '#fffaf0', ink: '#25372f', sky: '#213b36', light: '#e5c181', land: '#46665b'},
-  {version: 1, id: 'nativity', name: 'Betlém a betlémská hvězda', paper: '#fff7ee', ink: '#4e272d', sky: '#4a2537', light: '#f5cb92', land: '#a65e59'},
-  {version: 1, id: 'snow', name: 'Zasněžená krajina', paper: '#f8fbff', ink: '#233c51', sky: '#2c536d', light: '#f7e5b6', land: '#94bdcd'},
-  {version: 1, id: 'storybook', name: 'Pohádková vesnička', paper: '#fff9f3', ink: '#512b39', sky: '#673e59', light: '#f6c7a2', land: '#b76f78'},
-  {version: 1, id: 'elegant', name: 'Elegantní Vánoce', paper: '#fffcf5', ink: '#303e35', sky: '#243c33', light: '#b08749', land: '#69806d'},
-  {version: 1, id: 'ink', name: 'Úsporný domácí tisk', paper: '#ffffff', ink: '#282828', sky: '#ffffff', light: '#555555', land: '#777777'},
+  {version: 1, id: 'magic', name: t("Kouzelné Vánoce"), paper: '#fffaf0', ink: '#25372f', sky: '#213b36', light: '#e5c181', land: '#46665b'},
+  {version: 1, id: 'nativity', name: t("Betlém a betlémská hvězda"), paper: '#fff7ee', ink: '#4e272d', sky: '#4a2537', light: '#f5cb92', land: '#a65e59'},
+  {version: 1, id: 'snow', name: t("Zasněžená krajina"), paper: '#f8fbff', ink: '#233c51', sky: '#2c536d', light: '#f7e5b6', land: '#94bdcd'},
+  {version: 1, id: 'storybook', name: t("Pohádková vesnička"), paper: '#fff9f3', ink: '#512b39', sky: '#673e59', light: '#f6c7a2', land: '#b76f78'},
+  {version: 1, id: 'elegant', name: t("Elegantní Vánoce"), paper: '#fffcf5', ink: '#303e35', sky: '#243c33', light: '#b08749', land: '#69806d'},
+  {version: 1, id: 'ink', name: t("Úsporný domácí tisk"), paper: '#ffffff', ink: '#282828', sky: '#ffffff', light: '#555555', land: '#777777'},
 ];
 
 export function star(g, x, y, radius, color) {

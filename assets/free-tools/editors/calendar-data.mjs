@@ -1,3 +1,5 @@
+import {toolLocale, toolTimeZone} from './tool-i18n.mjs';
+export {calendarHolidays, holidayCountries} from './calendar-holidays.mjs';
 export const firstYear = 1900;
 export const lastYear = 2199;
 const dayMs = 86_400_000;
@@ -7,8 +9,8 @@ const isoDay = (date) => date.getUTCDay() || 7;
 const dateKey = (date) => date.toISOString().slice(0, 10);
 
 export function suggestedCalendarYear(now = new Date()) {
-  const {year, month} = Object.fromEntries(new Intl.DateTimeFormat('cs-CZ', {
-    timeZone: 'Europe/Prague', year: 'numeric', month: 'numeric',
+  const {year, month} = Object.fromEntries(new Intl.DateTimeFormat(toolLocale, {
+    timeZone: toolTimeZone, year: 'numeric', month: 'numeric',
   }).formatToParts(now).map(({type, value}) => [type, value]));
   return Number(year) + (Number(month) >= 10 ? 1 : 0);
 }
@@ -46,38 +48,6 @@ export function monthGrid(year, month, firstDay = 1) {
       }),
     };
   });
-}
-
-// Dates verified against the Czech National Bank's published calendars.
-// Names use short Czech print labels, based on sections 1 and 2 of Act No. 245/2000.
-const czFixed = {
-  '01-01': 'Nový rok',
-  '05-01': 'Svátek práce',
-  '05-08': 'Den vítězství',
-  '07-05': 'Cyril a Metoděj',
-  '07-06': 'Upálení Jana Husa',
-  '09-28': 'Den české státnosti',
-  '10-28': 'Vznik Československa',
-  '11-17': 'Den boje za svobodu',
-  '12-24': 'Štědrý den',
-  '12-25': '1. svátek vánoční',
-  '12-26': '2. svátek vánoční',
-};
-const czMovable = {
-  2026: ['04-03', '04-06'],
-  2027: ['03-26', '03-29'],
-};
-
-export function holidayCountries(year) {
-  return Object.hasOwn(czMovable, year) ? [['CZ', 'Česko']] : [];
-}
-
-export function calendarHolidays(country, year) {
-  if (country !== 'CZ' || !Object.hasOwn(czMovable, year)) return new Map();
-  const [friday, monday] = czMovable[year];
-  return new Map(Object.entries({
-    ...czFixed, [friday]: 'Velký pátek', [monday]: 'Velikonoční pondělí',
-  }).map(([day, name]) => [`${year}-${day}`, name]));
 }
 
 export function calendarEvents(entries, year) {

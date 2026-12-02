@@ -1,29 +1,30 @@
+import {t} from './tool-i18n.mjs';
 import {paperSize, translatedGraphics, trimMarks} from '../document.mjs';
 import {frame, sprig, star} from './christmas-art.mjs';
 import {fitBlock, renderBlock} from './print-editor.mjs';
 
 export const voucherPresets = [
-  ['hug', 'Velké objetí', 'Jedno dlouhé objetí, kdykoli budeš chtít.'],
-  ['trip', 'Společný výlet', 'Vyber místo, kam se spolu vydáme. Svačinu zabalíme.'],
-  ['board-games', 'Večer deskových her', 'Dnes vybíráš hru ty. Na stole uděláme místo.'],
-  ['video-game', 'Společné hraní videohry', 'Vyber hru a zahrajeme si spolu.'],
-  ['movie', 'Filmový večer', 'Film podle tvého výběru a velká mísa popcornu.'],
-  ['breakfast', 'Snídaně do postele', 'Pomalé ráno se snídaní, kterou ti přineseme až do postele.'],
-  ['lunch', 'Výběr dnešního oběda', 'Naplánuj, co dnes budeme mít k obědu.'],
-  ['chores', 'Den bez domácích povinností', 'Dnes máš doma volno. O běžné povinnosti se postaráme.'],
-  ['mom', 'Čas jen s mámou', 'Chvíle jen pro nás dva. Co podnikneme, vybereš ty.'],
-  ['dad', 'Čas jen s tátou', 'Chvíle jen pro nás dva. Co podnikneme, vybereš ty.'],
-  ['baking', 'Společné pečení', 'Upečeme něco dobrého podle receptu, který vybereš.'],
-  ['cinema', 'Návštěva kina', 'Vstupenka na společnou návštěvu kina a film podle tvého výběru.'],
-  ['afternoon', 'Odpoledne podle tvého přání', 'Jedno odpoledne máme vyhrazené jen pro tvůj nápad.'],
-  ['custom', 'Vlastní poukázka', ''],
+  ['hug', t("Velké objetí"), t("Jedno dlouhé objetí, kdykoli budeš chtít.")],
+  ['trip', t("Společný výlet"), t("Vyber místo, kam se spolu vydáme. Svačinu zabalíme.")],
+  ['board-games', t("Večer deskových her"), t("Dnes vybíráš hru ty. Na stole uděláme místo.")],
+  ['video-game', t("Společné hraní videohry"), t("Vyber hru a zahrajeme si spolu.")],
+  ['movie', t("Filmový večer"), t("Film podle tvého výběru a velká mísa popcornu.")],
+  ['breakfast', t("Snídaně do postele"), t("Pomalé ráno se snídaní, kterou ti přineseme až do postele.")],
+  ['lunch', t("Výběr dnešního oběda"), t("Naplánuj, co dnes budeme mít k obědu.")],
+  ['chores', t("Den bez domácích povinností"), t("Dnes máš doma volno. O běžné povinnosti se postaráme.")],
+  ['mom', t("Čas jen s mámou"), t("Chvíle jen pro nás dva. Co podnikneme, vybereš ty.")],
+  ['dad', t("Čas jen s tátou"), t("Chvíle jen pro nás dva. Co podnikneme, vybereš ty.")],
+  ['baking', t("Společné pečení"), t("Upečeme něco dobrého podle receptu, který vybereš.")],
+  ['cinema', t("Návštěva kina"), t("Vstupenka na společnou návštěvu kina a film podle tvého výběru.")],
+  ['afternoon', t("Odpoledne podle tvého přání"), t("Jedno odpoledne máme vyhrazené jen pro tvůj nápad.")],
+  ['custom', t("Vlastní poukázka"), ''],
 ];
 
 export const voucherMotifs = [
-  {version: 1, id: 'botanical', name: 'Lístky a snítky', paper: '#f5f4e8', ink: '#253c32', land: '#557761', light: '#b67c39', accent: '#e5ecd9'},
-  {version: 1, id: 'confetti', name: 'Barevné konfety', paper: '#fff5e8', ink: '#563033', land: '#ac5859', light: '#c88a29', accent: '#f6ddd7'},
-  {version: 1, id: 'classic', name: 'Elegantní poukázka', paper: '#f7f4ff', ink: '#312a50', land: '#6a5a85', light: '#9b753c', accent: '#eae2f5'},
-  {version: 1, id: 'ink', name: 'Úsporný domácí tisk', paper: '#ffffff', ink: '#252525', land: '#616161', light: '#616161', accent: '#ffffff'},
+  {version: 1, id: 'botanical', name: t("Lístky a snítky"), paper: '#f5f4e8', ink: '#253c32', land: '#557761', light: '#b67c39', accent: '#e5ecd9'},
+  {version: 1, id: 'confetti', name: t("Barevné konfety"), paper: '#fff5e8', ink: '#563033', land: '#ac5859', light: '#c88a29', accent: '#f6ddd7'},
+  {version: 1, id: 'classic', name: t("Elegantní poukázka"), paper: '#f7f4ff', ink: '#312a50', land: '#6a5a85', light: '#9b753c', accent: '#eae2f5'},
+  {version: 1, id: 'ink', name: t("Úsporný domácí tisk"), paper: '#ffffff', ink: '#252525', land: '#616161', light: '#616161', accent: '#ffffff'},
 ];
 
 const width = 174;
@@ -58,9 +59,9 @@ function ornament(g, motif) {
 
 export function voucherPage({title, description, from, to, valid, terms, picture, motif = voucherMotifs[0]}, index) {
   return {
-    width, height, label: `Rodinná poukázka ${index + 1}`,
+    width, height, label: t("Rodinná poukázka {0}", index + 1),
     async draw(g, context) {
-      const titleBlock = fitBlock(g, title.trim() || 'Rodinná poukázka', 110, 17, 7.2, 4.7);
+      const titleBlock = fitBlock(g, title.trim() || t("Rodinná poukázka"), 110, 17, 7.2, 4.7);
       const titleY = 21;
       const descriptionY = 21 + titleBlock.lines.length * titleBlock.lineHeight + 1.5;
       const descriptionBlock = fitBlock(g, description.trim(), 110, 54 - descriptionY, 3.65, 2.85);
@@ -68,12 +69,12 @@ export function voucherPage({title, description, from, to, valid, terms, picture
       g.rect(127, 2, 45, 68, motif.accent);
       frame(g, 2, 2, 170, 68, motif.land);
       g.line(127, 2, 127, 70, motif.land);
-      g.text('Rodinná poukázka', 10, 10.5, {size: 3.3, color: motif.land});
+      g.text(t("Rodinná poukázka"), 10, 10.5, {size: 3.3, color: motif.land});
       renderBlock(g, titleBlock, 10, titleY, motif.ink);
       renderBlock(g, descriptionBlock, 10, descriptionY, motif.ink);
       g.line(10, 53, 118, 53, motif.land);
-      const people = [from.trim() && `Od ${from.trim()}`, to.trim() && `Pro ${to.trim()}`].filter(Boolean).join(' | ');
-      const details = [valid && `Platí do ${valid}`, terms.trim()].filter(Boolean).join(' | ');
+      const people = [from.trim() && t("Od {0}", from.trim()), to.trim() && t("Pro {0}", to.trim())].filter(Boolean).join(' | ');
+      const details = [valid && t("Platí do {0}", valid), terms.trim()].filter(Boolean).join(' | ');
       if (people) renderBlock(g, fitBlock(g, people, 109, 6, 3.5, 2.75), 10, 59, motif.ink);
       if (details) renderBlock(g, fitBlock(g, details, 109, 7, 3.5, 2.75), 10, 65, motif.ink);
       if (picture) await picture(g, context, 132, 9, 35, 54, motif.paper);
@@ -89,7 +90,7 @@ export function voucherSheets(vouchers, marks) {
     const sheet = vouchers.slice(first, first + 3);
     pages.push({
       ...paper,
-      label: `Tisková strana ${pages.length + 1}`,
+      label: t("Tisková strana {0}", pages.length + 1),
       async draw(g, context) {
         const x = (paper.width - width) / 2;
         for (const [index, voucher] of sheet.entries()) {

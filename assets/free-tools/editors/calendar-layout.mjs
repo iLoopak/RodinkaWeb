@@ -1,13 +1,14 @@
+import {t} from './tool-i18n.mjs';
 import {paperSize, wrapText} from '../document.mjs';
 import {monthGrid} from './calendar-data.mjs';
 
 export const calendarMotifs = [
-  {version: 1, id: 'minimal', name: 'Čistá mřížka', paper: '#ffffff', ink: '#27362f', accent: '#4c6455', rule: '#aeb8af', weekend: '#eef2ed', fill: '#d9e3da', land: '#719584', photo: 118},
-  {version: 1, id: 'family', name: 'Rodinné album', paper: '#fffaf1', ink: '#412d25', accent: '#864637', rule: '#bd9e8d', weekend: '#f9eae0', fill: '#f0d7bc', land: '#ba7d69', photo: 108},
-  {version: 1, id: 'play', name: 'Hravé barvy', paper: '#fffcf5', ink: '#352e51', accent: '#514174', rule: '#aaa0c0', weekend: '#eee8f6', fill: '#e8dff6', land: '#a888b7', photo: 103},
-  {version: 1, id: 'notes', name: 'Místo na poznámky', paper: '#f6f9fc', ink: '#23364a', accent: '#386184', rule: '#9eafbf', weekend: '#e6edf5', fill: '#d9e9ee', land: '#7398ac', photo: 96},
-  {version: 1, id: 'ink', name: 'Úsporný domácí tisk', paper: '#ffffff', ink: '#262626', accent: '#3e3e3e', rule: '#929292', weekend: '#ffffff', fill: '#ffffff', land: '#777777', photo: 104},
-  {version: 1, id: 'hero', name: 'Fotografie v hlavní roli', paper: '#ffffff', ink: '#253842', accent: '#385a65', rule: '#a2b6bb', weekend: '#edf3f3', fill: '#dfedeb', land: '#7fa7a1', photo: 138},
+  {version: 1, id: 'minimal', name: t("Čistá mřížka"), paper: '#ffffff', ink: '#27362f', accent: '#4c6455', rule: '#aeb8af', weekend: '#eef2ed', fill: '#d9e3da', land: '#719584', photo: 118},
+  {version: 1, id: 'family', name: t("Rodinné album"), paper: '#fffaf1', ink: '#412d25', accent: '#864637', rule: '#bd9e8d', weekend: '#f9eae0', fill: '#f0d7bc', land: '#ba7d69', photo: 108},
+  {version: 1, id: 'play', name: t("Hravé barvy"), paper: '#fffcf5', ink: '#352e51', accent: '#514174', rule: '#aaa0c0', weekend: '#eee8f6', fill: '#e8dff6', land: '#a888b7', photo: 103},
+  {version: 1, id: 'notes', name: t("Místo na poznámky"), paper: '#f6f9fc', ink: '#23364a', accent: '#386184', rule: '#9eafbf', weekend: '#e6edf5', fill: '#d9e9ee', land: '#7398ac', photo: 96},
+  {version: 1, id: 'ink', name: t("Úsporný domácí tisk"), paper: '#ffffff', ink: '#262626', accent: '#3e3e3e', rule: '#929292', weekend: '#ffffff', fill: '#ffffff', land: '#777777', photo: 104},
+  {version: 1, id: 'hero', name: t("Fotografie v hlavní roli"), paper: '#ffffff', ink: '#253842', accent: '#385a65', rule: '#a2b6bb', weekend: '#edf3f3', fill: '#dfedeb', land: '#7fa7a1', photo: 138},
 ];
 
 export function calendarPhotoBox({orientation, binding, motif, notes}, cover) {
@@ -65,7 +66,7 @@ function drawGrid(g, opts, month, grid) {
   const rowHeight = (grid.height - 8) / 6;
   const font = column > 26 ? 2.65 : 2.45;
   const lineHeight = font * 1.24;
-  if (weeks) g.text('Týd.', grid.x + 0.8, grid.y + 5.2, {size: 2.8, color: motif.accent});
+  if (weeks) g.text(t("Týd."), grid.x + 0.8, grid.y + 5.2, {size: 2.8, color: motif.accent});
   for (const [dayIndex, label] of locale.weekdays.entries()) {
     g.text(label, grid.x + weekWidth + column * (dayIndex + 0.5), grid.y + 5.2,
       {size: 3.25, color: motif.ink, align: 'center'});
@@ -105,7 +106,7 @@ function drawGrid(g, opts, month, grid) {
 
 function drawNotes(g, grid, motif) {
   const top = grid.y + grid.height + 5.3;
-  g.text('Poznámky', grid.x, top, {size: 3.1, color: motif.accent});
+  g.text(t("Poznámky"), grid.x, top, {size: 3.1, color: motif.accent});
   for (const offset of [4, 9.5, 15]) {
     g.line(grid.x, top + offset, grid.x + grid.width, top + offset, motif.rule, 0.16);
   }
@@ -120,13 +121,13 @@ export function calendarPage(opts, month, picture) {
   const top = binding ? 23 : 12;
   return {
     ...dimensions,
-    label: isCover ? 'Titulní strana' : `${locale.months[month]} ${year}`,
+    label: isCover ? t("Titulní strana") : `${locale.months[month]} ${year}`,
     async draw(g, context) {
       g.rect(8, top - 3, width - 16, height - top - 5, motif.paper);
       if (picture) await picture(g, context, photo);
       else drawPlaceholder(g, photo, motif);
       if (isCover) {
-        g.text('Rodinný fotokalendář', width / 2, top + 12, {size: 9, color: motif.accent, align: 'center'});
+        g.text(t("Rodinný fotokalendář"), width / 2, top + 12, {size: 9, color: motif.accent, align: 'center'});
         g.text(String(year), width / 2, top + 31, {size: 15, color: motif.ink, align: 'center'});
         return;
       }

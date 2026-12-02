@@ -1,19 +1,20 @@
+import {t} from './tool-i18n.mjs';
 import {selectField, templatePicker} from '../controls.mjs';
 import {invitationMotifs} from './invitation-art.mjs';
 import {invitationPage} from './invitation-layout.mjs';
 import {mountPrintEditor, pictureField, textField} from './print-editor.mjs';
 
-const template = templatePicker('Motiv pozvánky', invitationMotifs, 'balloons');
-const size = selectField('Formát pozvánky', [['a6', 'A6 (105 × 148 mm)'], ['a5', 'A5 (148 × 210 mm)']], 'a6');
-const name = textField('Jméno oslavence', {limit: 45});
-const age = textField('Věk (volitelné)', {type: 'number'});
+const template = templatePicker(t("Motiv pozvánky"), invitationMotifs, 'balloons');
+const size = selectField(t("Formát pozvánky"), [['a6', 'A6 (105 × 148 mm)'], ['a5', 'A5 (148 × 210 mm)']], 'a6');
+const name = textField(t("Jméno oslavence"), {limit: 45});
+const age = textField(t("Věk (volitelné)"), {type: 'number'});
 age.input.min = 1;
 age.input.max = 120;
-const date = textField('Datum oslavy', {type: 'date'});
-const time = textField('Čas oslavy', {type: 'time'});
-const place = textField('Místo oslavy', {limit: 90});
-const message = textField('Vlastní text pozvánky', {limit: 200, lines: 4, value: 'Těšíme se, že oslavíme narozeniny společně!'});
-const contact = textField('Kontakt pro potvrzení účasti (volitelné)', {limit: 60});
+const date = textField(t("Datum oslavy"), {type: 'date'});
+const time = textField(t("Čas oslavy"), {type: 'time'});
+const place = textField(t("Místo oslavy"), {limit: 90});
+const message = textField(t("Vlastní text pozvánky"), {limit: 200, lines: 4, value: t("Těšíme se, že oslavíme narozeniny společně!")});
+const contact = textField(t("Kontakt pro potvrzení účasti (volitelné)"), {limit: 60});
 const picture = pictureField(() => editor.refresh());
 
 const pages = () => {
@@ -30,8 +31,8 @@ const editor = mountPrintEditor({
   fields: [template.wrapper, size.wrapper, name.wrapper, age.wrapper, date.wrapper, time.wrapper,
     place.wrapper, message.wrapper, contact.wrapper, ...picture.fields],
   actions: [
-    {label: 'Připravit pozvánku v PDF', filename: 'narozeninova-pozvanka.pdf', format: 'pdf', paper, orientation: 'portrait', documents: pages},
-    {label: 'Připravit pozvánku jako PNG', filename: 'narozeninova-pozvanka.png', format: 'png', paper, orientation: 'portrait', documents: pages},
+    {label: t("Připravit pozvánku v PDF"), filename: t("narozeninova-pozvanka.pdf"), format: 'pdf', paper, orientation: 'portrait', documents: pages},
+    {label: t("Připravit pozvánku jako PNG"), filename: t("narozeninova-pozvanka.png"), format: 'png', paper, orientation: 'portrait', documents: pages},
   ],
   pages, returnTo: name.input, templateIds: invitationMotifs.map(({id}) => id),
 });

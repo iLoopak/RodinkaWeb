@@ -33,7 +33,7 @@ test('locale and suggested year follow Czech calendar conventions and Prague tim
 });
 
 test('holidays are explicitly scoped by country and verified year', () => {
-  assert.deepEqual(holidayCountries(2027), [['CZ', 'Česko']]);
+  assert.deepEqual(holidayCountries(2027).map(([country]) => country), ['CZ', 'SK', 'DE', 'PL', 'GB-EAW']);
   assert.deepEqual(holidayCountries(2028), []);
   const holidays = calendarHolidays('CZ', 2027);
   assert.equal(holidays.size, 13);
@@ -41,7 +41,15 @@ test('holidays are explicitly scoped by country and verified year', () => {
   assert.equal(holidays.get('2027-03-29'), 'Velikonoční pondělí');
   assert.equal(calendarHolidays('CZ', 2026).get('2026-04-06'), 'Velikonoční pondělí');
   assert.equal(calendarHolidays('CZ', 2028).size, 0);
-  assert.equal(calendarHolidays('SK', 2027).size, 0);
+  assert.equal(calendarHolidays('SK', 2026).size, 0);
+  assert.equal(calendarHolidays('SK', 2027).has('2027-09-15'), true);
+  assert.equal(calendarHolidays('SK', 2027).has('2027-09-01'), false);
+  assert.equal(calendarHolidays('DE', 2027).has('2027-10-03'), true);
+  assert.equal(calendarHolidays('DE', 2027).has('2027-01-06'), false);
+  assert.equal(calendarHolidays('PL', 2027).has('2027-12-24'), true);
+  assert.equal(calendarHolidays('PL', 2027).has('2027-05-27'), true);
+  assert.equal(calendarHolidays('GB-EAW', 2027).has('2027-12-27'), true);
+  assert.equal(calendarHolidays('GB-EAW', 2027).has('2027-12-25'), false);
 });
 
 test('custom entries preserve order, repeat by date and skip leap days in ordinary years', () => {

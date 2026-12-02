@@ -1,27 +1,28 @@
+import {t} from './tool-i18n.mjs';
 import {selectField, templatePicker} from '../controls.mjs';
 import {motifs} from './christmas-art.mjs';
 import {pictureField, editorButton, mountPrintEditor, textField} from './print-editor.mjs';
 import {draftLetter, letterDrafts, letterPage} from './letter-layout.mjs';
 
-const template = templatePicker('Vánoční motiv', motifs, 'magic');
+const template = templatePicker(t("Vánoční motiv"), motifs, 'magic');
 const picture = pictureField(() => editor.refresh());
-const variant = selectField('Textová předloha', letterDrafts, 'winter');
-const name = textField('Jméno dítěte', {limit: 60});
-const greeting = textField('Oslovení před jménem', {limit: 45});
-greeting.input.placeholder = 'Například Milá';
-const age = textField('Věk (volitelné)', {type: 'number'});
+const variant = selectField(t("Textová předloha"), letterDrafts, 'winter');
+const name = textField(t("Jméno dítěte"), {limit: 60});
+const greeting = textField(t("Oslovení před jménem"), {limit: 45});
+greeting.input.placeholder = t("Například Milá");
+const age = textField(t("Věk (volitelné)"), {type: 'number'});
 age.input.min = '1';
 age.input.max = '120';
-const praise = textField('Pochvala (volitelné)', {limit: 220, lines: 2});
-praise.input.placeholder = 'Mám radost, jak pomáháš mladšímu bráškovi.';
-const memory = textField('Přání nebo zážitek (volitelné)', {limit: 220, lines: 2});
-memory.input.placeholder = 'Pořád si pamatuju váš výlet do zasněženého lesa.';
-const body = textField('Výsledný text dopisu', {limit: 1400, lines: 8});
-const signature = textField('Podpis', {limit: 66, value: 'Tvůj Ježíšek'});
-const regenerate = editorButton('Sestavit text z údajů');
+const praise = textField(t("Pochvala (volitelné)"), {limit: 220, lines: 2});
+praise.input.placeholder = t("Mám radost, jak pomáháš mladšímu bráškovi.");
+const memory = textField(t("Přání nebo zážitek (volitelné)"), {limit: 220, lines: 2});
+memory.input.placeholder = t("Pořád si pamatuju váš výlet do zasněženého lesa.");
+const body = textField(t("Výsledný text dopisu"), {limit: 1400, lines: 8});
+const signature = textField(t("Podpis"), {limit: 66, value: t("Tvůj Ježíšek")});
+const regenerate = editorButton(t("Sestavit text z údajů"));
 const personal = document.createElement('details');
 const summary = document.createElement('summary');
-summary.textContent = 'Přidat věk, pochvalu nebo zážitek';
+summary.textContent = t("Přidat věk, pochvalu nebo zážitek");
 personal.className = 'free-tool-personal';
 personal.append(summary, age.wrapper, praise.wrapper, memory.wrapper);
 let customized = false;
@@ -49,7 +50,7 @@ const pages = () => [letterPage({
 const editor = mountPrintEditor({
   fields: [template.wrapper, ...picture.fields, variant.wrapper, name.wrapper, greeting.wrapper, personal,
     body.wrapper, regenerate, signature.wrapper],
-  actions: [{label: 'Připravit PDF A4', filename: 'dopis-od-jeziska.pdf', format: 'pdf', orientation: 'portrait',
+  actions: [{label: t("Připravit PDF A4"), filename: t("dopis-od-jeziska.pdf"), format: 'pdf', orientation: 'portrait',
     paper: () => 'a4', documents: pages}],
   pages, returnTo: body.input, templateIds: motifs.map(({id}) => id),
 });

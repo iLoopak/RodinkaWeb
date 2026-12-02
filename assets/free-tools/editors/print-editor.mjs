@@ -1,3 +1,4 @@
+import {t} from './tool-i18n.mjs';
 import {downloadResult, documentPreview, photoPicker, selectField} from '../controls.mjs';
 import {exportPdf, exportPng, wrapText} from '../document.mjs';
 import {cropPhoto} from '../photos.mjs';
@@ -31,12 +32,12 @@ export function checkboxField(label, checked = false) {
   return {wrapper, input};
 }
 
-export function pictureField(refresh, label = 'Vlastní fotka nebo obrázek (volitelné)') {
-  const placement = selectField('Umístění vlastního obrázku', [
-    ['contain', 'Zobrazit celý obrázek'],
-    ['cover', 'Vyplnit plochu'],
+export function pictureField(refresh, label = t("Vlastní fotka nebo obrázek (volitelné)")) {
+  const placement = selectField(t("Umístění vlastního obrázku"), [
+    ['contain', t("Zobrazit celý obrázek")],
+    ['cover', t("Vyplnit plochu")],
   ], 'contain');
-  const remove = editorButton('Odebrat vlastní obrázek');
+  const remove = editorButton(t("Odebrat vlastní obrázek"));
   const group = document.createElement('div');
   const selected = document.createElement('p');
   selected.setAttribute('role', 'status');
@@ -105,13 +106,13 @@ export function renderBlock(graphics, block, x, y, color) {
 }
 
 const errorCopy = {
-  calendar_year: 'Zadejte rok od 1900 do 2199.',
-  invalid_year: 'Zadejte rok PF jako čtyřmístné číslo.',
-  image_decode: 'Tento obrázek se nepodařilo otevřít. Zkuste třeba soubor JPG, PNG nebo WebP.',
-  too_large: 'Obrázek je příliš velký. Vyberte menší soubor (nejvýše 32 MB a 50 megapixelů).',
-  text_overflow: 'Text je pro vybraný formát příliš dlouhý. Zkraťte ho nebo uberte prázdné řádky.',
-  unsupported_text: 'Některý znak v textu tiskové písmo neumí. Zkuste odstranit emoji nebo zvláštní symbol.',
-  export_failed: 'Soubor se nepodařilo vytvořit. Zkuste export znovu.',
+  calendar_year: t("Zadejte rok od 1900 do 2199."),
+  invalid_year: t("Zadejte rok PF jako čtyřmístné číslo."),
+  image_decode: t("Tento obrázek se nepodařilo otevřít. Zkuste třeba soubor JPG, PNG nebo WebP."),
+  too_large: t("Obrázek je příliš velký. Vyberte menší soubor (nejvýše 32 MB a 50 megapixelů)."),
+  text_overflow: t("Text je pro vybraný formát příliš dlouhý. Zkraťte ho nebo uberte prázdné řádky."),
+  unsupported_text: t("Některý znak v textu tiskové písmo neumí. Zkuste odstranit emoji nebo zvláštní symbol."),
+  export_failed: t("Soubor se nepodařilo vytvořit. Zkuste export znovu."),
 };
 
 export function mountPrintEditor({fields, actions, pages, returnTo, templateIds, previewControls = [], cancellable = false}) {
@@ -123,7 +124,7 @@ export function mountPrintEditor({fields, actions, pages, returnTo, templateIds,
   controls.append(...fields);
   const previewColumn = document.createElement('section');
   const previewTitle = document.createElement('h2');
-  previewTitle.textContent = 'Náhled k tisku';
+  previewTitle.textContent = t("Náhled k tisku");
   const preview = document.createElement('div');
   preview.className = 'free-tool-preview';
   const previewError = document.createElement('p');
@@ -137,10 +138,10 @@ export function mountPrintEditor({fields, actions, pages, returnTo, templateIds,
   exportButtons.className = 'free-tool-actions';
   const exportStatus = document.createElement('p');
   exportStatus.setAttribute('role', 'status');
-  const cancel = editorButton('Zrušit export');
+  const cancel = editorButton(t("Zrušit export"));
   cancel.hidden = true;
   const progress = document.createElement('progress');
-  progress.setAttribute('aria-label', 'Průběh exportu');
+  progress.setAttribute('aria-label', t("Průběh exportu"));
   progress.hidden = true;
   let controller;
   cancel.addEventListener('click', () => controller?.abort());
@@ -156,9 +157,9 @@ export function mountPrintEditor({fields, actions, pages, returnTo, templateIds,
     track('start');
   };
   const download = downloadResult(result, {
-    ready: 'Soubor je připravený ke stažení.',
-    download: 'Stáhnout soubor',
-    edit: 'Vrátit se k úpravám',
+    ready: t("Soubor je připravený ke stažení."),
+    download: t("Stáhnout soubor"),
+    edit: t("Vrátit se k úpravám"),
     returnTo,
   }, () => track('download', lastExport));
 
@@ -169,7 +170,7 @@ export function mountPrintEditor({fields, actions, pages, returnTo, templateIds,
       const details = {format, paper_size: paper(), orientation: typeof orientation === 'function' ? orientation() : orientation};
       download.clear();
       buttons.forEach((control) => { control.disabled = true; });
-      exportStatus.textContent = 'Připravuji soubor…';
+      exportStatus.textContent = t("Připravuji soubor…");
       track('export_start', details);
       try {
         const snapshot = documents();
@@ -184,7 +185,7 @@ export function mountPrintEditor({fields, actions, pages, returnTo, templateIds,
           onProgress(completed, total) {
             if (!controller || controller.signal.aborted) return;
             progress.value = completed;
-            exportStatus.textContent = `Připraveno ${completed} z ${total} stran.`;
+            exportStatus.textContent = t("Připraveno {0} z {1} stran.", completed, total);
           },
         }) : await exportPng(snapshot[0]);
         if (current !== revision) return;
@@ -195,7 +196,7 @@ export function mountPrintEditor({fields, actions, pages, returnTo, templateIds,
       } catch (error) {
         if (current !== revision) return;
         if (error.name === 'AbortError') {
-          exportStatus.textContent = 'Export byl zrušen.';
+          exportStatus.textContent = t("Export byl zrušen.");
           return;
         }
         const message = errorCopy[error.message] || errorCopy.export_failed;
@@ -206,7 +207,7 @@ export function mountPrintEditor({fields, actions, pages, returnTo, templateIds,
         controller = undefined;
         cancel.hidden = progress.hidden = true;
         buttons.forEach((control) => { control.disabled = false; });
-        if (exportStatus.textContent === 'Připravuji soubor…') exportStatus.textContent = '';
+        if (exportStatus.textContent === t("Připravuji soubor…")) exportStatus.textContent = '';
       }
     });
     exportButtons.append(button);
@@ -232,7 +233,7 @@ export function mountPrintEditor({fields, actions, pages, returnTo, templateIds,
         await display(pages());
         if (current === previewRevision) previewError.textContent = '';
       } catch (error) {
-        if (current === previewRevision) previewError.textContent = errorCopy[error.message] || 'Náhled se nepodařilo vytvořit.';
+        if (current === previewRevision) previewError.textContent = errorCopy[error.message] || t("Náhled se nepodařilo vytvořit.");
       }
     }, 140);
   };

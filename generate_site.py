@@ -2111,6 +2111,7 @@ def alternates(page_key: str) -> str:
 
 def schema(page_key: str, locale: str, name: str, description: str) -> str:
     path = PATHS[page_key][locale]
+    image, width, height = social_preview(page_key, locale)
     graph = {
         "@context": "https://schema.org",
         "@graph": [
@@ -2154,20 +2155,23 @@ def schema(page_key: str, locale: str, name: str, description: str) -> str:
                 "inLanguage": LOCALES[locale]["lang"],
                 "isPartOf": {"@id": f"{SITE_URL}/#website"},
                 "about": {"@id": f"{SITE_URL}/#webapp"},
-                "primaryImageOfPage": {"@id": f"{og_image_url(locale)}#image"},
+                "primaryImageOfPage": {"@id": f"{image}#image"},
             },
             {
                 "@type": "ImageObject",
-                "@id": f"{og_image_url(locale)}#image",
-                "url": og_image_url(locale),
-                "contentUrl": og_image_url(locale),
-                "width": OG_IMAGE_WIDTH,
-                "height": OG_IMAGE_HEIGHT,
+                "@id": f"{image}#image",
+                "url": image,
+                "contentUrl": image,
+                "width": width,
+                "height": height,
             },
         ],
     }
     if page_key in COMPARE_KEYS:
         graph["@graph"].extend(comparison_schema_nodes(page_key, locale, name, description))
+    if page_key in FREE_TOOL_PATHS:
+        webpage = next(item for item in graph["@graph"] if item["@type"] == "WebPage")
+        graph["@graph"].extend(ft.schema_nodes(page_key, locale, webpage, canonical))
     proof = PRODUCT_PROOFS.get(page_key)
     if proof:
         proof_url = canonical(localized_product_src(proof["src"], locale))
@@ -2244,9 +2248,19 @@ def consent_panel(locale: str) -> str:
     </section>'''
 
 
+def social_preview(page_key: str, locale: str) -> tuple[str, int, int]:
+    edition = ft.tool_edition(page_key, locale)
+    if edition:
+        return canonical(edition.sample), 640, 480
+    return og_image_url(locale), OG_IMAGE_WIDTH, OG_IMAGE_HEIGHT
+
+
 def head(page_key: str, locale: str, data: dict) -> str:
     cfg = LOCALES[locale]
     path = PATHS[page_key][locale]
+    image, image_width, image_height = social_preview(page_key, locale)
+    edition = ft.tool_edition(page_key, locale)
+    image_alt = edition.sample_alt if edition else data["og_alt"]
     other_locales = "\n".join(
         f'    <meta property="og:locale:alternate" content="{LOCALES[other]["og_locale"]}" />'
         for other in LOCALE_CODES if other != locale and other in PATHS[page_key]
@@ -2284,15 +2298,15 @@ def head(page_key: str, locale: str, data: dict) -> str:
     <meta property="og:site_name" content="Rodinka" />
     <meta property="og:locale" content="{cfg["og_locale"]}" />
 {other_locales}
-    <meta property="og:image" content="{og_image_url(locale)}" />
-    <meta property="og:image:width" content="{OG_IMAGE_WIDTH}" />
-    <meta property="og:image:height" content="{OG_IMAGE_HEIGHT}" />
-    <meta property="og:image:alt" content="{esc(data["og_alt"])}" />
+    <meta property="og:image" content="{image}" />
+    <meta property="og:image:width" content="{image_width}" />
+    <meta property="og:image:height" content="{image_height}" />
+    <meta property="og:image:alt" content="{esc(image_alt)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="{esc(data["og_title"])}" />
     <meta name="twitter:description" content="{esc(data["og_description"])}" />
-    <meta name="twitter:image" content="{og_image_url(locale)}" />
-    <meta name="twitter:image:alt" content="{esc(data["og_alt"])}" />
+    <meta name="twitter:image" content="{image}" />
+    <meta name="twitter:image:alt" content="{esc(image_alt)}" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
@@ -3578,6 +3592,10 @@ def render_llms_txt() -> str:
         links += f'\n- [{founder.COPY[locale][0]}]({canonical(PATHS["founder"][locale])})'
         if locale in FREE_TOOL_PATHS.get(ft.CATALOG_KEY, {}):
             links += f'\n- [{ft.CATALOG[locale]["title"]}]({canonical(PATHS[ft.CATALOG_KEY][locale])})'
+            links += "".join(
+                f'\n- [{tool.editions[locale].title}]({canonical(PATHS[ft.PREFIX + tool.id][locale])})'
+                for tool in ft.TOOLS if locale in tool.editions
+            )
         sections.append(f"## {heading}\n{links}")
     body = "\n\n".join(sections)
     return f"""# Rodinka
@@ -4157,7 +4175,7 @@ def write_free_tool_pages(locale: str) -> None:
         feature_link = (PATHS[feature][locale], LLMS_LABELS[locale][feature])
         meta, content = ft.render_tool(tool, locale, FREE_TOOL_PATHS, feature_link, store_buttons)
         write_page(output_path(PATHS[key][locale]), page_shell(key, locale, meta, content))
-        write_page(output_path(ft.editor_url(tool.id, locale)), ft.editor_document(tool.id, locale))
+        write_page(output_path(ft.editor_url(tool.id, locale)), ft.editor_document(tool.id, locale, tool.editions[locale].title))
 
 
 def main() -> None:

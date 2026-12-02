@@ -338,14 +338,18 @@ def main() -> int:
         expected_og_locale = {"cs": "cs_CZ", "sk": "sk_SK", "en": "en_US", "de": "de_DE", "pl": "pl_PL"}[locale]
         if parser.meta.get("og:locale") != expected_og_locale:
             errors.append(f"{path}: incorrect og:locale")
-        expected_og_image = f"{SITE}/" + ("og-image.png" if locale == "cs" else f"og-image-{locale}.png")
+        edition = ft.tool_edition(family, locale)
+        default_og_image = "og-image.png" if locale == "cs" else f"og-image-{locale}.png"
+        expected_og_image = f"{SITE}{edition.sample}" if edition else f"{SITE}/{default_og_image}"
         if parser.meta.get("og:image") != expected_og_image or parser.meta.get("twitter:image") != expected_og_image:
             errors.append(f"{path}: social image is not localized for {locale}")
         image_file = ROOT / urlparse(expected_og_image).path.lstrip("/")
+        if edition and not image_file.is_file():
+            errors.append(f"{path}: missing localized sample {edition.sample}")
         if image_file.is_file():
-            width, height = png_dimensions(image_file)
+            width, height = (640, 480) if edition else png_dimensions(image_file)
             if parser.meta.get("og:image:width") != str(width) or parser.meta.get("og:image:height") != str(height):
-                errors.append(f"{path}: social image dimensions do not match the PNG")
+                errors.append(f"{path}: incorrect social image dimensions")
 
         expected_alternates = {code: canonical_url(family, code) for code in FAMILIES[family]}
         if "cs" in FAMILIES[family]:
@@ -368,6 +372,12 @@ def main() -> int:
                 webpages = [item for item in graph if item.get("@type") == "WebPage"]
                 if not webpages or webpages[0].get("inLanguage") != locale:
                     errors.append(f"{path}: JSON-LD WebPage language mismatch")
+                if edition:
+                    tool_id = expected_canonical + "#tool"
+                    if (not webpages or webpages[0].get("mainEntity") != {"@id": tool_id}
+                        or not any(item.get("@id") == tool_id and item.get("isAccessibleForFree") is True
+                                   and item.get("inLanguage") == locale for item in webapps)):
+                        errors.append(f"{path}: missing localized free tool entity")
                 if family in PRIMARY_PROOF_BY_FAMILY:
                     proof_path = localized_product_path(PRIMARY_PROOF_BY_FAMILY[family], locale)
                     proof_url = f"{SITE}{proof_path}"
