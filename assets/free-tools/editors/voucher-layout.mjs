@@ -43,9 +43,17 @@ function ornament(g, motif) {
     }
     return;
   }
-  g.polygon([[149, 15], [162, 34], [149, 53], [136, 34]], motif.land);
-  g.polygon([[149, 17], [160, 34], [149, 51], [138, 34]], motif.accent);
-  star(g, 149, 34, 7, motif.light);
+  frame(g, 138, 30, 22, 18, motif.land);
+  g.rect(137, 27, 24, 5, motif.accent);
+  frame(g, 137, 27, 24, 5, motif.land);
+  g.line(149, 27, 149, 48, motif.land, 0.55);
+  for (const direction of [-1, 1]) {
+    const side = 149 + direction * 7;
+    g.line(149, 27, side, 24, motif.land, 0.55);
+    g.line(side, 24, side, 20, motif.land, 0.55);
+    g.line(side, 20, 149 + direction * 3, 21, motif.land, 0.55);
+    g.line(149 + direction * 3, 21, 149, 27, motif.land, 0.55);
+  }
 }
 
 export function voucherPage({title, description, from, to, valid, terms, picture, motif = voucherMotifs[0]}, index) {
