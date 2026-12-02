@@ -22,7 +22,16 @@ export function editorButton(label, primary = false) {
   return button;
 }
 
-export function christmasPictureField(refresh) {
+export function checkboxField(label, checked = false) {
+  const wrapper = document.createElement('label');
+  const input = document.createElement('input');
+  input.type = 'checkbox';
+  input.checked = checked;
+  wrapper.append(input, label);
+  return {wrapper, input};
+}
+
+export function pictureField(refresh, label = 'Vlastní fotka nebo obrázek (volitelné)') {
   const placement = selectField('Umístění vlastního obrázku', [
     ['contain', 'Zobrazit celý obrázek'],
     ['cover', 'Vyplnit plochu'],
@@ -36,7 +45,7 @@ export function christmasPictureField(refresh) {
   group.append(selected, placement.wrapper, remove);
   let file;
   let preview;
-  const upload = photoPicker('Vlastní fotka nebo obrázek (volitelné)', {onFiles(files) {
+  const upload = photoPicker(label, {onFiles(files) {
     if (!files.length) return;
     file = files[0];
     selected.textContent = file.name;
@@ -96,6 +105,7 @@ export function renderBlock(graphics, block, x, y, color) {
 }
 
 const errorCopy = {
+  invalid_year: 'Zadejte rok PF jako čtyřmístné číslo.',
   image_decode: 'Tento obrázek se nepodařilo otevřít. Zkuste třeba soubor JPG, PNG nebo WebP.',
   too_large: 'Obrázek je příliš velký. Vyberte menší soubor (nejvýše 32 MB a 50 megapixelů).',
   text_overflow: 'Text je pro vybraný formát příliš dlouhý. Zkraťte ho nebo uberte prázdné řádky.',
@@ -103,7 +113,7 @@ const errorCopy = {
   export_failed: 'Soubor se nepodařilo vytvořit. Zkuste export znovu.',
 };
 
-export function mountChristmasEditor({fields, actions, pages, returnTo, templateIds}) {
+export function mountPrintEditor({fields, actions, pages, returnTo, templateIds}) {
   const editor = document.querySelector('#editor');
   const workspace = document.createElement('div');
   workspace.className = 'free-tool-workspace';
@@ -129,7 +139,13 @@ export function mountChristmasEditor({fields, actions, pages, returnTo, template
   let lastExport;
   let revision = 0;
   let previewTimer;
+  let started = false;
   const track = (event, details) => emitEditorEvent(event, details, templateIds);
+  const start = () => {
+    if (started) return;
+    started = true;
+    track('start');
+  };
   const download = downloadResult(result, {
     ready: 'Soubor je připravený ke stažení.',
     download: 'Stáhnout soubor',
@@ -186,7 +202,7 @@ export function mountChristmasEditor({fields, actions, pages, returnTo, template
     }, 140);
   };
   controls.addEventListener('input', refresh);
-  controls.addEventListener('input', () => track('start'), {once: true});
+  controls.addEventListener('input', start, {once: true});
   refresh();
-  return {refresh, track};
+  return {refresh, start, track};
 }

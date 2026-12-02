@@ -40,4 +40,4 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/rodinka-browser" --no-audit --no-fund playwright@1.58.2
           "$RUNNER_TEMP/rodinka-browser/node_modules/.bin/playwright" install --with-deps chromium
           node tools/test_free_tools_browser.cjs
-          node tools/test_christmas_browser.cjs
+          node tools/test_family_tools_pages.cjs

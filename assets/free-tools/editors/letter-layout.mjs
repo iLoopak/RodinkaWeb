@@ -1,5 +1,5 @@
 import {paperSize} from '../document.mjs';
-import {fitBlock, renderBlock} from './christmas-editor.mjs';
+import {fitBlock, renderBlock} from './print-editor.mjs';
 import {frame, motifs, sprig, star, winterScene} from './christmas-art.mjs';
 
 export const letterDrafts = [
