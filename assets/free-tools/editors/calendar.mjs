@@ -1,28 +1,29 @@
+import {t, toolLocale} from './tool-i18n.mjs';
 import {photoPicker, selectField, templatePicker} from '../controls.mjs';
 import {calendarEvents, calendarHolidays, calendarLocale, firstYear, holidayCountries, lastYear, suggestedCalendarYear} from './calendar-data.mjs';
 import {calendarMotifs, calendarPage} from './calendar-layout.mjs';
 import {calendarPhotoRenderer} from './calendar-photos.mjs';
 import {checkboxField, editorButton, mountPrintEditor, textField} from './print-editor.mjs';
 
-const locale = calendarLocale('cs-CZ');
-const labels = [...locale.months, 'Titulní strana'];
+const locale = calendarLocale(toolLocale);
+const labels = [...locale.months, t("Titulní strana")];
 const coverIndex = 12;
 const monthIndexes = locale.months.map((_, index) => index);
 const photos = Array(labels.length).fill(null);
 const events = [];
 const state = {selected: 0};
 const slotTransfer = 'application/x-rodinka-calendar-slot';
-const year = textField('Rok kalendáře', {type: 'number', value: String(suggestedCalendarYear())});
+const year = textField(t("Rok kalendáře"), {type: 'number', value: String(suggestedCalendarYear())});
 year.input.min = firstYear;
 year.input.max = lastYear;
-const orientation = selectField('Orientace A4', [['portrait', 'Na výšku'], ['landscape', 'Na šířku']], 'portrait');
-const template = templatePicker('Vzhled fotokalendáře', calendarMotifs, 'minimal');
-const cover = checkboxField('Přidat titulní stranu');
-const binding = checkboxField('Nechat místo na vazbu nebo zavěšení');
-const notes = checkboxField('Přidat místo na poznámky');
-const weekends = checkboxField('Zvýraznit víkendy', true);
-const weeks = checkboxField('Přidat čísla týdnů (ISO)');
-const country = selectField('Svátky podle země', [], '');
+const orientation = selectField(t("Orientace A4"), [['portrait', t("Na výšku")], ['landscape', t("Na šířku")]], 'portrait');
+const template = templatePicker(t("Vzhled fotokalendáře"), calendarMotifs, 'minimal');
+const cover = checkboxField(t("Přidat titulní stranu"));
+const binding = checkboxField(t("Nechat místo na vazbu nebo zavěšení"));
+const notes = checkboxField(t("Přidat místo na poznámky"));
+const weekends = checkboxField(t("Zvýraznit víkendy"), true);
+const weeks = checkboxField(t("Přidat čísla týdnů (ISO)"));
+const country = selectField(t("Svátky podle země"), [], '');
 const photoList = document.createElement('div');
 photoList.className = 'free-tool-calendar-months';
 const bulkState = document.createElement('p');
@@ -30,7 +31,7 @@ bulkState.setAttribute('role', 'status');
 const quality = document.createElement('p');
 quality.setAttribute('role', 'status');
 const renderer = calendarPhotoRenderer((dpi) => {
-  quality.textContent = dpi < 220 ? `Tento výřez má pro tisk nízké rozlišení (asi ${dpi} DPI). Zmenšete přiblížení nebo vyberte větší fotku.` : '';
+  quality.textContent = dpi < 220 ? t("Tento výřez má pro tisk nízké rozlišení (asi {0} DPI). Zmenšete přiblížení nebo vyberte větší fotku.", dpi) : '';
 });
 
 function settingGroup(label, ...fields) {
@@ -45,7 +46,7 @@ function settingGroup(label, ...fields) {
 function updateCountries() {
   const previous = country.select.value;
   const options = holidayCountries(Number(year.input.value));
-  country.select.replaceChildren(new Option('Bez zobrazení svátků', ''),
+  country.select.replaceChildren(new Option(t("Bez zobrazení svátků"), ''),
     ...options.map(([id, name]) => new Option(name, id)));
   country.select.value = options.some(([id]) => id === previous) ? previous : '';
 }
@@ -60,15 +61,15 @@ function assignBatch(files) {
   const count = Math.min(available.length, files.length);
   for (let index = 0; index < count; index += 1) photos[available[index]] = createPhoto(files[index]);
   if (available.slice(0, count).includes(coverIndex)) cover.input.checked = true;
-  bulkState.textContent = count ? `Přiřazeno ${count} z ${files.length} vybraných fotek. Obsazené měsíce můžete upravit jednotlivě.`
-    : 'Všechna místa jsou obsazená. Vyberte měsíc a nahraďte jeho fotku.';
+  bulkState.textContent = count ? t("Přiřazeno {0} z {1} vybraných fotek. Obsazené měsíce můžete upravit jednotlivě.", count, files.length)
+    : t("Všechna místa jsou obsazená. Vyberte měsíc a nahraďte jeho fotku.");
   if (count) applyChange();
 }
 
-const batch = photoPicker('Vybrat více fotek', {multiple: true, onFiles: assignBatch});
+const batch = photoPicker(t("Vybrat více fotek"), {multiple: true, onFiles: assignBatch});
 batch.wrapper.classList.add('free-tool-drop-target');
 const batchHint = document.createElement('p');
-batchHint.textContent = 'Vyberte soubory nebo je sem přetáhněte. Prvních 12 volných míst patří měsícům, další fotka může být na titulní straně.';
+batchHint.textContent = t("Vyberte soubory nebo je sem přetáhněte. Prvních 12 volných míst patří měsícům, další fotka může být na titulní straně.");
 batch.wrapper.append(batchHint);
 batch.wrapper.addEventListener('dragover', (event) => {
   if (event.dataTransfer.types.includes('Files')) event.preventDefault();
@@ -82,18 +83,18 @@ batch.wrapper.addEventListener('drop', (event) => {
 const selectedTitle = document.createElement('h3');
 const filename = document.createElement('p');
 filename.className = 'free-tool-calendar-filename';
-const replace = photoPicker('Vybrat nebo nahradit fotku pro tuto stranu', {onFiles(files) {
+const replace = photoPicker(t("Vybrat nebo nahradit fotku pro tuto stranu"), {onFiles(files) {
   if (files.length) setPhoto(state.selected, files[0]);
 }});
-const move = selectField('Přesunout nebo vyměnit fotku s', [], '');
-const swap = editorButton('Přesunout fotku');
-const remove = editorButton('Odebrat fotku');
+const move = selectField(t("Přesunout nebo vyměnit fotku s"), [], '');
+const swap = editorButton(t("Přesunout fotku"));
+const remove = editorButton(t("Odebrat fotku"));
 const photoSettings = document.createElement('div');
 photoSettings.className = 'free-tool-items';
 const cropChoices = [
-  ['zoom', 'Přiblížení', 100, 300],
-  ['x', 'Vodorovná pozice', 0, 100],
-  ['y', 'Svislá pozice', 0, 100],
+  ['zoom', t("Přiblížení"), 100, 300],
+  ['x', t("Vodorovná pozice"), 0, 100],
+  ['y', t("Svislá pozice"), 0, 100],
 ].map(([key, label, min, max]) => {
   const field = textField(label, {type: 'range', value: key === 'zoom' ? 100 : 50});
   field.input.min = min;
@@ -110,8 +111,8 @@ function activeIndexes() {
   return cover.input.checked ? [coverIndex, ...monthIndexes] : monthIndexes;
 }
 
-const previous = editorButton('Předchozí strana');
-const next = editorButton('Další strana');
+const previous = editorButton(t("Předchozí strana"));
+const next = editorButton(t("Další strana"));
 const position = document.createElement('p');
 position.setAttribute('role', 'status');
 const pagination = document.createElement('div');
@@ -188,22 +189,22 @@ function syncPageControls() {
   if (!active.includes(state.selected)) state.selected = 0;
   for (const [index, {button, status}] of slots.entries()) {
     button.hidden = !active.includes(index);
-    status.textContent = photos[index] ? 'S fotkou' : 'Bez fotky';
+    status.textContent = photos[index] ? t("S fotkou") : t("Bez fotky");
     button.draggable = Boolean(photos[index]);
     button.setAttribute('aria-pressed', String(index === state.selected));
   }
   const current = active.indexOf(state.selected);
   previous.disabled = current === 0;
   next.disabled = current === active.length - 1;
-  position.textContent = `${labels[state.selected]} (${current + 1} z ${active.length})`;
-  selectedTitle.textContent = `Fotka pro stranu: ${labels[state.selected]}`;
+  position.textContent = t("{0} ({1} z {2})", labels[state.selected], current + 1, active.length);
+  selectedTitle.textContent = t("Fotka pro stranu: {0}", labels[state.selected]);
   const photo = photos[state.selected];
   photoSettings.hidden = !photo;
   filename.textContent = photo?.file.name || '';
   quality.textContent = '';
   if (!photo) renderer.releasePreview();
   for (const {key, input} of cropChoices) input.value = 100 * (photo?.[key] ?? (key === 'zoom' ? 1 : 0.5));
-  move.select.replaceChildren(new Option('Vyberte cílovou stranu', ''),
+  move.select.replaceChildren(new Option(t("Vyberte cílovou stranu"), ''),
     ...labels.flatMap((label, index) => index === state.selected ? [] : [new Option(label, index)]));
 }
 
@@ -213,19 +214,19 @@ function applyChange() {
   editor.refresh();
 }
 
-const date = textField('Datum významného dne', {type: 'date'});
-const eventName = textField('Název dne', {limit: 32});
-eventName.input.placeholder = 'Například Výročí svatby';
-const yearly = checkboxField('Opakovat každý rok');
-const addEvent = editorButton('Přidat významný den');
+const date = textField(t("Datum významného dne"), {type: 'date'});
+const eventName = textField(t("Název dne"), {limit: 32});
+eventName.input.placeholder = t("Například Výročí svatby");
+const yearly = checkboxField(t("Opakovat každý rok"));
+const addEvent = editorButton(t("Přidat významný den"));
 const eventList = document.createElement('ul');
 eventList.className = 'free-tool-calendar-events';
 const eventStatus = document.createElement('p');
 eventStatus.setAttribute('role', 'status');
-const eventFormat = new Intl.DateTimeFormat('cs-CZ', {timeZone: 'UTC', dateStyle: 'medium'});
+const eventFormat = new Intl.DateTimeFormat(toolLocale, {timeZone: 'UTC', dateStyle: 'medium'});
 addEvent.addEventListener('click', () => {
   if (!date.input.valueAsDate || !eventName.input.value.trim()) {
-    eventStatus.textContent = 'Vyplňte datum a název významného dne.';
+    eventStatus.textContent = t("Vyplňte datum a název významného dne.");
     (date.input.valueAsDate ? eventName.input : date.input).focus();
     return;
   }
@@ -233,9 +234,9 @@ addEvent.addEventListener('click', () => {
   events.push(event);
   const item = document.createElement('li');
   const summary = document.createElement('span');
-  summary.textContent = `${eventFormat.format(date.input.valueAsDate)} – ${event.label}${event.yearly ? ' (každý rok)' : ''}`;
-  const remove = editorButton('Odebrat');
-  remove.setAttribute('aria-label', `Odebrat významný den: ${event.label}`);
+  summary.textContent = t("{0} – {1}{2}", eventFormat.format(date.input.valueAsDate), event.label, event.yearly ? t(' (každý rok)') : '');
+  const remove = editorButton(t("Odebrat"));
+  remove.setAttribute('aria-label', t("Odebrat významný den: {0}", event.label));
   remove.addEventListener('click', () => {
     events.splice(events.indexOf(event), 1);
     item.remove();
@@ -245,7 +246,7 @@ addEvent.addEventListener('click', () => {
   item.append(summary, remove);
   eventList.append(item);
   eventName.input.value = '';
-  eventStatus.textContent = 'Významný den byl přidán.';
+  eventStatus.textContent = t("Významný den byl přidán.");
   editor.start();
   editor.refresh();
 });
@@ -290,13 +291,13 @@ const editor = mountPrintEditor({
   fields: [
     year.wrapper, orientation.wrapper, template.wrapper, cover.wrapper,
     batch.wrapper, bulkState, photoList, selectedTitle, replace.wrapper, photoSettings,
-    settingGroup('Volby tisku a kalendáře', binding.wrapper, notes.wrapper, weekends.wrapper, weeks.wrapper, country.wrapper),
-    settingGroup('Narozeniny, výročí a další významné dny', date.wrapper, eventName.wrapper, yearly.wrapper,
+    settingGroup(t("Volby tisku a kalendáře"), binding.wrapper, notes.wrapper, weekends.wrapper, weeks.wrapper, country.wrapper),
+    settingGroup(t("Narozeniny, výročí a další významné dny"), date.wrapper, eventName.wrapper, yearly.wrapper,
       addEvent, eventStatus, eventList),
   ],
   previewControls: [pagination],
   actions: [{
-    label: 'Připravit fotokalendář v PDF', filename: 'rodinny-fotokalendar.pdf', format: 'pdf',
+    label: t("Připravit fotokalendář v PDF"), filename: t("rodinny-fotokalendar.pdf"), format: 'pdf',
     paper: () => 'a4', orientation: () => orientation.select.value, documents: buildPdf,
   }],
   pages: buildPreview, returnTo: year.input, templateIds: calendarMotifs.map(({id}) => id),

@@ -1,21 +1,22 @@
+import {t} from './tool-i18n.mjs';
 import {selectField, templatePicker} from '../controls.mjs';
 import {checkboxField, editorButton, mountPrintEditor, pictureField, textField} from './print-editor.mjs';
 import {foldedGreeting, greetingFormats, greetingMotifs, greetingPage, greetingTypes, suggestedPfYear} from './greeting-layout.mjs';
 
-const type = selectField('Typ přání', greetingTypes.map(([id, label]) => [id, label]), 'combined');
-const template = templatePicker('Vánoční motiv', greetingMotifs, 'magic');
-const format = selectField('Formát přání', greetingFormats, 'square');
-const year = textField('Rok PF', {limit: 4, value: String(suggestedPfYear())});
+const type = selectField(t("Typ přání"), greetingTypes.map(([id, label]) => [id, label]), 'combined');
+const template = templatePicker(t("Vánoční motiv"), greetingMotifs, 'magic');
+const format = selectField(t("Formát přání"), greetingFormats, 'square');
+const year = textField(t("Rok PF"), {limit: 4, value: String(suggestedPfYear())});
 year.input.inputMode = 'numeric';
-const message = textField('Text přání', {limit: 180, lines: 4, value: greetingTypes[2][2]});
-const signature = textField('Podpis (volitelné)', {limit: 46});
-const restore = editorButton('Použít text předlohy');
-const collage = checkboxField('Vytvořit koláž z více fotek');
-const fold = checkboxField('Připravit skládací PDF na A4');
+const message = textField(t("Text přání"), {limit: 180, lines: 4, value: greetingTypes[2][2]});
+const signature = textField(t("Podpis (volitelné)"), {limit: 46});
+const restore = editorButton(t("Použít text předlohy"));
+const collage = checkboxField(t("Vytvořit koláž z více fotek"));
+const fold = checkboxField(t("Připravit skládací PDF na A4"));
 const pictures = [
-  pictureField(() => editor.refresh(), 'První fotka nebo obrázek (volitelné)'),
-  pictureField(() => editor.refresh(), 'Druhá fotka nebo obrázek (volitelné)'),
-  pictureField(() => editor.refresh(), 'Třetí fotka nebo obrázek (volitelné)'),
+  pictureField(() => editor.refresh(), t("První fotka nebo obrázek (volitelné)")),
+  pictureField(() => editor.refresh(), t("Druhá fotka nebo obrázek (volitelné)")),
+  pictureField(() => editor.refresh(), t("Třetí fotka nebo obrázek (volitelné)")),
 ];
 const collageFields = document.createElement('div');
 collageFields.className = 'free-tool-items';
@@ -46,9 +47,9 @@ const editor = mountPrintEditor({
   fields: [type.wrapper, template.wrapper, format.wrapper, year.wrapper, message.wrapper, restore,
     signature.wrapper, ...pictures[0].fields, collage.wrapper, collageFields, fold.wrapper],
   actions: [
-    {label: 'Připravit přání jako PNG', filename: 'vanocni-prani-pf.png', format: 'png',
+    {label: t("Připravit přání jako PNG"), filename: t("vanocni-prani-pf.png"), format: 'png',
       paper, documents: () => [card()]},
-    {label: 'Připravit PDF k tisku', filename: 'vanocni-prani-pf.pdf', format: 'pdf',
+    {label: t("Připravit PDF k tisku"), filename: t("vanocni-prani-pf.pdf"), format: 'pdf',
       paper: () => fold.input.checked ? 'a4' : paper(), documents: pages},
   ],
   pages, returnTo: message.input, templateIds: greetingMotifs.map(({id}) => id),

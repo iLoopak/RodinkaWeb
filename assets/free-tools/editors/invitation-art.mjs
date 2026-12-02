@@ -1,13 +1,14 @@
+import {t} from './tool-i18n.mjs';
 export const invitationMotifs = [
-  {version: 1, id: 'space', name: 'Vesmír', paper: '#f5f2ff', ink: '#282143', sky: '#2c2657', color: '#afa7ee', light: '#ffce86'},
-  {version: 1, id: 'dinos', name: 'Dinosauři', paper: '#f3f5e7', ink: '#2a3c30', sky: '#d8e6bf', color: '#477953', light: '#ce873c'},
-  {version: 1, id: 'racing', name: 'Auta a závody', paper: '#fff3e7', ink: '#4c2724', sky: '#f5cc9d', color: '#b6513e', light: '#fff9e9'},
-  {version: 1, id: 'animals', name: 'Zvířátka', paper: '#fff6e8', ink: '#472c27', sky: '#eed9bd', color: '#c7764b', light: '#fff2de'},
-  {version: 1, id: 'forest', name: 'Kouzelný les', paper: '#eff5ec', ink: '#213b32', sky: '#cadfd1', color: '#487463', light: '#f9df92'},
-  {version: 1, id: 'sports', name: 'Sport', paper: '#f0f7ef', ink: '#253b32', sky: '#b8d5b9', color: '#356455', light: '#fffdf1'},
-  {version: 1, id: 'adventure', name: 'Dobrodružství', paper: '#fdf6e8', ink: '#3e362e', sky: '#ecd6ac', color: '#927051', light: '#e99255'},
-  {version: 1, id: 'balloons', name: 'Balónky a konfety', paper: '#fff5f2', ink: '#4a2d42', sky: '#f0d7e4', color: '#b76a94', light: '#f5a751'},
-  {version: 1, id: 'elegant', name: 'Elegantní pozvánka', paper: '#fffcf3', ink: '#343b35', sky: '#ece9da', color: '#62705e', light: '#b78352'},
+  {version: 1, id: 'space', name: t("Vesmír"), paper: '#f5f2ff', ink: '#282143', sky: '#2c2657', color: '#afa7ee', light: '#ffce86'},
+  {version: 1, id: 'dinos', name: t("Dinosauři"), paper: '#f3f5e7', ink: '#2a3c30', sky: '#d8e6bf', color: '#477953', light: '#ce873c'},
+  {version: 1, id: 'racing', name: t("Auta a závody"), paper: '#fff3e7', ink: '#4c2724', sky: '#f5cc9d', color: '#b6513e', light: '#fff9e9'},
+  {version: 1, id: 'animals', name: t("Zvířátka"), paper: '#fff6e8', ink: '#472c27', sky: '#eed9bd', color: '#c7764b', light: '#fff2de'},
+  {version: 1, id: 'forest', name: t("Kouzelný les"), paper: '#eff5ec', ink: '#213b32', sky: '#cadfd1', color: '#487463', light: '#f9df92'},
+  {version: 1, id: 'sports', name: t("Sport"), paper: '#f0f7ef', ink: '#253b32', sky: '#b8d5b9', color: '#356455', light: '#fffdf1'},
+  {version: 1, id: 'adventure', name: t("Dobrodružství"), paper: '#fdf6e8', ink: '#3e362e', sky: '#ecd6ac', color: '#927051', light: '#e99255'},
+  {version: 1, id: 'balloons', name: t("Balónky a konfety"), paper: '#fff5f2', ink: '#4a2d42', sky: '#f0d7e4', color: '#b76a94', light: '#f5a751'},
+  {version: 1, id: 'elegant', name: t("Elegantní pozvánka"), paper: '#fffcf3', ink: '#343b35', sky: '#ece9da', color: '#62705e', light: '#b78352'},
 ];
 
 const designs = {

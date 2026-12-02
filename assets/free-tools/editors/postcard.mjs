@@ -1,3 +1,4 @@
+import {t} from './tool-i18n.mjs';
 import {selectField, templatePicker} from '../controls.mjs';
 import {motifs} from './christmas-art.mjs';
 import {pictureField, editorButton, mountPrintEditor, textField} from './print-editor.mjs';
@@ -12,16 +13,16 @@ function checkbox(text, checked) {
   return {wrapper, input};
 }
 
-const template = templatePicker('Přední ilustrace', motifs, 'nativity');
+const template = templatePicker(t("Přední ilustrace"), motifs, 'nativity');
 const picture = pictureField(() => editor.refresh());
-const size = selectField('Formát pohlednice', [['a6', 'A6 (148 × 105 mm)'], ['a5', 'A5 (210 × 148 mm)']], 'a6');
-const variant = selectField('Textová předloha', postcardDrafts, 'warm');
-const name = textField('Jméno dítěte (volitelné)', {limit: 60});
-const message = textField('Vzkaz na zadní straně', {limit: 460, lines: 6, value: draftPostcard('warm')});
-const regenerate = editorButton('Použít text předlohy');
-const frontText = checkbox('Vánoční pozdrav na přední straně', true);
-const signed = checkbox('Podpis Ježíška na zadní straně', true);
-const cropMarks = checkbox('PDF na A4 s ořezovými značkami', false);
+const size = selectField(t("Formát pohlednice"), [['a6', 'A6 (148 × 105 mm)'], ['a5', 'A5 (210 × 148 mm)']], 'a6');
+const variant = selectField(t("Textová předloha"), postcardDrafts, 'warm');
+const name = textField(t("Jméno dítěte (volitelné)"), {limit: 60});
+const message = textField(t("Vzkaz na zadní straně"), {limit: 460, lines: 6, value: draftPostcard('warm')});
+const regenerate = editorButton(t("Použít text předlohy"));
+const frontText = checkbox(t("Vánoční pozdrav na přední straně"), true);
+const signed = checkbox(t("Podpis Ježíška na zadní straně"), true);
+const cropMarks = checkbox(t("PDF na A4 s ořezovými značkami"), false);
 let customized = false;
 
 function regenerateDraft() {
@@ -46,11 +47,11 @@ const editor = mountPrintEditor({
   fields: [template.wrapper, ...picture.fields, size.wrapper, name.wrapper, frontText.wrapper, variant.wrapper, message.wrapper,
     regenerate, signed.wrapper, cropMarks.wrapper],
   actions: [
-    {label: 'Připravit PDF k tisku', filename: 'pohled-od-jeziska.pdf', format: 'pdf', orientation: 'landscape',
+    {label: t("Připravit PDF k tisku"), filename: t("pohled-od-jeziska.pdf"), format: 'pdf', orientation: 'landscape',
       paper: () => cropMarks.input.checked ? 'a4' : size.select.value, documents: printPages},
-    {label: 'Připravit přední PNG', filename: 'pohled-od-jeziska-predni.png', format: 'png', orientation: 'landscape',
+    {label: t("Připravit přední PNG"), filename: t("pohled-od-jeziska-predni.png"), format: 'png', orientation: 'landscape',
       paper: () => size.select.value, documents: () => cards().slice(0, 1)},
-    {label: 'Připravit zadní PNG', filename: 'pohled-od-jeziska-zadni.png', format: 'png', orientation: 'landscape',
+    {label: t("Připravit zadní PNG"), filename: t("pohled-od-jeziska-zadni.png"), format: 'png', orientation: 'landscape',
       paper: () => size.select.value, documents: () => cards().slice(1)},
   ],
   pages: printPages, returnTo: message.input, templateIds: motifs.map(({id}) => id),

@@ -11,6 +11,42 @@ export function markSeasonal(catalog, month = new Date().getMonth() + 1) {
   }
 }
 
+function bindShare(panel, canonical, title) {
+  const native = panel.querySelector('[data-share-native]');
+  const copy = panel.querySelector('[data-share-copy]');
+  const status = panel.querySelector('[data-share-status]');
+  const input = panel.querySelector('[data-share-url]');
+  const data = {url: canonical, title};
+  input.value = canonical;
+  panel.hidden = false;
+  native.hidden = typeof navigator.share !== 'function' || (navigator.canShare && !navigator.canShare(data));
+
+  function showManualLink() {
+    status.textContent = status.dataset.manual;
+    input.hidden = false;
+    input.focus();
+    input.select();
+  }
+
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(canonical);
+      status.textContent = status.dataset.copied;
+    } catch {
+      showManualLink();
+    }
+  }
+
+  copy.addEventListener('click', copyLink);
+  native.addEventListener('click', async () => {
+    try {
+      await navigator.share(data);
+    } catch (error) {
+      if (error.name !== 'AbortError') showManualLink();
+    }
+  });
+}
+
 if (typeof document !== 'undefined') {
   const catalog = document.querySelector('[data-free-seasonal]');
   if (catalog) markSeasonal(catalog);
@@ -19,6 +55,9 @@ if (typeof document !== 'undefined') {
   const iframe = toolPage?.querySelector('iframe');
   const app = toolPage?.querySelector('[data-free-tool-app]');
   const locale = document.documentElement.lang;
+  const canonical = document.querySelector('link[rel="canonical"]')?.href;
+  const share = document.querySelector('[data-free-share]');
+  if (share && canonical) bindShare(share, canonical, document.querySelector('h1').textContent);
   if (iframe) {
     const track = (event, details) => publishTelemetry(
       window, toolPage.dataset.freeTool, locale, event, details, toolPage.dataset.freeTemplates.split(' '),

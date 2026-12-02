@@ -1,22 +1,23 @@
+import {t, toolLocale} from './tool-i18n.mjs';
 import {paperSize, translatedGraphics, trimMarks} from '../document.mjs';
 import {frame, motifs, star, winterScene} from './christmas-art.mjs';
 import {fitBlock, renderBlock} from './print-editor.mjs';
 
 export const postcardDrafts = [
-  ['warm', 'Vánoční pozdrav'],
-  ['snow', 'Ze zasněžené krajiny'],
-  ['short', 'Krátký vzkaz'],
+  ['warm', t("Vánoční pozdrav")],
+  ['snow', t("Ze zasněžené krajiny")],
+  ['short', t("Krátký vzkaz")],
 ];
 
 export function draftPostcard(variant, name = '') {
   const greetings = {
-    warm: 'posílám ti vánoční pozdrav! Přeji ti doma spoustu smíchu, vůni cukroví a chvíle, kdy jste všichni spolu.',
-    snow: 'od zasněženého lesa ti posílám kousek vánočního ticha. Ať vám doma zazáří světýlka a je vám všem hezky.',
-    short: 'přeji ti kouzelný Štědrý večer a krásné Vánoce.',
+    warm: t("posílám ti vánoční pozdrav! Přeji ti doma spoustu smíchu, vůni cukroví a chvíle, kdy jste všichni spolu."),
+    snow: t("od zasněženého lesa ti posílám kousek vánočního ticha. Ať vám doma zazáří světýlka a je vám všem hezky."),
+    short: t("přeji ti kouzelný Štědrý večer a krásné Vánoce."),
   };
   const content = greetings[variant] || greetings.warm;
   const recipient = name.trim().replace(/[,!.]+$/, '');
-  return recipient ? `${recipient},\n\n${content}` : content[0].toLocaleUpperCase('cs') + content.slice(1);
+  return recipient ? `${recipient},\n\n${content}` : content[0].toLocaleUpperCase(toolLocale) + content.slice(1);
 }
 
 export function postcardPages({size, motif = motifs[0], name, message, frontText, signed, picture}) {
@@ -26,7 +27,7 @@ export function postcardPages({size, motif = motifs[0], name, message, frontText
 
   const front = {
     ...dimensions,
-    label: 'Přední strana pohlednice',
+    label: t("Přední strana pohlednice"),
     async draw(g, context) {
       const sceneHeight = height * (frontText ? 0.60 : 1) - 2 * margin;
       g.rect(margin, margin, width - 2 * margin, height - 2 * margin, motif.paper);
@@ -35,7 +36,7 @@ export function postcardPages({size, motif = motifs[0], name, message, frontText
       frame(g, margin, margin, width - 2 * margin, height - 2 * margin, motif.land);
       if (!frontText) return;
       const titleSize = width * 0.057;
-      g.text('Veselé Vánoce', width / 2, height * 0.69, {size: titleSize, color: motif.ink, align: 'center'});
+      g.text(t("Veselé Vánoce"), width / 2, height * 0.69, {size: titleSize, color: motif.ink, align: 'center'});
       const recipient = name.trim();
       if (recipient) {
         const block = fitBlock(g, recipient, width * 0.72, height * 0.14, 4.7, 3.2);
@@ -51,7 +52,7 @@ export function postcardPages({size, motif = motifs[0], name, message, frontText
 
   const back = {
     ...dimensions,
-    label: 'Zadní strana pohlednice',
+    label: t("Zadní strana pohlednice"),
     draw(g) {
       const panelWidth = width * 0.56;
       const textLeft = margin + 6;
@@ -61,9 +62,11 @@ export function postcardPages({size, motif = motifs[0], name, message, frontText
       g.rect(margin, margin, width - 2 * margin, height - 2 * margin, motif.paper);
       frame(g, margin, margin, width - 2 * margin, height - 2 * margin, motif.land);
       g.line(panelWidth, 16, panelWidth, height - 15, motif.land);
-      g.text('Pozdrav od Ježíška', textLeft, 23, {size: 5.2, color: motif.ink});
+      const heading = t("Pozdrav od Ježíška");
+      const headingSize = Math.min(5.2, 5.2 * (panelWidth - textLeft - 7) / g.measure(heading, 5.2));
+      g.text(heading, textLeft, 23, {size: headingSize, color: motif.ink});
       renderBlock(g, block, textLeft, baseline, motif.ink);
-      if (signed) g.text('Tvůj Ježíšek', textLeft, height - 14, {size: 4.7, color: motif.ink});
+      if (signed) g.text(t("Tvůj Ježíšek"), textLeft, height - 14, {size: 4.7, color: motif.ink});
       const stamp = Math.min(20, height * 0.16);
       const stampX = width - margin - stamp - 6;
       frame(g, stampX, margin + 6, stamp, stamp, motif.land);
@@ -83,7 +86,7 @@ export function postcardOnA4(page) {
   const y = (dimensions.height - page.height) / 2;
   return {
     ...dimensions,
-    label: `${page.label} na A4`,
+    label: t("{0} na A4", page.label),
     draw(g, context) {
       trimMarks(g, x, y, page.width, page.height, 2, 5);
       return page.draw(translatedGraphics(g, x, y), context);

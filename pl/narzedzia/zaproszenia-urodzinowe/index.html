@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Consent Mode defaults must be queued before Google Tag Manager loads. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function() { window.dataLayer.push(arguments); };
+      window.rodinkaConsent = { key: "rodinka_analytics_consent", version: 1, analytics: "denied" };
+      (function () {
+        var analyticsConsent = "denied";
+        try {
+          var savedConsent = JSON.parse(window.localStorage.getItem(window.rodinkaConsent.key));
+          if (savedConsent && savedConsent.version === window.rodinkaConsent.version &&
+              (savedConsent.analytics === "granted" || savedConsent.analytics === "denied")) {
+            analyticsConsent = savedConsent.analytics;
+          }
+        } catch (error) {}
+        window.rodinkaConsent.analytics = analyticsConsent;
+        window.gtag("consent", "default", {
+          analytics_storage: analyticsConsent,
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied"
+        });
+      })();
+    </script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-5FM9NJHK');</script>
+    <!-- End Google Tag Manager -->
+    <title>Darmowe zaproszenia urodzinowe z własnym zdjęciem | Rodinka</title>
+    <meta name="description" content="Zaprojektuj zaproszenie na urodziny dziecka lub rodzinne przyjęcie. Wybierz jeden z dziewięciu motywów i pobierz PDF lub PNG w A5 albo A6." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fffdf8" />
+    <script>
+      (function () {
+        var choice;
+        try { choice = localStorage.getItem('rodinka_theme'); } catch (error) {}
+        var dark = choice === 'dark' || (choice !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#282b24' : '#fffdf8';
+      })();
+    </script>
+    <meta name="application-name" content="Rodinka" />
+    <link rel="canonical" href="https://mojerodinka.cz/pl/narzedzia/zaproszenia-urodzinowe/" />
+    <link rel="alternate" hreflang="cs" href="https://mojerodinka.cz/nastroje/narozeninove-pozvanky/" />
+    <link rel="alternate" hreflang="sk" href="https://mojerodinka.cz/sk/nastroje/narodeninove-pozvanky/" />
+    <link rel="alternate" hreflang="en" href="https://mojerodinka.cz/en/tools/birthday-invitations/" />
+    <link rel="alternate" hreflang="de" href="https://mojerodinka.cz/de/werkzeuge/geburtstagseinladungen/" />
+    <link rel="alternate" hreflang="pl" href="https://mojerodinka.cz/pl/narzedzia/zaproszenia-urodzinowe/" />
+    <link rel="alternate" hreflang="x-default" href="https://mojerodinka.cz/nastroje/narozeninove-pozvanky/" />
+    <meta property="og:title" content="Darmowe zaproszenia urodzinowe z własnym zdjęciem" />
+    <meta property="og:description" content="Zaprojektuj zaproszenie na urodziny dziecka lub rodzinne przyjęcie. Wybierz jeden z dziewięciu motywów i pobierz PDF lub PNG w A5 albo A6." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mojerodinka.cz/pl/narzedzia/zaproszenia-urodzinowe/" />
+    <meta property="og:site_name" content="Rodinka" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:locale:alternate" content="cs_CZ" />
+    <meta property="og:locale:alternate" content="sk_SK" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:image" content="https://mojerodinka.cz/assets/free-tools/examples/narozeninove-pozvanky-pl.webp" />
+    <meta property="og:image:width" content="640" />
+    <meta property="og:image:height" content="480" />
+    <meta property="og:image:alt" content="Zaproszenie urodzinowe z balonami oraz godziną i miejscem przyjęcia" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Darmowe zaproszenia urodzinowe z własnym zdjęciem" />
+    <meta name="twitter:description" content="Zaprojektuj zaproszenie na urodziny dziecka lub rodzinne przyjęcie. Wybierz jeden z dziewięciu motywów i pobierz PDF lub PNG w A5 albo A6." />
+    <meta name="twitter:image" content="https://mojerodinka.cz/assets/free-tools/examples/narozeninove-pozvanky-pl.webp" />
+    <meta name="twitter:image:alt" content="Zaproszenie urodzinowe z balonami oraz godziną i miejscem przyjęcia" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="preload" href="/assets/fonts/manrope-latin-ext-500-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=20261202b" />
+    <link rel="stylesheet" href="/assets/free-tools/tools.css?v=20261202b" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mojerodinka.cz/#website","url":"https://mojerodinka.cz/","name":"Rodinka","description":"Rodinka to planer rodzinny ze wspólnym kalendarzem, obowiązkami, zakupami, posiłkami, wycieczkami i rodzinnymi wspomnieniami – dla rodziców, dzieci i wszystkich, którzy pomagają rodzinie.","inLanguage":["cs","sk","en","de","pl"]},{"@type":"WebApplication","@id":"https://mojerodinka.cz/#webapp","name":"Rodinka","url":"https://app.mojerodinka.cz","description":"Rodinka to planer rodzinny ze wspólnym kalendarzem, obowiązkami, zakupami, posiłkami, wycieczkami i rodzinnymi wspomnieniami – dla rodziców, dzieci i wszystkich, którzy pomagają rodzinie.","applicationCategory":"LifestyleApplication","operatingSystem":"Web","isPartOf":{"@id":"https://mojerodinka.cz/#website"}},{"@type":"MobileApplication","@id":"https://mojerodinka.cz/#ios-app","name":"Rodinka","url":"https://apps.apple.com/cz/app/rodinka-family-planner/id6827545676","installUrl":"https://apps.apple.com/cz/app/rodinka-family-planner/id6827545676","operatingSystem":"iOS","applicationCategory":"LifestyleApplication","isPartOf":{"@id":"https://mojerodinka.cz/#website"}},{"@type":"MobileApplication","@id":"https://mojerodinka.cz/#android-app","name":"Rodinka","url":"https://play.google.com/store/apps/details?id=cz.rodinka.app","installUrl":"https://play.google.com/store/apps/details?id=cz.rodinka.app","operatingSystem":"Android","applicationCategory":"LifestyleApplication","isPartOf":{"@id":"https://mojerodinka.cz/#website"}},{"@type":"WebPage","@id":"https://mojerodinka.cz/pl/narzedzia/zaproszenia-urodzinowe/#webpage","url":"https://mojerodinka.cz/pl/narzedzia/zaproszenia-urodzinowe/","name":"Darmowe zaproszenia urodzinowe z własnym zdjęciem | Rodinka","description":"Zaprojektuj zaproszenie na urodziny dziecka lub rodzinne przyjęcie. Wybierz jeden z dziewięciu motywów i pobierz PDF lub PNG w A5 albo A6.","inLanguage":"pl","isPartOf":{"@id":"https://mojerodinka.cz/#website"},"about":{"@id":"https://mojerodinka.cz/pl/narzedzia/zaproszenia-urodzinowe/#tool"},"primaryImageOfPage":{"@id":"https://mojerodinka.cz/assets/free-tools/examples/narozeninove-pozvanky-pl.webp#image"},"mainEntity":{"@id":"https://mojerodinka.cz/pl/narzedzia/zaproszenia-urodzinowe/#tool"}},{"@type":"ImageObject","@id":"https://mojerodinka.cz/assets/free-tools/examples/narozeninove-pozvanky-pl.webp#image","url":"https://mojerodinka.cz/assets/free-tools/examples/narozeninove-pozvanky-pl.webp","contentUrl":"https://mojerodinka.cz/assets/free-tools/examples/narozeninove-pozvanky-pl.webp","width":640,"height":480},{"@type":"WebApplication","@id":"https://mojerodinka.cz/pl/narzedzia/zaproszenia-urodzinowe/#tool","url":"https://mojerodinka.cz/pl/narzedzia/zaproszenia-urodzinowe/","name":"Darmowe zaproszenia urodzinowe z własnym zdjęciem","description":"Zaprojektuj zaproszenie na urodziny dziecka lub rodzinne przyjęcie. Wybierz jeden z dziewięciu motywów i pobierz PDF lub PNG w A5 albo A6.","inLanguage":"pl","applicationCategory":"LifestyleApplication","operatingSystem":"Any","isAccessibleForFree":true,"browserRequirements":"Requires JavaScript","image":"https://mojerodinka.cz/assets/free-tools/examples/narozeninove-pozvanky-pl.webp"}]}</script>
+  </head>
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5FM9NJHK"
+    height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <a class="skip-link" href="#main">Przejdź do treści</a>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="brand" href="/pl/" aria-label="Rodinka, Strona główna"><svg class="family-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M -7.452 0 A 7.452 12.195 0 0 1 7.452 0 L 7.452 1.22 A 6.707 10.976 0 0 1 0.745 12.195 L -0.745 12.195 A 6.707 10.976 0 0 1 -7.452 1.22 Z" transform="translate(13.708 32) rotate(-14)" fill="#e9785e"/><path d="M -8.13 0 A 8.13 18.293 0 0 1 8.13 0 L 8.13 1.829 A 7.317 16.463 0 0 1 0.813 18.293 L -0.813 18.293 A 7.317 16.463 0 0 1 -8.13 1.829 Z" transform="translate(32 32) rotate(0)" fill="#f2c85b"/><path d="M -7.452 0 A 7.452 14.227 0 0 1 7.452 0 L 7.452 1.423 A 6.707 12.805 0 0 1 0.745 14.227 L -0.745 14.227 A 6.707 12.805 0 0 1 -7.452 1.423 Z" transform="translate(50.293 32) rotate(12)" fill="#8bc6ad"/></svg><span>Rodinka</span></a>
+        <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span></button>
+        <nav class="nav" id="main-navigation" aria-label="Główna nawigacja">
+          <a href="/pl/kalendarz-rodzinny/">Kalendarz</a><a href="/pl/obowiazki-domowe/">Obowiązki</a><a href="/pl/wspolna-lista-zakupow/">Zakupy</a><a href="/pl/planowanie-posilkow/">Posiłki</a><a href="/pl/rodzinne-wycieczki/">Wycieczki</a><a href="/pl/rodzinne-wspomnienia/">Wspomnienia</a><a href="/pl/narzedzia/">Narzędzia</a>
+          <a class="nav-download" href="#download">Pobierz aplikację</a><a class="nav-login" href="https://app.mojerodinka.cz" data-analytics-location="header">Zaloguj się</a>
+          <div class="nav-preferences">
+            <details class="language-switcher"><summary aria-label="Język strony (Polski)">PL</summary><ul class="language-options" role="list"><li><a href="/nastroje/narozeninove-pozvanky/" lang="cs" hreflang="cs">Čeština</a></li><li><a href="/sk/nastroje/narodeninove-pozvanky/" lang="sk" hreflang="sk">Slovenčina</a></li><li><a href="/en/tools/birthday-invitations/" lang="en" hreflang="en">English</a></li><li><a href="/de/werkzeuge/geburtstagseinladungen/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/pl/narzedzia/zaproszenia-urodzinowe/" lang="pl" hreflang="pl" aria-current="page">Polski</a></li></ul></details>
+            <button class="theme-switcher" type="button" data-theme-switch data-light-label="Przełącz na tryb jasny" data-dark-label="Przełącz na tryb ciemny" aria-label="Przełącz na tryb ciemny" aria-pressed="false"><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+
+      <article class="free-tools-layout" data-free-tool="invitation" data-free-templates="space dinos racing animals forest sports adventure balloons elegant">
+        <a href="/pl/narzedzia/">Darmowe narzędzia dla rodzin</a>
+        <h1>Darmowe zaproszenia urodzinowe z własnym zdjęciem</h1>
+        <section class="direct-answer free-tools-intro" aria-label="Darmowe zaproszenia urodzinowe z własnym zdjęciem"><p>Zaprojektuj zaproszenie na urodziny dziecka lub rodzinne przyjęcie. Wybierz jeden z dziewięciu motywów i pobierz PDF lub PNG w A5 albo A6.</p></section>
+        <p class="free-tool-privacy">Zdjęcia i dane osobowe pozostają na Twoim urządzeniu. Nigdzie ich nie wysyłamy.</p>
+        <noscript><p>Włącz JavaScript w przeglądarce, aby edytować i pobierać.</p></noscript>
+        <iframe class="free-tool-editor" title="Darmowe zaproszenia urodzinowe z własnym zdjęciem" sandbox="allow-scripts allow-downloads"
+          loading="lazy" referrerpolicy="no-referrer" src="/assets/free-tools/editors/invitation/pl/"></iframe>
+        <section class="free-tools-app" data-free-tool-app hidden>
+          <h2>Planuj urodziny, przyjęcia i wycieczki we wspólnym kalendarzu.</h2>
+          <p>Udostępniaj rodzinie kalendarz, zadania i listę zakupów w jednym miejscu.</p>
+          <div class="store-cta"><div class="store-buttons" role="group" aria-label="Pobierz aplikację"><a class="store-badge store-badge--ios" href="https://apps.apple.com/cz/app/rodinka-family-planner/id6827545676" data-store-platform="ios" data-analytics-location="content"><img src="/assets/stores/apple-pl.svg" alt="Pobierz w App Store" width="119.66407" height="40" /></a><a class="store-badge store-badge--android" href="https://play.google.com/store/apps/details?id=cz.rodinka.app" data-store-platform="android" data-analytics-location="content"><img src="/assets/stores/google-pl.png" alt="Pobierz z Google Play" width="646" height="250" /></a></div><a class="web-app-link" href="https://app.mojerodinka.cz" data-analytics-location="content">Lub przejdź do aplikacji internetowej</a></div>
+          <a href="/pl/kalendarz-rodzinny/">Kalendarz rodzinny</a>
+        </section>
+        <section>
+          <h2>Jak to działa</h2>
+          <ol><li>Wybierz motyw i format. Dodaj imię, datę, godzinę i miejsce przyjęcia.</li><li>Wpisz własny tekst i opcjonalny kontakt albo dodaj zdjęcie. Wydrukuj PDF lub wyślij PNG gościom.</li></ol>
+          <img class="free-tool-sample" src="/assets/free-tools/examples/narozeninove-pozvanky-pl.webp" width="640" height="480"
+            loading="lazy" decoding="async" alt="Zaproszenie urodzinowe z balonami oraz godziną i miejscem przyjęcia">
+        </section>
+<section><h2>Najczęstsze pytania</h2><details class="free-tool-faq"><summary>Czy zdjęcie i kontakt są obowiązkowe?</summary><p>Nie. Jeśli pominiesz zdjęcie, zaproszenie użyje ilustracji z wybranego motywu.</p></details></section>
+        <section class="free-tool-share surface" data-free-share hidden>
+          <h2>Podoba Ci się to narzędzie? Podziel się nim.</h2>
+          <div class="free-tool-share-actions">
+            <button type="button" class="button button-secondary" data-share-native hidden>Udostępnij link</button>
+            <button type="button" class="button button-secondary" data-share-copy>Skopiuj link</button>
+          </div>
+          <p role="status" data-share-status data-copied="Skopiowano link." data-manual="Możesz skopiować link z tego pola."></p>
+          <input type="url" aria-label="Udostępnij link" data-share-url readonly hidden>
+        </section>
+<section><h2>Więcej darmowych narzędzi dla rodzin</h2><ul class="free-tools-grid" role="list"><li class="free-tool-card" data-season="12,1,2,5,6">
+          <a data-free-related="vouchers" href="/pl/narzedzia/kupony-rodzinne/">
+            <img src="/assets/free-tools/examples/rodinne-poukazky-pl.webp" width="640" height="480" loading="lazy" decoding="async" alt="Arkusz z kuponami na przytulenie i wspólną wycieczkę">
+            <span class="free-tool-category">Prezenty</span>
+            <h3>Darmowe kupony prezentowe dla rodziny</h3>
+          </a>
+          <p>Przygotuj kupony na wspólne chwile, wycieczkę lub małe przyjemności. Wydrukuj do trzech na stronie A4 albo pobierz pojedynczy PNG.</p>
+        </li><li class="free-tool-card" data-season="10,11,12,1">
+          <a data-free-related="calendar" href="/pl/narzedzia/fotokalendarz/">
+            <img src="/assets/free-tools/examples/fotokalendar-pl.webp" width="640" height="480" loading="lazy" decoding="async" alt="Styczeń w fotokalendarzu ze zdjęciem rodzinnego zimowego spaceru">
+            <span class="free-tool-category">Kalendarze</span>
+            <h3>Darmowy fotokalendarz do wydrukowania</h3>
+          </a>
+          <p>Utwórz fotokalendarz z własnymi zdjęciami i rodzinnymi datami. Pobierz 12 miesięcznych stron A4 w pionie lub poziomie z opcjonalną okładką.</p>
+        </li><li class="free-tool-card" data-season="11,12,1">
+          <a data-free-related="greeting" href="/pl/narzedzia/kartki-swiateczne-i-noworoczne/">
+            <img src="/assets/free-tools/examples/vanocni-prani-pl.webp" width="640" height="480" loading="lazy" decoding="async" alt="Kartka świąteczna z ilustracją zimowego krajobrazu">
+            <span class="free-tool-category">Święta i Nowy Rok</span>
+            <h3>Darmowe kartki świąteczne i noworoczne ze zdjęciem</h3>
+          </a>
+          <p>Utwórz kartkę bożonarodzeniową, noworoczną lub połącz oba rodzaje życzeń. Dodaj własny tekst, zdjęcie albo kolaż i pobierz PNG lub PDF.</p>
+        </li></ul></section>
+      </article>
+    </main>
+    <footer class="site-footer" id="download">
+      <div class="footer-download"><h2>Pobierz aplikację</h2><div class="store-cta"><div class="store-buttons" role="group" aria-label="Pobierz aplikację"><a class="store-badge store-badge--ios" href="https://apps.apple.com/cz/app/rodinka-family-planner/id6827545676" data-store-platform="ios" data-analytics-location="footer"><img src="/assets/stores/apple-pl.svg" alt="Pobierz w App Store" width="119.66407" height="40" /></a><a class="store-badge store-badge--android" href="https://play.google.com/store/apps/details?id=cz.rodinka.app" data-store-platform="android" data-analytics-location="footer"><img src="/assets/stores/google-pl.png" alt="Pobierz z Google Play" width="646" height="250" /></a></div><a class="web-app-link" href="https://app.mojerodinka.cz" data-analytics-location="footer">Lub przejdź do aplikacji internetowej</a></div></div>
+      <div class="site-footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="/pl/"><svg class="family-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M -7.452 0 A 7.452 12.195 0 0 1 7.452 0 L 7.452 1.22 A 6.707 10.976 0 0 1 0.745 12.195 L -0.745 12.195 A 6.707 10.976 0 0 1 -7.452 1.22 Z" transform="translate(13.708 32) rotate(-14)" fill="#e9785e"/><path d="M -8.13 0 A 8.13 18.293 0 0 1 8.13 0 L 8.13 1.829 A 7.317 16.463 0 0 1 0.813 18.293 L -0.813 18.293 A 7.317 16.463 0 0 1 -8.13 1.829 Z" transform="translate(32 32) rotate(0)" fill="#f2c85b"/><path d="M -7.452 0 A 7.452 14.227 0 0 1 7.452 0 L 7.452 1.423 A 6.707 12.805 0 0 1 0.745 14.227 L -0.745 14.227 A 6.707 12.805 0 0 1 -7.452 1.423 Z" transform="translate(50.293 32) rotate(12)" fill="#8bc6ad"/></svg><span>Rodinka</span></a><span class="serif">Żeby w domu wszystko grało.</span><p>Planer rodzinny z kalendarzem, obowiązkami, zakupami, wycieczkami i wspomnieniami – dla całej rodziny i tych, którzy jej pomagają. Po czesku, słowacku, angielsku, niemiecku i polsku.</p>
+          <div class="footer-social" role="group" aria-labelledby="footer-social-heading">
+            <h2 id="footer-social-heading">Obserwuj Rodinkę</h2>
+            <ul role="list"><li><a class="footer-social-link" href="https://www.instagram.com/mojerodinka.cz/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span><span class="visually-hidden"> (otwiera się w nowej karcie)</span></a></li><li><a class="footer-social-link" href="https://www.facebook.com/profile.php?id=61595033996266" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 22v-9h3l.5-4H14V7c0-1.1.3-2 2-2h2V1.4A26 26 0 0 0 15 1c-3 0-5 1.8-5 5v3H7v4h3v9Z" fill="currentColor" stroke="none"/></svg><span>Facebook</span><span class="visually-hidden"> (otwiera się w nowej karcie)</span></a></li><li><a class="footer-social-link" href="https://www.youtube.com/@MojeRodinkaCz" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3Z" fill="currentColor" stroke="none"/></svg><span>YouTube</span><span class="visually-hidden"> (otwiera się w nowej karcie)</span></a></li></ul>
+          </div>
+        </div>
+        <nav class="footer-nav" aria-label="Funkcje"><h2>Funkcje</h2><ul><li><a href="/pl/planer-rodzinny/">Planer rodzinny</a></li><li><a href="/pl/kalendarz-rodzinny/">Kalendarz rodzinny</a></li><li><a href="/pl/obowiazki-domowe/">Obowiązki domowe</a></li><li><a href="/pl/wspolna-lista-zakupow/">Wspólna lista zakupów</a></li><li><a href="/pl/planowanie-posilkow/">Planowanie posiłków</a></li><li><a href="/pl/rodzinne-wycieczki/">Rodzinne wycieczki</a></li><li><a href="/pl/rodzinne-wspomnienia/">Rodzinne wspomnienia</a></li><li><a href="/pl/waznosc-dokumentow/">Ważność dokumentów</a></li><li><a href="/pl/przygotowanie-na-dziecko/">Przygotowanie na dziecko</a></li><li><a href="/pl/dalsza-rodzina/">Rodzina ponad pokoleniami</a></li><li><a href="/pl/narzedzia/">Darmowe narzędzia dla rodzin</a></li></ul></nav>
+        <nav class="footer-nav" aria-label="Rodinka"><h2>Rodinka</h2><ul><li><a href="/pl/aplikacja-dla-rodziny/">O aplikacji Rodinka</a></li><li><a href="/pl/jak-powstala-rodinka/">Jak powstała Rodinka</a></li><li><a href="https://app.mojerodinka.cz" data-analytics-location="footer">Zaloguj się</a></li><li><a href="/pl/#rodinka-pro">Rodinka Pro</a></li><li><a href="/pl/porownanie/">Porównanie planerów rodzinnych</a></li><li><button class="footer-link" type="button" data-cookie-settings>Ustawienia cookies</button></li></ul></nav>
+        <nav class="footer-nav" aria-label="Warunki i zasady"><h2>Warunki i zasady</h2><ul><li><a href="/pl/pricing/">Cennik Rodinki</a></li><li><a href="/pl/refund-policy/">Zasady zwrotów</a></li><li><a href="https://app.mojerodinka.cz/terms?lang=pl">Warunki korzystania</a></li><li><a href="https://app.mojerodinka.cz/privacy?lang=pl">Polityka prywatności</a></li></ul></nav>
+      </div>
+      <p class="copyright">© 2026 Rodinka</p>
+    </footer>
+    <section class="cookie-consent" data-cookie-consent hidden role="region" aria-live="polite" aria-labelledby="cookie-consent-title" aria-describedby="cookie-consent-description">
+      <div class="cookie-consent-copy">
+        <h2 id="cookie-consent-title">Analityka strony</h2>
+        <p id="cookie-consent-description">Korzystamy z analityki, aby zrozumieć, jak używana jest strona Rodinki, i ją ulepszać. Uruchomi się dopiero po Twojej zgodzie.</p>
+      </div>
+      <div class="cookie-consent-actions">
+        <button class="consent-button consent-allow" type="button" data-consent-choice="granted">Zezwól na analitykę</button>
+        <button class="consent-button consent-reject" type="button" data-consent-choice="denied">Odrzuć</button>
+      </div>
+    </section>
+    <script src="/script.js?v=20261202b" defer></script>
+    <script type="module" src="/assets/free-tools/page.mjs?v=20261202b"></script>
+  </body>
+</html>

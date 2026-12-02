@@ -1,40 +1,41 @@
+import {t} from './tool-i18n.mjs';
 import {selectField, templatePicker} from '../controls.mjs';
 import {checkboxField, editorButton, mountPrintEditor, textField} from './print-editor.mjs';
 import {defaultSchoolYear, scheduleColors, scheduleDays, scheduleMotifs, schedulePage, subjectKey} from './schedule-layout.mjs';
 
 const maxPeriods = 10;
-const size = selectField('Formát rozvrhu', [['a4', 'A4 na šířku'], ['a5', 'A5 na šířku']], 'a4');
+const size = selectField(t("Formát rozvrhu"), [['a4', t("A4 na šířku")], ['a5', t("A5 na šířku")]], 'a4');
 const motif = templatePicker('Vzhled rozvrhu', scheduleMotifs, 'notebook');
-const person = textField('Jméno dítěte', {limit: 42});
-const classroom = textField('Třída', {limit: 15});
-const year = textField('Školní rok', {limit: 15, value: defaultSchoolYear()});
-const count = selectField('Počet vyučovacích hodin', Array.from({length: maxPeriods}, (_, i) => [i + 1, i + 1]), '7');
-const view = selectField('Zobrazit v editoru', [...scheduleDays.map((day, index) => [index, day]), ['all', 'Všechny dny']], '0');
-const blank = checkboxField('Prázdný rozvrh k ručnímu vyplnění');
-const showActivities = checkboxField('Přidat odpolední aktivity');
-const showNotes = checkboxField('Přidat poznámky', true);
-const notes = textField('Poznámky k rozvrhu', {limit: 130, lines: 2});
+const person = textField(t("Jméno dítěte"), {limit: 42});
+const classroom = textField(t("Třída"), {limit: 15});
+const year = textField(t("Školní rok"), {limit: 15, value: defaultSchoolYear()});
+const count = selectField(t("Počet vyučovacích hodin"), Array.from({length: maxPeriods}, (_, i) => [i + 1, i + 1]), '7');
+const view = selectField(t("Zobrazit v editoru"), [...scheduleDays.map((day, index) => [index, day]), ['all', t("Všechny dny")]], '0');
+const blank = checkboxField(t("Prázdný rozvrh k ručnímu vyplnění"));
+const showActivities = checkboxField(t("Přidat odpolední aktivity"));
+const showNotes = checkboxField(t("Přidat poznámky"), true);
+const notes = textField(t("Poznámky k rozvrhu"), {limit: 130, lines: 2});
 const subjectColors = new Map();
-const subject = selectField('Předmět k obarvení', [], '');
-const chooseColor = selectField('Barva předmětu', [['', 'Bez barvy'], ...scheduleColors.map(([id, label]) => [id, label])], '');
-const copyFrom = selectField('Zdrojová hodina', [], '');
-const copyTo = selectField('Cílová hodina', [], '');
-const copy = editorButton('Zkopírovat předmět');
+const subject = selectField(t("Předmět k obarvení"), [], '');
+const chooseColor = selectField(t("Barva předmětu"), [['', t("Bez barvy")], ...scheduleColors.map(([id, label]) => [id, label])], '');
+const copyFrom = selectField(t("Zdrojová hodina"), [], '');
+const copyTo = selectField(t("Cílová hodina"), [], '');
+const copy = editorButton(t("Zkopírovat předmět"));
 const copyStatus = document.createElement('p');
 copyStatus.setAttribute('role', 'status');
 const scroll = document.createElement('div');
 scroll.className = 'free-tool-schedule-scroll';
 scroll.tabIndex = 0;
 scroll.setAttribute('role', 'region');
-scroll.setAttribute('aria-label', 'Tabulka předmětů a časů');
+scroll.setAttribute('aria-label', t("Tabulka předmětů a časů"));
 
 const table = document.createElement('table');
 table.className = 'free-tool-schedule-table';
 const caption = document.createElement('caption');
-caption.textContent = 'Předměty a časy vyučování';
+caption.textContent = t("Předměty a časy vyučování");
 table.append(caption);
 const headings = table.createTHead().insertRow();
-for (const label of ['Hodina a čas', ...scheduleDays]) {
+for (const label of [t("Hodina a čas"), ...scheduleDays]) {
   const heading = document.createElement('th');
   heading.scope = 'col';
   heading.textContent = label;
@@ -58,14 +59,14 @@ const periods = Array.from({length: maxPeriods}, (_, index) => {
   first.scope = 'row';
   const times = document.createElement('div');
   times.className = 'free-tool-schedule-times';
-  const start = cellInput(`${number}. hodina od`, 'time');
-  const end = cellInput(`${number}. hodina do`, 'time');
+  const start = cellInput(t("{0}. hodina od", number), 'time');
+  const end = cellInput(t("{0}. hodina do", number), 'time');
   times.append(start, end);
-  first.append(`${number}. hodina`, times);
+  first.append(t("{0}. hodina", number), times);
   row.append(first);
   const subjects = scheduleDays.map((day) => {
     const cell = row.insertCell();
-    const field = cellInput(`${day}, ${number}. hodina`, 'text', 34);
+    const field = cellInput(t("{0}, {1}. hodina", day, number), 'text', 34);
     cell.append(field);
     field.addEventListener('input', syncSubjects);
     return field;
@@ -76,10 +77,10 @@ const periods = Array.from({length: maxPeriods}, (_, index) => {
 const afternoon = body.insertRow();
 const afternoonHeader = document.createElement('th');
 afternoonHeader.scope = 'row';
-afternoonHeader.textContent = 'Odpoledne';
+afternoonHeader.textContent = t("Odpoledne");
 afternoon.append(afternoonHeader);
 const activity = scheduleDays.map((day) => {
-  const field = cellInput(`${day}, odpolední aktivita`, 'text', 32);
+  const field = cellInput(t("{0}, odpolední aktivita", day), 'text', 32);
   afternoon.insertCell().append(field);
   return field;
 });
@@ -113,8 +114,8 @@ function syncRows() {
     subjects.forEach((field, day) => copyLocations.set(`${day}-${index}`, field));
   });
   const addresses = [...copyLocations].map(([id, field]) => [id, field.getAttribute('aria-label')]);
-  applyOptions(copyFrom.select, addresses, 'Vyberte hodinu');
-  applyOptions(copyTo.select, addresses, 'Vyberte hodinu');
+  applyOptions(copyFrom.select, addresses, t("Vyberte hodinu"));
+  applyOptions(copyTo.select, addresses, t("Vyberte hodinu"));
   notes.wrapper.hidden = !showNotes.input.checked;
   syncSubjects();
 }
@@ -128,7 +129,7 @@ function syncSubjects() {
       field.dataset.color = subjectColors.get(key) || '';
     }
   }
-  applyOptions(subject.select, [...names], 'Vyberte předmět');
+  applyOptions(subject.select, [...names], t("Vyberte předmět"));
   chooseColor.select.disabled = !subject.select.value;
   chooseColor.select.value = subjectColors.get(subject.select.value) || '';
 }
@@ -153,14 +154,14 @@ copy.addEventListener('click', () => {
   const source = copyLocations.get(copyFrom.select.value);
   const target = copyLocations.get(copyTo.select.value);
   if (!source || !target || source === target || !source.value.trim()) {
-    copyStatus.textContent = 'Vyberte vyplněnou zdrojovou hodinu a jinou cílovou hodinu.';
+    copyStatus.textContent = t("Vyberte vyplněnou zdrojovou hodinu a jinou cílovou hodinu.");
     return;
   }
   target.value = source.value;
   syncSubjects();
   editor.start();
   editor.refresh();
-  copyStatus.textContent = 'Předmět byl zkopírován.';
+  copyStatus.textContent = t("Předmět byl zkopírován.");
 });
 
 syncRows();
@@ -177,12 +178,12 @@ const pages = () => [schedulePage({
 const paper = () => size.select.value;
 const editor = mountPrintEditor({
   fields: [size.wrapper, motif.wrapper, blank.wrapper, person.wrapper, classroom.wrapper, year.wrapper, count.wrapper,
-    view.wrapper, showActivities.wrapper, scroll, section('Barvy předmětů', subject.wrapper, chooseColor.wrapper),
-    section('Kopírování předmětu', copyFrom.wrapper, copyTo.wrapper, copy, copyStatus),
+    view.wrapper, showActivities.wrapper, scroll, section(t("Barvy předmětů"), subject.wrapper, chooseColor.wrapper),
+    section(t("Kopírování předmětu"), copyFrom.wrapper, copyTo.wrapper, copy, copyStatus),
     showNotes.wrapper, notes.wrapper],
   actions: [
-    {label: 'Připravit rozvrh v PDF', filename: 'rozvrh-hodin.pdf', format: 'pdf', paper, orientation: 'landscape', documents: pages},
-    {label: 'Připravit rozvrh jako PNG', filename: 'rozvrh-hodin.png', format: 'png', paper, orientation: 'landscape', documents: pages},
+    {label: t("Připravit rozvrh v PDF"), filename: t("rozvrh-hodin.pdf"), format: 'pdf', paper, orientation: 'landscape', documents: pages},
+    {label: t("Připravit rozvrh jako PNG"), filename: t("rozvrh-hodin.png"), format: 'png', paper, orientation: 'landscape', documents: pages},
   ],
   pages, returnTo: person.input, templateIds: scheduleMotifs.map(({id}) => id),
 });
