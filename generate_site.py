@@ -12,6 +12,7 @@ import math
 from pathlib import Path
 
 import comparisons as cmp
+import founder
 import locale_de
 import locale_pl
 
@@ -49,7 +50,7 @@ CONSENT_VERSION = 1
 OG_IMAGE_WIDTH = 1794
 OG_IMAGE_HEIGHT = 877
 OG_IMAGES = {"cs": "/og-image.png", "sk": "/og-image-sk.png", "en": "/og-image-en.png"}
-ASSET_VERSION = "20261123c"
+ASSET_VERSION = "20261202a"
 
 # Self-hosted webfont, built by tools/build_fonts.py. The app sets every word in
 # Manrope, so the site does too: one variable file (wght 500-800) carries body,
@@ -201,6 +202,7 @@ PATHS = {
     "vs_cozi": {"cs": "/srovnani/rodinka-vs-cozi/", "sk": "/sk/porovnanie/rodinka-vs-cozi/", "en": "/en/compare/rodinka-vs-cozi/"},
     "best": {"cs": "/nejlepsi-rodinne-planovace/", "sk": "/sk/najlepsie-rodinne-planovace/", "en": "/en/best-family-planner-apps/"},
     # Paddle reviews these exact public paths; they keep one slug in every language.
+    "founder": founder.PATHS,
     "pricing": {"cs": "/pricing/", "sk": "/sk/pricing/", "en": "/en/pricing/"},
     "refunds": {"cs": "/refund-policy/", "sk": "/sk/refund-policy/", "en": "/en/refund-policy/"},
     "terms": {"cs": "/terms/", "sk": "/sk/terms/", "en": "/en/terms/"},
@@ -2549,6 +2551,7 @@ FOOTER_KEYS = ("planner", "calendar", "chores", "shopping", "meals", "trips", "m
 
 def site_footer(locale: str) -> str:
     cfg = LOCALES[locale]
+    founder_link = f'<li><a href="{PATHS["founder"][locale]}">{esc(founder.COPY[locale][0])}</a></li>'
     feature_links = "".join(f'<li><a href="{PATHS[key][locale]}">{esc(LLMS_LABELS[locale][key])}</a></li>' for key in FOOTER_KEYS)
     social_links = "".join(
         f'<li><a class="footer-social-link" href="{esc(url)}" target="_blank" rel="noopener noreferrer">'
@@ -2570,7 +2573,7 @@ def site_footer(locale: str) -> str:
           </div>
         </div>
         <nav class="footer-nav" aria-label="{esc(cfg["features"])}"><h2>{esc(cfg["features"])}</h2><ul>{feature_links}</ul></nav>
-        <nav class="footer-nav" aria-label="{esc(cfg["about"])}"><h2>{esc(cfg["about"])}</h2><ul><li><a href="{PATHS["app"][locale]}">{esc(cfg["app_label"])}</a></li><li><a href="{APP_URL}" data-analytics-location="footer">{esc(STORE_COPY[locale][2])}</a></li><li><a href="{cfg["home_path"]}#rodinka-pro">Rodinka Pro</a></li><li><a href="{PATHS["compare"][locale]}">{esc(LLMS_LABELS[locale]["compare"])}</a></li><li><button class="footer-link" type="button" data-cookie-settings>{esc(cfg["cookie_settings"])}</button></li></ul></nav>
+        <nav class="footer-nav" aria-label="{esc(cfg["about"])}"><h2>{esc(cfg["about"])}</h2><ul><li><a href="{PATHS["app"][locale]}">{esc(cfg["app_label"])}</a></li>{founder_link}<li><a href="{APP_URL}" data-analytics-location="footer">{esc(STORE_COPY[locale][2])}</a></li><li><a href="{cfg["home_path"]}#rodinka-pro">Rodinka Pro</a></li><li><a href="{PATHS["compare"][locale]}">{esc(LLMS_LABELS[locale]["compare"])}</a></li><li><button class="footer-link" type="button" data-cookie-settings>{esc(cfg["cookie_settings"])}</button></li></ul></nav>
         <nav class="footer-nav" aria-label="{esc(INFO_COMMON[locale]["legal_kicker"].capitalize())}"><h2>{esc(INFO_COMMON[locale]["legal_kicker"].capitalize())}</h2><ul>{footer_legal_links}</ul></nav>
       </div>
       <p class="copyright">{esc(cfg["copyright"])}</p>
@@ -3134,6 +3137,13 @@ def render_novak_finale(locale: str) -> str:
 
 def render_home(locale: str) -> str:
     data = HOME[locale]
+    story_title, teaser_title, teaser_text = founder.COPY[locale][:3]
+    founder_teaser = f'''
+      <aside class="founder-teaser section-inner" aria-labelledby="founder-teaser-title">
+        <h2 id="founder-teaser-title">{esc(teaser_title)}</h2>
+        <p>{esc(teaser_text)}</p>
+        <a class="text-link" href="{PATHS["founder"][locale]}">{esc(story_title)}</a>
+      </aside>'''
     journey = "".join(f"<li><b>{esc(title)}</b><small>{esc(text)}</small></li>" for title, text in data["journey"])
     baby = render_story("baby-story-title", HOME_BABY_STORY[locale], story_figure(HOME_BABY_STORY["src"], HOME_BABY_STORY[locale], locale), "baby", locale, reverse=True)
     main = f'''{render_novak_hero(locale)}
@@ -3152,7 +3162,7 @@ def render_home(locale: str) -> str:
 {render_directory(locale)}
       <section class="section band"><figure class="family-quote reveal">{STATIC_MARK}<blockquote><p>{esc(data["quote"])}</p></blockquote><figcaption>{esc(data["quote_by"])}</figcaption></figure></section>
 {render_home_pro(locale)}
-{render_novak_finale(locale)}
+{render_novak_finale(locale)}{founder_teaser}
       <section class="cta-section" id="vyzkouset"><div class="cta-card reveal"><p class="section-kicker">{esc(data["cta_kicker"])}</p><h2>{esc(data["cta_title"])}</h2><p>{esc(STORE_INTRO[locale][0])}</p><div class="cta-actions">{store_buttons(locale, "content")}</div><ol class="mini-journey">{journey}</ol><div class="install-options"><h3>{esc(data["install_title"])}</h3><p>{esc(STORE_INTRO[locale][1])}</p><a class="store-link" href="https://get.microsoft.com/installer/download/9nbxf0lqbmbj?referrer=appbadge">{esc(data["store"])} <span aria-hidden="true">→</span></a></div><small class="form-note">{esc(data["fine_print"])}</small></div></section>'''
     return page_shell("home", locale, data, main)
 
@@ -3476,8 +3486,43 @@ def write_page(path: Path, content: str) -> None:
     path.write_text(content, encoding="utf-8", newline="\n")
 
 
+def render_founder(locale: str) -> str:
+    title, _, _, description, sms, intro, sections, closing, contact = founder.COPY[locale]
+    metadata = {
+        "title": f"{title} | Lukáš Sitta",
+        "description": description,
+        "og_title": title,
+        "og_description": description,
+        "og_alt": HOME[locale]["og_alt"],
+    }
+    links = {key: esc(PATHS[key][locale]) for key in ("shopping", "documents", "memories")}
+    section_markup = []
+    for heading, *paragraphs in sections:
+        # The story copy includes inline links to the localized feature pages.
+        body = "\n".join(f"          <p>{paragraph.format(**links)}</p>" for paragraph in paragraphs)
+        section_markup.append(f'''        <section>
+          <h2>{esc(heading)}</h2>
+{body}
+        </section>''')
+    story = "\n".join(section_markup)
+    main = f'''      <article class="founder-story">
+        <header class="founder-intro">
+          <h1>{esc(title)}</h1>
+          <blockquote><p>{esc(sms)}</p></blockquote>
+          <p>{esc(intro)}</p>
+        </header>
+{story}
+        <footer class="founder-signature">
+          <p>{esc(closing)}</p>
+          <p><strong>Lukáš Sitta</strong></p>
+          <a class="text-link" href="mailto:social@mojerodinka.cz">{esc(contact)}</a>
+        </footer>
+      </article>'''
+    return page_shell("founder", locale, metadata, main)
+
+
 def render_sitemap() -> str:
-    page_order = ("home", *TOPIC_KEYS, *COMPARE_KEYS, *INFO_KEYS)
+    page_order = ("home", *TOPIC_KEYS, *COMPARE_KEYS, *INFO_KEYS, "founder")
     urls = "\n".join(
         f"  <url><loc>{canonical(PATHS[page_key][locale])}</loc></url>"
         for locale in LOCALE_CODES
@@ -3508,6 +3553,7 @@ def render_llms_txt() -> str:
             f'- [{LLMS_LABELS[locale][key]}]({canonical(PATHS[key][locale])})'
             for key in ("home", *TOPIC_KEYS, *COMPARE_KEYS, *INFO_KEYS, *LEGAL_KEYS)
         )
+        links += f'\n- [{founder.COPY[locale][0]}]({canonical(PATHS["founder"][locale])})'
         sections.append(f"## {heading}\n{links}")
     body = "\n\n".join(sections)
     return f"""# Rodinka
@@ -4075,6 +4121,7 @@ def main() -> None:
     legal = load_legal_content()
     for locale in LOCALE_CODES:
         write_page(output_path(PATHS["home"][locale]), render_home(locale))
+        write_page(output_path(PATHS["founder"][locale]), render_founder(locale))
         for page_key in TOPIC_KEYS:
             write_page(output_path(PATHS[page_key][locale]), render_topic(page_key, locale))
         write_page(output_path(PATHS["compare"][locale]), render_compare_hub(locale))
@@ -4087,7 +4134,7 @@ def main() -> None:
             write_page(output_path(PATHS[page_key][locale]), render_legal(page_key, locale, legal))
     write_page(ROOT / "sitemap.xml", render_sitemap())
     write_page(ROOT / "llms.txt", render_llms_txt())
-    print(f"Generated {len(LOCALE_CODES) * (1 + len(TOPIC_KEYS) + len(COMPARE_KEYS) + len(INFO_KEYS) + len(LEGAL_KEYS))} localized HTML pages, sitemap.xml and llms.txt.")
+    print(f"Generated {sum(len(locales) for locales in PATHS.values())} HTML pages, sitemap.xml and llms.txt.")
 
 
 if __name__ == "__main__":

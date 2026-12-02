@@ -24,6 +24,7 @@
 - [Zásady refundací](https://mojerodinka.cz/refund-policy/)
 - [Podmínky používání](https://app.mojerodinka.cz/terms)
 - [Zásady ochrany soukromí](https://app.mojerodinka.cz/privacy)
+- [Jak vznikla Rodinka](https://mojerodinka.cz/jak-vznikla-rodinka/)
 
 ## Slovak
 - [Rodinka](https://mojerodinka.cz/sk/)
@@ -47,6 +48,7 @@
 - [Zásady refundácií](https://mojerodinka.cz/sk/refund-policy/)
 - [Podmienky používania](https://app.mojerodinka.cz/terms?lang=sk)
 - [Zásady ochrany súkromia](https://app.mojerodinka.cz/privacy?lang=sk)
+- [Ako vznikla Rodinka](https://mojerodinka.cz/sk/ako-vznikla-rodinka/)
 
 ## English
 - [Rodinka](https://mojerodinka.cz/en/)
@@ -70,6 +72,7 @@
 - [Refund policy](https://mojerodinka.cz/en/refund-policy/)
 - [Terms of use](https://app.mojerodinka.cz/terms?lang=en)
 - [Privacy policy](https://app.mojerodinka.cz/privacy?lang=en)
+- [How Rodinka started](https://mojerodinka.cz/en/how-rodinka-started/)
 
 ## German
 - [Rodinka](https://mojerodinka.cz/de/)
@@ -93,6 +96,7 @@
 - [Erstattungsrichtlinie](https://mojerodinka.cz/de/refund-policy/)
 - [Nutzungsbedingungen](https://app.mojerodinka.cz/terms?lang=de)
 - [Datenschutzerklärung](https://app.mojerodinka.cz/privacy?lang=de)
+- [Wie Rodinka entstand](https://mojerodinka.cz/de/wie-rodinka-entstand/)
 
 ## Polish
 - [Rodinka](https://mojerodinka.cz/pl/)
@@ -116,3 +120,4 @@
 - [Zasady zwrotów](https://mojerodinka.cz/pl/refund-policy/)
 - [Warunki korzystania](https://app.mojerodinka.cz/terms?lang=pl)
 - [Polityka prywatności](https://app.mojerodinka.cz/privacy?lang=pl)
+- [Jak powstała Rodinka](https://mojerodinka.cz/pl/jak-powstala-rodinka/)

@@ -16,6 +16,7 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+import founder  # noqa: E402
 import locale_de  # noqa: E402
 import locale_pl  # noqa: E402
 
@@ -50,6 +51,7 @@ FAMILIES = {
     "vs_familywall": {"cs": "/srovnani/rodinka-vs-familywall/", "sk": "/sk/porovnanie/rodinka-vs-familywall/", "en": "/en/compare/rodinka-vs-familywall/"},
     "vs_cozi": {"cs": "/srovnani/rodinka-vs-cozi/", "sk": "/sk/porovnanie/rodinka-vs-cozi/", "en": "/en/compare/rodinka-vs-cozi/"},
     "best": {"cs": "/nejlepsi-rodinne-planovace/", "sk": "/sk/najlepsie-rodinne-planovace/", "en": "/en/best-family-planner-apps/"},
+    "founder": founder.PATHS.copy(),
     "pricing": {"cs": "/pricing/", "sk": "/sk/pricing/", "en": "/en/pricing/"},
     "refunds": {"cs": "/refund-policy/", "sk": "/sk/refund-policy/", "en": "/en/refund-policy/"},
     "terms": {"cs": "/terms/", "sk": "/sk/terms/", "en": "/en/terms/"},
@@ -295,7 +297,7 @@ def main() -> int:
             errors.append(f"{path}: html lang is {parser.html_lang!r}, expected {locale!r}")
         if parser.h1_count != 1:
             errors.append(f"{path}: expected one H1, found {parser.h1_count}")
-        if parser.direct_answer_count != 1:
+        if family != "founder" and parser.direct_answer_count != 1:
             errors.append(f"{path}: expected one visible direct-answer section, found {parser.direct_answer_count}")
         duplicate_ids = [key for key, count in Counter(parser.ids).items() if count > 1]
         if duplicate_ids:
