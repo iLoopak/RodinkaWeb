@@ -70,6 +70,8 @@
 }
 .free-tool-personal summary { cursor: pointer; font-weight: 800; }
 .free-tool-personal label { margin-block-start: 0.75rem; }
+.free-tool-picture-options { display: grid; justify-items: start; gap: 0.625rem; }
+.free-tool-picture-options p { margin: 0; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 .free-tool-workspace > section { margin-block-start: 1.5rem; min-width: 0; }
 .free-tool-workspace h2 { font-size: 1.2rem; margin-block: 0 0.75rem; }
 .free-tool-preview {

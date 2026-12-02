@@ -36,16 +36,26 @@ async function decodePhoto(file) {
   }
 }
 
-export async function cropPhoto(file, width, height, position) {
+export async function cropPhoto(file, width, height, {fit = 'cover', background = '#ffffff', ...position} = {}) {
   if (!Number.isInteger(width) || !Number.isInteger(height) || width < 1 || height < 1
       || width * height > maxCropPixels) throw new RangeError('crop_size');
   const {image, release} = await decodePhoto(file);
   try {
-    const crop = coverCrop(image.naturalWidth, image.naturalHeight, width, height, position);
     const canvas = document.createElement('canvas');
     canvas.width = width;
     canvas.height = height;
-    canvas.getContext('2d').drawImage(image, crop.x, crop.y, crop.width, crop.height, 0, 0, width, height);
+    const graphics = canvas.getContext('2d');
+    graphics.fillStyle = background;
+    graphics.fillRect(0, 0, width, height);
+    if (fit === 'contain') {
+      const scale = Math.min(width / image.naturalWidth, height / image.naturalHeight);
+      const drawnWidth = image.naturalWidth * scale;
+      const drawnHeight = image.naturalHeight * scale;
+      graphics.drawImage(image, (width - drawnWidth) / 2, (height - drawnHeight) / 2, drawnWidth, drawnHeight);
+      return {canvas, lowResolution: scale > 1};
+    }
+    const crop = coverCrop(image.naturalWidth, image.naturalHeight, width, height, position);
+    graphics.drawImage(image, crop.x, crop.y, crop.width, crop.height, 0, 0, width, height);
     return {canvas, lowResolution: crop.width < width || crop.height < height};
   } finally {
     release();

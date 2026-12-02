@@ -1,5 +1,6 @@
-import {downloadResult, documentPreview} from '../controls.mjs';
+import {downloadResult, documentPreview, photoPicker, selectField} from '../controls.mjs';
 import {exportPdf, exportPng, wrapText} from '../document.mjs';
+import {cropPhoto} from '../photos.mjs';
 import {emitEditorEvent, observeEditorSize} from '../telemetry.mjs';
 
 export function textField(label, {limit, value = '', lines, type = 'text'} = {}) {
@@ -21,6 +22,64 @@ export function editorButton(label, primary = false) {
   return button;
 }
 
+export function christmasPictureField(refresh) {
+  const placement = selectField('Umístění vlastního obrázku', [
+    ['contain', 'Zobrazit celý obrázek'],
+    ['cover', 'Vyplnit plochu'],
+  ], 'contain');
+  const remove = editorButton('Odebrat vlastní obrázek');
+  const group = document.createElement('div');
+  const selected = document.createElement('p');
+  selected.setAttribute('role', 'status');
+  group.className = 'free-tool-picture-options';
+  group.hidden = true;
+  group.append(selected, placement.wrapper, remove);
+  let file;
+  let preview;
+  const upload = photoPicker('Vlastní fotka nebo obrázek (volitelné)', {onFiles(files) {
+    if (!files.length) return;
+    file = files[0];
+    selected.textContent = file.name;
+    preview = undefined;
+    group.hidden = false;
+    refresh();
+  }});
+  remove.addEventListener('click', () => {
+    file = undefined;
+    selected.textContent = '';
+    preview = undefined;
+    group.hidden = true;
+    refresh();
+    upload.input.focus();
+  });
+  return {
+    fields: [upload.wrapper, group],
+    current() {
+      if (!file) return undefined;
+      const image = file;
+      const fit = placement.select.value;
+      return async (graphics, {dpi}, x, y, width, height, background) => {
+        const pixelWidth = Math.round(width * dpi / 25.4);
+        const pixelHeight = Math.round(height * dpi / 25.4);
+        const prepare = () => cropPhoto(image, pixelWidth, pixelHeight, {fit, background});
+        if (dpi === 96) {
+          const key = `${fit}/${pixelWidth}/${pixelHeight}/${background}`;
+          if (preview?.image !== image || preview.key !== key) preview = {image, key, prepared: prepare()};
+          const {canvas} = await preview.prepared;
+          await graphics.image(canvas, x, y, width, height);
+          return;
+        }
+        const {canvas} = await prepare();
+        try {
+          await graphics.image(canvas, x, y, width, height);
+        } finally {
+          canvas.width = canvas.height = 1;
+        }
+      };
+    },
+  };
+}
+
 export function fitBlock(graphics, value, width, height, size, minimum) {
   for (let current = size; current >= minimum; current -= 0.25) {
     const lines = wrapText(graphics, value, current, width);
@@ -37,6 +96,8 @@ export function renderBlock(graphics, block, x, y, color) {
 }
 
 const errorCopy = {
+  image_decode: 'Tento obrázek se nepodařilo otevřít. Zkuste třeba soubor JPG, PNG nebo WebP.',
+  too_large: 'Obrázek je příliš velký. Vyberte menší soubor (nejvýše 32 MB a 50 megapixelů).',
   text_overflow: 'Text je pro vybraný formát příliš dlouhý. Zkraťte ho nebo uberte prázdné řádky.',
   unsupported_text: 'Některý znak v textu tiskové písmo neumí. Zkuste odstranit emoji nebo zvláštní symbol.',
   export_failed: 'Soubor se nepodařilo vytvořit. Zkuste export znovu.',

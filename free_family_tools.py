@@ -36,7 +36,7 @@ TOOLS = (
         sample="/assets/free-tools/examples/dopis-od-jeziska.webp",
         sample_alt="Ukázka dopisu od Ježíška s betlémskou hvězdou nad zasněženým lesem",
         instructions=(
-            "Vyberte motiv a textovou předlohu. Doplňte jméno a oslovení, například Milá Eliško.",
+            "Vyberte motiv a textovou předlohu. Doplňte jméno a oslovení, například Milá Eliško. Horní ilustraci můžete nahradit vlastní fotkou.",
             "Připište pochvalu, přání nebo společný zážitek. Výsledný text i podpis můžete přepsat.",
             "Připravte PDF a stáhněte ho. Na tiskárně vyberte papír A4 a skutečnou velikost 100 %.",
         ),
@@ -56,7 +56,7 @@ TOOLS = (
         sample="/assets/free-tools/examples/pohled-od-jeziska.webp",
         sample_alt="Přední a zadní strana vánočního pohledu s betlémem a osobním vzkazem",
         instructions=(
-            "Vyberte ilustraci a formát A6 nebo A5. Přední strana může být čistě obrázková.",
+            "Vyberte ilustraci nebo přidejte vlastní fotku a zvolte formát A6 nebo A5. Přední strana může být čistě obrázková.",
             "Na zadní stranu napište vzkaz nebo upravte text předlohy. Podpis Ježíška můžete vypnout.",
             "Pro domácí tisk stáhněte dvoustránkové PDF. Pokud máte jen papír A4, použijte variantu s ořezovými značkami.",
         ),

@@ -10,6 +10,7 @@ const root = path.join(__dirname, '..');
 const examples = path.join(root, 'assets', 'free-tools', 'examples');
 const writeExamples = process.argv.includes('--write-examples');
 const personalData = ['Žofie Žitná', 'soukromý syntetický vzkaz'];
+const syntheticFilename = 'soukroma-vanocni-fotografie.png';
 
 async function openTool(page, url, slug) {
   await page.goto(new URL(`/nastroje/${slug}/`, url).href);
@@ -31,6 +32,24 @@ function assertPdf(bytes, sizes) {
   const boxes = [...content.matchAll(/\/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]/g)];
   assert.deepEqual(boxes.map((box) => box.slice(1).map((dimension) => Math.round(dimension * 25.4 / 72))), sizes);
   assert.match(content, /\/ToUnicode/);
+}
+
+async function addPicture(page, editor) {
+  const sample = await page.evaluate(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1200;
+    canvas.height = 800;
+    const g = canvas.getContext('2d');
+    g.fillStyle = '#767545';
+    g.fillRect(0, 0, canvas.width, canvas.height);
+    g.fillStyle = '#283121';
+    g.fillRect(0, 0, 120, 480);
+    return canvas.toDataURL('image/png').split(',')[1];
+  });
+  await editor.getByLabel('Vlastní fotka nebo obrázek (volitelné)').setInputFiles({
+    name: syntheticFilename, mimeType: 'image/png', buffer: Buffer.from(sample, 'base64'),
+  });
+  await editor.getByText(syntheticFilename, {exact: true}).waitFor();
 }
 
 async function saveExample(editor, filename) {
@@ -113,9 +132,11 @@ async function verifyLetter(page, url) {
   await editor.getByRole('button', {name: 'Sestavit text z údajů'}).click();
   assert.match(await body.inputValue(), /^Milá Eliško,/);
   await body.fill(`${personalData[0]}\n\n${personalData[1]}`);
+  await addPicture(page, editor);
   assert.equal(await page.locator('[data-free-tool-app]').isVisible(), false);
   const pdf = await prepareAndDownload(page, editor, 'Připravit PDF A4', 'dopis-od-jeziska.pdf');
   assertPdf(pdf, [[210, 297]]);
+  assert.match(pdf.toString('latin1'), /\/DCTDecode/);
   const cta = page.locator('[data-free-tool-app]');
   assert.equal(await cta.isVisible(), true);
   assert.match(await cta.locator('[data-store-platform="ios"]').getAttribute('href'), /apps\.apple\.com/);
@@ -123,6 +144,8 @@ async function verifyLetter(page, url) {
   assert.equal(await cta.locator('.web-app-link').getAttribute('href'), 'https://app.mojerodinka.cz');
   await editor.getByRole('button', {name: 'Vrátit se k úpravám'}).press('Enter');
   await frame.waitForFunction(() => document.activeElement?.tagName === 'TEXTAREA');
+  await editor.getByRole('button', {name: 'Odebrat vlastní obrázek'}).press('Enter');
+  assert.equal(await editor.getByText(syntheticFilename, {exact: true}).isVisible(), false);
 }
 
 async function verifyPostcard(page, url) {
@@ -154,7 +177,11 @@ async function verifyPostcard(page, url) {
   assertPdf(await printPdf(), [[210, 148], [210, 148]]);
   await editor.getByLabel('PDF na A4 s ořezovými značkami').check();
   await editor.getByRole('img', {name: 'Přední strana pohlednice na A4'}).waitFor();
-  assertPdf(await printPdf(), [[297, 210], [297, 210]]);
+  await addPicture(page, editor);
+  await editor.getByLabel('Umístění vlastního obrázku').selectOption('cover');
+  const a4WithPicture = await printPdf();
+  assertPdf(a4WithPicture, [[297, 210], [297, 210]]);
+  assert.match(a4WithPicture.toString('latin1'), /\/DCTDecode/);
 
   const frontPng = await prepareAndDownload(page, editor, 'Připravit přední PNG', 'pohled-od-jeziska-predni.png');
   const backPng = await prepareAndDownload(page, editor, 'Připravit zadní PNG', 'pohled-od-jeziska-zadni.png');
@@ -195,7 +222,7 @@ async function main() {
     const letterMessages = await capture();
     await verifyPostcard(page, url);
     const messages = [letterMessages, await capture()];
-    for (const value of personalData) {
+    for (const value of [...personalData, syntheticFilename, 'data:image/png;base64,', 'blob:']) {
       assert.equal(JSON.stringify({requests, messages}).includes(value), false);
       assert.equal(JSON.stringify(requests).includes(encodeURIComponent(value)), false);
     }

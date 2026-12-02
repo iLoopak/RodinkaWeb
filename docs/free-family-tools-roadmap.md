@@ -32,6 +32,8 @@ Při vydání přiložte optimalizovanou ukázku skutečného exportu s lokalizo
 
 Každý nástroj má vlastní vstupní ES modul v `assets/free-tools/editors/`. Veřejná stránka načte iframe líně. Modul konkrétního nástroje sestaví formulář a předá náhledu či exportu stránky ve tvaru `{width, height, label, draw(graphics, context)}`. Rozměry jsou v milimetrech. Grafické rozhraní podporuje text, čáry, výplně a fotografie. PDF export zpracovává stránky po jedné, hlásí postup a přijímá `AbortSignal`. PNG export používá stejnou definici stránky přes Canvas. Náhled má samostatné rozlišení.
 
+Vánoční editory přijímají jeden volitelný místní obrázek. Obrázek může vyplnit plochu nebo se do ní vejít celý. Náhled znovu používá poslední zmenšenou verzi. Export vytvoří tiskovou verzi obrázku a po vykreslení ji uvolní. U pohlednice se obrázek používá pouze na přední straně.
+
 Šablona verze 1 má stabilní `id`, `version: 1` a lokalizované `name`. Další pole ukládá nástroj jako datové definice podle své potřeby. Připravovaný dopis použije paletu, typografii, tiskové okraje, oblasti textu, výchozí text a klíč originálního dekoru. Fotokalendář přidá oblasti fotografie, mřížky a poznámek. Formulář přizpůsobte úloze a použijte společný výběr šablon, fotografií, náhled a stažení. Stav následujících stránek náhledu lze ve W4 virtualizovat. Pro text, barvu, font a polohu použijte nativní přístupné ovládací prvky s překlady v edici.
 
 ## Volba exportní knihovny

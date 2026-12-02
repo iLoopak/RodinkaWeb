@@ -19,7 +19,7 @@ export function draftPostcard(variant, name = '') {
   return recipient ? `${recipient},\n\n${content}` : content[0].toLocaleUpperCase('cs') + content.slice(1);
 }
 
-export function postcardPages({size, motif = motifs[0], name, message, frontText, signed}) {
+export function postcardPages({size, motif = motifs[0], name, message, frontText, signed, picture}) {
   const dimensions = paperSize(size, 'landscape');
   const {width, height} = dimensions;
   const margin = 6;
@@ -27,10 +27,11 @@ export function postcardPages({size, motif = motifs[0], name, message, frontText
   const front = {
     ...dimensions,
     label: 'Přední strana pohlednice',
-    draw(g) {
+    async draw(g, context) {
       const sceneHeight = height * (frontText ? 0.60 : 1) - 2 * margin;
       g.rect(margin, margin, width - 2 * margin, height - 2 * margin, motif.paper);
-      winterScene(g, margin, margin, width - 2 * margin, sceneHeight, motif);
+      if (picture) await picture(g, context, margin, margin, width - 2 * margin, sceneHeight, motif.paper);
+      else winterScene(g, margin, margin, width - 2 * margin, sceneHeight, motif);
       frame(g, margin, margin, width - 2 * margin, height - 2 * margin, motif.land);
       if (!frontText) return;
       const titleSize = width * 0.057;
@@ -99,6 +100,7 @@ export function postcardOnA4(page) {
         line(x1, y1, x2, y2, color, weight) { g.line(x + x1, y + y1, x + x2, y + y2, color, weight); },
         polygon(points, color) { g.polygon(points.map(([px, py]) => [x + px, y + py]), color); },
         text(value, px, py, style) { g.text(value, x + px, y + py, style); },
+        image(photo, px, py, width, height) { return g.image(photo, x + px, y + py, width, height); },
       }, context);
     },
   };

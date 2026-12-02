@@ -1,6 +1,6 @@
 import {selectField, templatePicker} from '../controls.mjs';
 import {motifs} from './christmas-art.mjs';
-import {editorButton, mountChristmasEditor, textField} from './christmas-editor.mjs';
+import {christmasPictureField, editorButton, mountChristmasEditor, textField} from './christmas-editor.mjs';
 import {draftPostcard, postcardDrafts, postcardOnA4, postcardPages} from './postcard-layout.mjs';
 
 function checkbox(text, checked) {
@@ -13,6 +13,7 @@ function checkbox(text, checked) {
 }
 
 const template = templatePicker('Přední ilustrace', motifs, 'nativity');
+const picture = christmasPictureField(() => editor.refresh());
 const size = selectField('Formát pohlednice', [['a6', 'A6 (148 × 105 mm)'], ['a5', 'A5 (210 × 148 mm)']], 'a6');
 const variant = selectField('Textová předloha', postcardDrafts, 'warm');
 const name = textField('Jméno dítěte (volitelné)', {limit: 60});
@@ -38,10 +39,11 @@ const cards = () => postcardPages({
   message: message.input.value,
   frontText: frontText.input.checked,
   signed: signed.input.checked,
+  picture: picture.current(),
 });
 const printPages = () => cropMarks.input.checked ? cards().map(postcardOnA4) : cards();
 const editor = mountChristmasEditor({
-  fields: [template.wrapper, size.wrapper, name.wrapper, frontText.wrapper, variant.wrapper, message.wrapper,
+  fields: [template.wrapper, ...picture.fields, size.wrapper, name.wrapper, frontText.wrapper, variant.wrapper, message.wrapper,
     regenerate, signed.wrapper, cropMarks.wrapper],
   actions: [
     {label: 'Připravit PDF k tisku', filename: 'pohled-od-jeziska.pdf', format: 'pdf', orientation: 'landscape',

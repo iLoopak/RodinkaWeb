@@ -1,9 +1,10 @@
 import {selectField, templatePicker} from '../controls.mjs';
 import {motifs} from './christmas-art.mjs';
-import {editorButton, mountChristmasEditor, textField} from './christmas-editor.mjs';
+import {christmasPictureField, editorButton, mountChristmasEditor, textField} from './christmas-editor.mjs';
 import {draftLetter, letterDrafts, letterPage} from './letter-layout.mjs';
 
 const template = templatePicker('Vánoční motiv', motifs, 'magic');
+const picture = christmasPictureField(() => editor.refresh());
 const variant = selectField('Textová předloha', letterDrafts, 'winter');
 const name = textField('Jméno dítěte', {limit: 60});
 const greeting = textField('Oslovení před jménem', {limit: 45});
@@ -43,9 +44,10 @@ const pages = () => [letterPage({
   body: body.input.value,
   signature: signature.input.value,
   motif: motifs.find(({id}) => id === template.select.value),
+  picture: picture.current(),
 })];
 const editor = mountChristmasEditor({
-  fields: [template.wrapper, variant.wrapper, name.wrapper, greeting.wrapper, personal,
+  fields: [template.wrapper, ...picture.fields, variant.wrapper, name.wrapper, greeting.wrapper, personal,
     body.wrapper, regenerate, signature.wrapper],
   actions: [{label: 'Připravit PDF A4', filename: 'dopis-od-jeziska.pdf', format: 'pdf', orientation: 'portrait',
     paper: () => 'a4', documents: pages}],
