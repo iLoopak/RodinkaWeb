@@ -145,6 +145,25 @@
 .free-tool-calendar-events li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 .free-tool-calendar-events span { overflow-wrap: anywhere; max-width: 100%; }
 .free-tool-frame progress { width: min(100%, 26rem); accent-color: var(--interactive-primary); }
+.free-tool-schedule-scroll {
+  max-width: 100%;
+  overflow: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-medium);
+}
+.free-tool-schedule-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.free-tool-schedule-table caption { text-align: start; padding: 0.625rem 0.75rem; font-weight: 800; }
+.free-tool-schedule-table :is(th, td) { padding: 0.375rem; min-width: 8rem; vertical-align: middle; text-align: start; }
+.free-tool-schedule-table th { background: var(--surface-subtle); }
+.free-tool-schedule-table tbody tr + tr > :is(th, td) { border-top: 1px solid var(--border-subtle); }
+.free-tool-schedule-times { display: grid; gap: 0.25rem; margin-block-start: 0.25rem; }
+.free-tool-schedule-times input[type="time"] { padding-inline: 0.35rem; }
+.free-tool-frame .free-tool-schedule-table input[data-color="green"] { background: var(--category-tasks-soft); }
+.free-tool-frame .free-tool-schedule-table input[data-color="blue"] { background: var(--category-documents-soft); }
+.free-tool-frame .free-tool-schedule-table input[data-color="pink"] { background: var(--category-health-soft); }
+.free-tool-frame .free-tool-schedule-table input[data-color="yellow"] { background: var(--category-family-soft); }
+.free-tool-frame .free-tool-schedule-table input[data-color="purple"] { background: var(--category-activities-soft); }
+.free-tool-schedule-panel > button { margin-block-start: 0.75rem; }
 .free-tool-actions { display: flex; flex-wrap: wrap; gap: 0.625rem; margin-block: 1.5rem 0.5rem; }
 .free-tool-actions .button { white-space: normal; }
 .free-tool-actions .button:disabled {

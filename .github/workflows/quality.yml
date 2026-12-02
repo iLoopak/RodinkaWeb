@@ -34,7 +34,7 @@ jobs:
           python -m unittest discover -s tools -p "test_*.py"
           node --check script.js
           node tools/test_cta_analytics.cjs
-          node --test tools/test_calendar_engine.mjs
+          node --test tools/test_calendar_engine.mjs tools/test_school_tools.mjs
       - name: Prepare Playwright and the preinstalled Chrome
         timeout-minutes: 2
         run: |

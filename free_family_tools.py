@@ -17,6 +17,7 @@ class Edition:
     feature: str
     templates: tuple[str, ...]
     faq: tuple[tuple[str, str], ...] = ()
+    related: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -133,8 +134,48 @@ TOOLS = (
             ("Mohu přání připravit bez fotky?", "Ano. Stačí si vybrat jeden z ilustrativních motivů. Vlastní fotka nebo koláž je volitelná."),
         ),
     )}),
-    Tool("invitation", (), {}),
-    Tool("schedule", (8, 9), {}),
+    Tool("invitation", (), {"cs": Edition(
+        slug="narozeninove-pozvanky",
+        title="Narozeninové pozvánky zdarma s vlastní fotkou",
+        description="Vytvořte pozvánku na dětskou nebo rodinnou oslavu. Vyberte jeden z devíti motivů, doplňte datum, místo, vlastní text a stáhněte PDF nebo PNG.",
+        category="Oslavy",
+        sample="/assets/free-tools/examples/narozeninove-pozvanky.webp",
+        sample_alt="Ukázka narozeninové pozvánky s balónky, datem a místem oslavy",
+        instructions=(
+            "Vyberte motiv a formát A6 nebo A5. Ilustraci můžete nahradit vlastní fotkou.",
+            "Doplňte jméno oslavence, datum, čas a místo. Podle potřeby přidejte vlastní text a kontakt pro potvrzení účasti.",
+            "Stáhněte PDF k tisku nebo PNG, které můžete poslat hostům.",
+        ),
+        cta="Narozeniny, oslavy i rodinné výlety v jednom společném kalendáři.",
+        feature="calendar",
+        templates=("space", "dinos", "racing", "animals", "forest", "sports", "adventure", "balloons", "elegant"),
+        faq=(
+            ("Jak pozvánku vytisknout?", "V tiskovém dialogu vyberte rozměr podle PDF a skutečnou velikost 100 %. Pro delší text se lépe hodí A5."),
+            ("Musím přidat fotku nebo uvést kontakt?", "Obě položky jsou volitelné. Pokud fotku nepřidáte, pozvánka použije ilustraci vybraného motivu."),
+        ),
+        related=("vouchers", "calendar", "greeting"),
+    )}),
+    Tool("schedule", (8, 9), {"cs": Edition(
+        slug="rozvrh-hodin",
+        title="Školní rozvrh hodin zdarma k vytištění",
+        description="Sestavte barevný školní rozvrh s předměty, časy a kroužky. Stáhněte vyplněný nebo prázdný rozvrh A4 či A5 v PDF nebo PNG.",
+        category="Škola",
+        sample="/assets/free-tools/examples/rozvrh-hodin.webp",
+        sample_alt="Ukázka školního rozvrhu A4 s barevnými předměty a poznámkami",
+        instructions=(
+            "Vyberte formát a vzhled, počet hodin a doplňte jméno, třídu a školní rok.",
+            "Zapište předměty a časy. Stejnému předmětu můžete přiřadit barvu nebo ho zkopírovat do jiné hodiny. Volitelně přidejte kroužky a poznámky.",
+            "Stáhněte PDF nebo PNG. Pokud chcete rozvrh vyplnit ručně, zapněte prázdnou variantu.",
+        ),
+        cta="Mějte školu, kroužky a vyzvedávání dětí na jednom místě.",
+        feature="planner",
+        templates=("notebook", "pastel", "ink"),
+        faq=(
+            ("Jak vytisknout rozvrh bez předmětů?", "Zapněte prázdný rozvrh k ručnímu vyplnění, vyberte počet hodin a stáhněte soubor. Při vypnutí se vyplněné údaje znovu zobrazí."),
+            ("Jaký formát vybrat?", "A4 dává víc místa dlouhým názvům a poznámkám. A5 se hodí do sešitu nebo na menší nástěnku."),
+        ),
+        related=("calendar", "invitation"),
+    )}),
 )
 
 # Only editions with complete interface, document and SEO copy are published.
@@ -215,10 +256,11 @@ def metadata(title, description):
     }
 
 
-def render_cards(locale, paths, *, exclude=None):
+def render_cards(locale, paths, *, exclude=None, preferred=()):
     cards = []
     heading = "h3" if exclude else "h2"
-    for tool in TOOLS:
+    candidates = sorted((tool for tool in TOOLS if tool.id in preferred), key=lambda tool: preferred.index(tool.id)) if preferred else TOOLS
+    for tool in candidates:
         if tool.id == exclude or locale not in tool.editions:
             continue
         edition = tool.editions[locale]
@@ -249,7 +291,7 @@ def render_catalog(locale, paths, store_buttons):
 
 def render_tool(tool, locale, paths, feature_link, store_buttons):
     edition, cfg = tool.editions[locale], CATALOG[locale]
-    cards = render_cards(locale, paths, exclude=tool.id)
+    cards = render_cards(locale, paths, exclude=tool.id, preferred=edition.related)
     related = (f'<section><h2>{escape(cfg["related"])}</h2><ul class="free-tools-grid" role="list">{cards}</ul></section>'
                if cards else "")
     instructions = "".join(f"<li>{escape(step)}</li>" for step in edition.instructions)
