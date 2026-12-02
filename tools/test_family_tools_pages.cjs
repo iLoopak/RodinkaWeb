@@ -434,6 +434,146 @@ async function verifyCalendar(page, url) {
   console.log(`Calendar stress test: 13 high-resolution photos, max ${probe.peak} source URL, no retained source URLs, PDF ${sizes.join('/')} KiB.${heap}`);
 }
 
+const invitationPrivatePlace = 'Soukromá zkušební adresa 42';
+const invitationPrivateContact = 'soukroma-oslava-42@example.invalid';
+
+async function reviewInvitationMotifs(editor, frame, preview) {
+  const design = editor.getByLabel('Motiv pozvánky');
+  const options = await design.locator('option').evaluateAll((choices) => choices.map(({value}) => value));
+  assert.equal(options.length, 9);
+  const samples = [];
+  let current = await design.inputValue();
+  for (const id of options) {
+    if (id !== current) {
+      const before = await preview.evaluate((canvas) => canvas.toDataURL());
+      await design.selectOption(id);
+      await frame.waitForFunction((previous) => {
+        const canvas = document.querySelector('.free-tool-preview canvas');
+        return canvas && canvas.toDataURL() !== previous;
+      }, before);
+    }
+    current = id;
+    if (process.env.RODINKA_REVIEW_DIR) samples.push(await preview.evaluate((canvas) => canvas.toDataURL()));
+  }
+  if (!samples.length) return;
+  const encoded = await frame.evaluate(async (images) => {
+    const sheet = document.createElement('canvas');
+    sheet.width = 900;
+    sheet.height = 1110;
+    const g = sheet.getContext('2d');
+    g.fillStyle = '#ece0cf';
+    g.fillRect(0, 0, sheet.width, sheet.height);
+    for (const [index, data] of images.entries()) {
+      const image = new Image();
+      image.src = data;
+      await image.decode();
+      g.drawImage(image, 38 + (index % 3) * 295, 15 + Math.floor(index / 3) * 365, 234, 330);
+    }
+    return sheet.toDataURL('image/webp', 0.94).split(',')[1];
+  }, samples);
+  await mkdir(process.env.RODINKA_REVIEW_DIR, {recursive: true});
+  await writeFile(path.join(process.env.RODINKA_REVIEW_DIR, 'invitation-motifs.webp'), Buffer.from(encoded, 'base64'));
+}
+
+async function verifyInvitation(page, url) {
+  const editor = await openTool(page, url, 'narozeninove-pozvanky');
+  const preview = editor.getByRole('img', {name: 'Narozeninová pozvánka k tisku'});
+  const frame = page.frames().find((candidate) => candidate.url().includes('/editors/invitation/'));
+  await preview.waitFor();
+  if (writeExamples) {
+    const before = await preview.evaluate((canvas) => canvas.toDataURL());
+    await editor.getByLabel('Jméno oslavence').fill('Ema');
+    await editor.getByLabel('Věk (volitelné)').fill('7');
+    await editor.getByLabel('Datum oslavy').fill('2027-05-04');
+    await editor.getByLabel('Čas oslavy').fill('15:30');
+    await editor.getByLabel('Místo oslavy').fill('Zahrada u knihovny');
+    await frame.waitForFunction((previous) => {
+      const canvas = document.querySelector('.free-tool-preview canvas');
+      return canvas && canvas.toDataURL() !== previous;
+    }, before);
+    await saveExample(editor, 'narozeninove-pozvanky.webp');
+  }
+  await reviewInvitationMotifs(editor, frame, preview);
+  await editor.getByLabel('Jméno oslavence').fill(personalData[0]);
+  await editor.getByLabel('Datum oslavy').fill('2027-05-04');
+  await editor.getByLabel('Čas oslavy').fill('15:30');
+  await editor.getByLabel('Místo oslavy').fill(invitationPrivatePlace);
+  await editor.getByLabel('Kontakt pro potvrzení účasti (volitelné)').fill(invitationPrivateContact);
+  const pdf = () => prepareAndDownload(page, editor, 'Připravit pozvánku v PDF', 'narozeninova-pozvanka.pdf');
+  assertPdf(await pdf(), [[105, 148]]);
+  await editor.getByLabel('Formát pozvánky').selectOption('a5');
+  await addPicture(page, editor);
+  const a5 = await pdf();
+  assertPdf(a5, [[148, 210]]);
+  assert.match(a5.toString('latin1'), /\/DCTDecode/);
+  assertPng(await prepareAndDownload(page, editor, 'Připravit pozvánku jako PNG', 'narozeninova-pozvanka.png'), 148, 210);
+  const cta = page.locator('[data-free-tool-app]');
+  assert.equal(await cta.isVisible(), true);
+  assert.equal(await cta.locator('[data-store-platform]').count(), 2);
+}
+
+async function verifySchedule(page, url) {
+  await page.setViewportSize({width: 390, height: 844});
+  const editor = await openTool(page, url, 'rozvrh-hodin');
+  const preview = editor.getByRole('img', {name: 'Rozvrh hodin k tisku'});
+  await preview.waitFor();
+  const frame = page.frames().find((candidate) => candidate.url().includes('/editors/schedule/'));
+  const before = await preview.evaluate((canvas) => canvas.toDataURL());
+  const view = editor.getByLabel('Zobrazit v editoru');
+  assert.equal(await editor.getByRole('columnheader').count(), 2);
+  await editor.getByLabel('Pondělí, 1. hodina', {exact: true}).fill('Matematika');
+  await editor.getByLabel('Pondělí, 2. hodina', {exact: true}).fill('Český jazyk');
+  await editor.getByLabel('1. hodina od', {exact: true}).fill('08:00');
+  await editor.getByLabel('1. hodina do', {exact: true}).fill('08:45');
+  await editor.getByText('Barvy předmětů', {exact: true}).press('Enter');
+  await editor.getByLabel('Předmět k obarvení').selectOption('matematika');
+  await editor.getByLabel('Barva předmětu').selectOption('green');
+  assert.equal(await editor.getByLabel('Pondělí, 1. hodina', {exact: true}).getAttribute('data-color'), 'green');
+  await editor.getByText('Kopírování předmětu', {exact: true}).press('Enter');
+  await editor.getByLabel('Zdrojová hodina').selectOption('0-0');
+  await editor.getByLabel('Cílová hodina').selectOption('1-0');
+  await editor.getByRole('button', {name: 'Zkopírovat předmět'}).press('Enter');
+  await editor.getByText('Předmět byl zkopírován.').waitFor();
+  await view.selectOption('all');
+  assert.equal(await editor.getByRole('columnheader').count(), 6);
+  assert.equal(await editor.getByLabel('Úterý, 1. hodina', {exact: true}).inputValue(), 'Matematika');
+  assert.equal(await editor.getByLabel('Úterý, 1. hodina', {exact: true}).getAttribute('data-color'), 'green');
+  await editor.getByLabel('Pondělí, 7. hodina', {exact: true}).fill('Přírodověda');
+  const count = editor.getByLabel('Počet vyučovacích hodin');
+  await count.selectOption('5');
+  assert.equal(await editor.getByLabel('Pondělí, 7. hodina', {exact: true}).isVisible(), false);
+  await count.selectOption('7');
+  assert.equal(await editor.getByLabel('Pondělí, 7. hodina', {exact: true}).inputValue(), 'Přírodověda');
+  assert.equal(await frame.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+
+  const activities = editor.getByLabel('Přidat odpolední aktivity');
+  await activities.press('Space');
+  await editor.getByLabel('Úterý, odpolední aktivita', {exact: true}).fill('Keramika');
+  await editor.getByLabel('Poznámky k rozvrhu').fill('Ve středu vzít výtvarné potřeby.');
+  if (writeExamples) {
+    await editor.getByLabel('Školní rok').fill('');
+    await frame.waitForFunction((previous) => {
+      const canvas = document.querySelector('.free-tool-preview canvas');
+      return canvas && canvas.toDataURL() !== previous;
+    }, before);
+    await saveExample(editor, 'rozvrh-hodin.webp');
+  }
+  await editor.getByLabel('Jméno dítěte').fill(personalData[0]);
+  await editor.getByLabel('Třída', {exact: true}).fill('3.B');
+  await editor.getByLabel('Poznámky k rozvrhu').fill(personalData[1]);
+  const pdf = () => prepareAndDownload(page, editor, 'Připravit rozvrh v PDF', 'rozvrh-hodin.pdf');
+  assertPdf(await pdf(), [[297, 210]]);
+  await editor.getByLabel('Formát rozvrhu').selectOption('a5');
+  await count.selectOption('10');
+  const blank = editor.getByLabel('Prázdný rozvrh k ručnímu vyplnění');
+  await blank.press('Space');
+  assert.equal(await blank.isChecked(), true);
+  assertPdf(await pdf(), [[210, 148]]);
+  assertPng(await prepareAndDownload(page, editor, 'Připravit rozvrh jako PNG', 'rozvrh-hodin.png'), 210, 148);
+  await blank.press('Space');
+  assert.equal(await editor.getByLabel('Úterý, 1. hodina', {exact: true}).inputValue(), 'Matematika');
+}
+
 async function main() {
   const server = spawn(process.env.PYTHON || 'python', ['tools/serve_site.py', '--port', '0'], {
     cwd: root, stdio: ['ignore', 'pipe', 'ignore'],
@@ -494,7 +634,12 @@ async function main() {
     messages.push(await capture());
     await verifyCalendar(page, url);
     messages.push(await capture());
-    for (const value of [...personalData, 'soukroma-vanocni-fotografie', 'synteticky-fotokalendar-', 'data:image/png;base64,', 'blob:']) {
+    await verifyInvitation(page, url);
+    messages.push(await capture());
+    await verifySchedule(page, url);
+    messages.push(await capture());
+    for (const value of [...personalData, invitationPrivatePlace, invitationPrivateContact,
+      'soukroma-vanocni-fotografie', 'synteticky-fotokalendar-', 'data:image/png;base64,', 'blob:']) {
       assert.equal(JSON.stringify({requests, messages}).includes(value), false);
       assert.equal(JSON.stringify(requests).includes(encodeURIComponent(value)), false);
     }
