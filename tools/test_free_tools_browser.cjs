@@ -23,7 +23,7 @@ const html = `<!doctype html><html lang="cs"><body>
 </body></html>`;
 const staticPaths = [
   '/styles.css', '/assets/fonts/manrope-latin-ext-500-800.woff2',
-  ...['tools.css', 'page.mjs', 'telemetry.mjs', 'document.mjs', 'photos.mjs', 'controls.mjs',
+  ...['tools.css', 'page.mjs', 'theme.mjs', 'telemetry.mjs', 'document.mjs', 'photos.mjs', 'controls.mjs',
     'vendor/jspdf-4.2.1.js', 'vendor/manrope-500.mjs'].map((file) => assets + file),
 ];
 const allowed = new Set(['/', '/favicon.ico', editorPath, fixtureScript, ...staticPaths]);

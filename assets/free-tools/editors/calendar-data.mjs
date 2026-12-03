@@ -1,4 +1,4 @@
-import {toolLocale, toolTimeZone} from './tool-i18n.mjs';
+import {t, toolLanguage, toolLocale, toolTimeZone} from './tool-i18n.mjs';
 export {calendarHolidays, holidayCountries} from './calendar-holidays.mjs';
 export const firstYear = 1900;
 export const lastYear = 2199;
@@ -7,6 +7,8 @@ const dayMs = 86_400_000;
 const utcDate = (year, month, day) => new Date(Date.UTC(year, month, day));
 const isoDay = (date) => date.getUTCDay() || 7;
 const dateKey = (date) => date.toISOString().slice(0, 10);
+const ordinalRules = new Intl.PluralRules('en', {type: 'ordinal'});
+const ordinalSuffix = {one: 'st', two: 'nd', few: 'rd', other: 'th'};
 
 export function suggestedCalendarYear(now = new Date()) {
   const {year, month} = Object.fromEntries(new Intl.DateTimeFormat(toolLocale, {
@@ -50,15 +52,30 @@ export function monthGrid(year, month, firstDay = 1) {
   });
 }
 
+export function calendarEventInYear({date, label, kind}, year) {
+  const birthYear = Number(date.slice(0, 4));
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !label.trim() || (kind === 'birthday' && year < birthYear)) return null;
+  const key = kind === 'once' ? date : `${year}-${date.slice(5)}`;
+  if (!key.startsWith(`${year}-`)) return null;
+  const actual = new Date(`${key}T00:00:00Z`);
+  if (Number.isNaN(actual.getTime()) || dateKey(actual) !== key) return null;
+  const name = label.trim();
+  const age = year - birthYear;
+  const ordinal = toolLanguage === 'en' ? age + ordinalSuffix[ordinalRules.select(age)] : age;
+  const title = kind === 'birthday'
+    ? (age ? t("{0}. narozeniny: {1}", ordinal, name) : t("Narození: {0}", name))
+    : name;
+  return {key, title};
+}
+
 export function calendarEvents(entries, year) {
   const result = new Map();
-  for (const {date, label, yearly} of entries) {
-    const key = yearly ? `${year}-${date.slice(5)}` : date;
-    if (!key.startsWith(`${year}-`) || !label.trim()) continue;
-    const actual = new Date(`${key}T00:00:00Z`);
-    if (Number.isNaN(actual.getTime()) || dateKey(actual) !== key) continue;
+  for (const entry of entries) {
+    const occurrence = calendarEventInYear(entry, year);
+    if (!occurrence) continue;
+    const {key, title} = occurrence;
     const labels = result.get(key) || [];
-    labels.push(label.trim());
+    labels.push(title);
     result.set(key, labels);
   }
   return result;

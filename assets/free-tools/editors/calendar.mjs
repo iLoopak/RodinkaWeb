@@ -1,6 +1,6 @@
 import {t, toolLocale} from './tool-i18n.mjs';
 import {photoPicker, selectField, templatePicker} from '../controls.mjs';
-import {calendarEvents, calendarHolidays, calendarLocale, firstYear, holidayCountries, lastYear, suggestedCalendarYear} from './calendar-data.mjs';
+import {calendarEventInYear, calendarEvents, calendarHolidays, calendarLocale, firstYear, holidayCountries, lastYear, suggestedCalendarYear} from './calendar-data.mjs';
 import {calendarMotifs, calendarPage} from './calendar-layout.mjs';
 import {calendarPhotoRenderer} from './calendar-photos.mjs';
 import {checkboxField, editorButton, mountPrintEditor, textField} from './print-editor.mjs';
@@ -214,27 +214,67 @@ function applyChange() {
   editor.refresh();
 }
 
-const date = textField(t("Datum významného dne"), {type: 'date'});
+const eventKind = selectField(t("Typ významného dne"), [
+  ['birthday', t("Narozeniny s výpočtem věku")],
+  ['yearly', t("Výročí nebo jiná každoroční událost")],
+  ['once', t("Jednorázová událost")],
+], 'birthday');
+const date = textField(t("Datum narození"), {type: 'date'});
 const eventName = textField(t("Název dne"), {limit: 32});
-eventName.input.placeholder = t("Například Výročí svatby");
-const yearly = checkboxField(t("Opakovat každý rok"));
 const addEvent = editorButton(t("Přidat významný den"));
 const eventList = document.createElement('ul');
 eventList.className = 'free-tool-calendar-events';
 const eventStatus = document.createElement('p');
 eventStatus.setAttribute('role', 'status');
 const eventFormat = new Intl.DateTimeFormat(toolLocale, {timeZone: 'UTC', dateStyle: 'medium'});
+const monthDayFormat = new Intl.DateTimeFormat(toolLocale, {timeZone: 'UTC', month: 'long', day: 'numeric'});
+
+function syncEventFields() {
+  const birthday = eventKind.select.value === 'birthday';
+  date.wrapper.firstChild.textContent = birthday ? t("Datum narození") : t("Datum významného dne");
+  eventName.wrapper.firstChild.textContent = birthday ? t("Jméno oslavence") : t("Název dne");
+  eventName.input.placeholder = birthday ? t("Například Táta") : t("Například Výročí svatby");
+  eventStatus.textContent = '';
+}
+
+function refreshEventLabels() {
+  const value = Number(year.input.value);
+  for (const item of events) {
+    const occurrence = calendarEventInYear(item, value);
+    const display = new Date(`${occurrence?.key || item.date}T00:00:00Z`);
+    const format = item.kind === 'once' ? eventFormat : monthDayFormat;
+    const suffix = occurrence ? '' : t(" (v tomto roce se nezobrazí)");
+    item.summary.textContent = t("{0} – {1}{2}", format.format(display), occurrence?.title || item.label, suffix);
+  }
+}
+
+eventKind.select.addEventListener('input', syncEventFields);
+syncEventFields();
 addEvent.addEventListener('click', () => {
-  if (!date.input.valueAsDate || !eventName.input.value.trim()) {
+  const enteredDate = date.input.valueAsDate;
+  const validDate = enteredDate && enteredDate.getUTCFullYear() <= 9999;
+  if (!validDate || !eventName.input.value.trim()) {
     eventStatus.textContent = t("Vyplňte datum a název významného dne.");
-    (date.input.valueAsDate ? eventName.input : date.input).focus();
+    (validDate ? eventName.input : date.input).focus();
     return;
   }
-  const event = {date: date.input.value, label: eventName.input.value, yearly: yearly.input.checked};
-  events.push(event);
+  const calendarYear = Number(year.input.value);
+  if (!Number.isInteger(calendarYear) || calendarYear < firstYear || calendarYear > lastYear) {
+    eventStatus.textContent = t("Zadejte rok od 1900 do 2199.");
+    year.input.focus();
+    return;
+  }
+  const kind = eventKind.select.value;
+  if (kind === 'once' && enteredDate.getUTCFullYear() !== calendarYear) {
+    eventStatus.textContent = t("Jednorázovou událost zadejte v roce {0}, nebo vyberte jiný typ.", calendarYear);
+    date.input.focus();
+    return;
+  }
   const item = document.createElement('li');
   const summary = document.createElement('span');
-  summary.textContent = t("{0} – {1}{2}", eventFormat.format(date.input.valueAsDate), event.label, event.yearly ? t(' (každý rok)') : '');
+  const event = {date: date.input.value, label: eventName.input.value.trim(), kind, summary};
+  events.push(event);
+  refreshEventLabels();
   const remove = editorButton(t("Odebrat"));
   remove.setAttribute('aria-label', t("Odebrat významný den: {0}", event.label));
   remove.addEventListener('click', () => {
@@ -246,9 +286,13 @@ addEvent.addEventListener('click', () => {
   item.append(summary, remove);
   eventList.append(item);
   eventName.input.value = '';
-  eventStatus.textContent = t("Významný den byl přidán.");
-  editor.start();
-  editor.refresh();
+  if (calendarEventInYear(event, calendarYear)) {
+    eventStatus.textContent = t("Významný den byl přidán.");
+    state.selected = enteredDate.getUTCMonth();
+  } else {
+    eventStatus.textContent = t("Významný den byl uložen. V tomto roce se nezobrazí.");
+  }
+  applyChange();
 });
 
 let latestPreview = 0;
@@ -280,7 +324,11 @@ function buildPdf() {
   return activeIndexes().map((index) => calendarPage(snapshot, index, renderer.picture(photos[index], {label: labels[index]})));
 }
 
-year.input.addEventListener('input', updateCountries);
+year.input.addEventListener('input', () => {
+  updateCountries();
+  eventStatus.textContent = '';
+  refreshEventLabels();
+});
 cover.input.addEventListener('input', syncPageControls);
 template.select.addEventListener('input', () => { if (template.select.value === 'notes') notes.input.checked = true; });
 template.select.addEventListener('change', () => editor.track('template_select', {template_id: template.select.value}));
@@ -292,7 +340,7 @@ const editor = mountPrintEditor({
     year.wrapper, orientation.wrapper, template.wrapper, cover.wrapper,
     batch.wrapper, bulkState, photoList, selectedTitle, replace.wrapper, photoSettings,
     settingGroup(t("Volby tisku a kalendáře"), binding.wrapper, notes.wrapper, weekends.wrapper, weeks.wrapper, country.wrapper),
-    settingGroup(t("Narozeniny, výročí a další významné dny"), date.wrapper, eventName.wrapper, yearly.wrapper,
+    settingGroup(t("Narozeniny, výročí a další významné dny"), eventKind.wrapper, date.wrapper, eventName.wrapper,
       addEvent, eventStatus, eventList),
   ],
   previewControls: [pagination],
