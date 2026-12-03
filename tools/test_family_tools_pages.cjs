@@ -4,6 +4,7 @@ const {once} = require('node:events');
 const {mkdir, readFile, writeFile} = require('node:fs/promises');
 const path = require('node:path');
 const readline = require('node:readline');
+const {inflateSync} = require('node:zlib');
 const {chromium} = require('playwright');
 
 const root = path.join(__dirname, '..');
@@ -32,6 +33,25 @@ function assertPdf(bytes, sizes) {
   const boxes = [...content.matchAll(/\/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]/g)];
   assert.deepEqual(boxes.map((box) => box.slice(1).map((dimension) => Math.round(dimension * 25.4 / 72))), sizes);
   assert.match(content, /\/ToUnicode/);
+}
+
+function pdfPageText(bytes, index) {
+  const pdf = bytes.toString('latin1');
+  const stream = (id) => {
+    const object = pdf.slice(pdf.indexOf(`\n${id} 0 obj\n`));
+    const start = object.indexOf('stream\n') + 'stream\n'.length;
+    const length = Number(object.match(/\/Length (\d+)/)[1]);
+    return inflateSync(Buffer.from(object.slice(start, start + length), 'latin1')).toString('ascii');
+  };
+  const cmap = stream(pdf.match(/\/ToUnicode (\d+) 0 R/)[1]);
+  const glyphs = new Map([...cmap.matchAll(/^<([0-9a-f]{4})>[ \t]*<([0-9a-f]{4})>$/gim)].map(([, from, to]) => [
+    from.toLowerCase(), String.fromCharCode(parseInt(to, 16)),
+  ]));
+  const contentIds = [...pdf.matchAll(/\/Contents (\d+) 0 R/g)];
+  const content = stream(contentIds[index][1]);
+  return [...content.matchAll(/<([0-9a-f]+)> Tj/gi)].map(([, hex]) => (
+    hex.toLowerCase().match(/.{4}/g).map((glyph) => glyphs.get(glyph) || '').join('')
+  )).join(' ');
 }
 
 async function addPicture(page, editor, field = 'Vlastní fotka nebo obrázek (volitelné)', filename = syntheticFilename) {
@@ -339,14 +359,39 @@ async function verifyCalendar(page, url) {
   await editor.getByLabel('Přidat čísla týdnů (ISO)').press('Space');
   await editor.getByLabel('Nechat místo na vazbu nebo zavěšení').press('Space');
   await editor.getByText('Narozeniny, výročí a další významné dny', {exact: true}).press('Enter');
+  const frame = page.frames().find((candidate) => candidate.url().includes('/editors/calendar/'));
+  await frame.evaluate(() => {
+    window.previewText = [];
+    const original = CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText = function (text, ...params) {
+      window.previewText.push(text);
+      return original.call(this, text, ...params);
+    };
+  });
+  const kind = editor.getByLabel('Typ významného dne');
+  const addEvent = editor.getByRole('button', {name: 'Přidat významný den'});
+  assert.equal(await kind.inputValue(), 'birthday');
+  await editor.getByLabel('Datum narození').fill('1989-09-28');
+  await editor.getByLabel('Jméno oslavence').fill('Táta');
+  await addEvent.press('Enter');
+  await editor.getByText(/Významný den byl přidán/).waitFor();
+  await editor.getByRole('img', {name: 'Září 2027'}).waitFor();
+  await frame.waitForFunction(() => window.previewText.join(' ').includes('38. narozeniny: Táta'));
+  await year.fill('2028');
+  await editor.getByText('28. září – 39. narozeniny: Táta', {exact: true}).waitFor();
+  await year.fill('2027');
+  await kind.selectOption('once');
   await editor.getByLabel('Datum významného dne').fill('2026-03-10');
   await editor.getByLabel('Název dne').fill(personalData[0]);
-  await editor.getByLabel('Opakovat každý rok').press('Space');
-  await editor.getByRole('button', {name: 'Přidat významný den'}).press('Enter');
-  await editor.getByText(/Významný den byl přidán/).waitFor();
+  await addEvent.press('Enter');
+  await editor.getByText('Jednorázovou událost zadejte v roce 2027, nebo vyberte jiný typ.', {exact: true}).waitFor();
+  assert.equal(await editor.getByRole('button', {name: `Odebrat významný den: ${personalData[0]}`, exact: true}).count(), 0);
+  await kind.selectOption('yearly');
+  await addEvent.press('Enter');
+  await editor.getByRole('img', {name: 'Březen 2027'}).waitFor();
+  await editor.getByRole('button', {name: 'Leden Bez fotky', exact: true}).press('Enter');
   const preview = editor.getByRole('img', {name: 'Leden 2027'});
   await preview.waitFor();
-  const frame = page.frames().find((candidate) => candidate.url().includes('/editors/calendar/'));
   const individual = editor.getByLabel('Vybrat nebo nahradit fotku pro tuto stranu');
 
   if (writeExamples && process.env.CALENDAR_SAMPLE_PHOTO) {
@@ -414,6 +459,7 @@ async function verifyCalendar(page, url) {
   const framesBefore = await frame.evaluate(() => window.calendarProbe.frames);
   const portrait = await prepareAndDownload(page, editor, action, 'rodinny-fotokalendar.pdf');
   assertPdf(portrait, Array.from({length: 13}, () => [210, 297]));
+  assert.match(pdfPageText(portrait, 9), /38\. narozeniny: Táta/);
   assert.equal(portrait.toString('latin1').match(/\/DCTDecode/g).length, 13);
   assert.equal(await page.locator('[data-free-tool-app]').getByText(/Plánujte společně/).isVisible(), true);
   assert.ok(await frame.evaluate(() => window.calendarProbe.frames) > framesBefore + 1);

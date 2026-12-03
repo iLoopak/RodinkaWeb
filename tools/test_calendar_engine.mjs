@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  calendarEvents, calendarHolidays, calendarLocale, holidayCountries, isoWeek, monthGrid, suggestedCalendarYear,
+  calendarEventInYear, calendarEvents, calendarHolidays, calendarLocale, holidayCountries, isoWeek, monthGrid, suggestedCalendarYear,
 } from '../assets/free-tools/editors/calendar-data.mjs';
 import {calendarMotifs, calendarPhotoBox} from '../assets/free-tools/editors/calendar-layout.mjs';
 import {paperSize} from '../assets/free-tools/document.mjs';
@@ -54,13 +54,25 @@ test('holidays are explicitly scoped by country and verified year', () => {
 
 test('custom entries preserve order, repeat by date and skip leap days in ordinary years', () => {
   const entries = [
-    {date: '2024-02-29', label: 'Výročí', yearly: true},
-    {date: '2024-03-10', label: 'Žofiiny narozeniny', yearly: true},
-    {date: '2027-03-10', label: 'Rodinný výlet', yearly: false},
-    {date: '2027-03-12', label: '', yearly: false},
+    {date: '2024-02-29', label: 'Výročí', kind: 'yearly'},
+    {date: '2024-03-10', label: 'Rodinná oslava', kind: 'yearly'},
+    {date: '2027-03-10', label: 'Rodinný výlet', kind: 'once'},
+    {date: '2027-03-12', label: '', kind: 'once'},
   ];
-  assert.deepEqual([...calendarEvents(entries, 2027)], [['2027-03-10', ['Žofiiny narozeniny', 'Rodinný výlet']]]);
+  assert.deepEqual([...calendarEvents(entries, 2027)], [['2027-03-10', ['Rodinná oslava', 'Rodinný výlet']]]);
   assert.equal(calendarEvents(entries, 2028).get('2028-02-29')[0], 'Výročí');
+});
+
+test('birthdays use the full date of birth and compute the age for the calendar year', () => {
+  const dad = {date: '1989-09-28', label: 'Táta', kind: 'birthday'};
+  assert.deepEqual(calendarEventInYear(dad, 2027), {key: '2027-09-28', title: '38. narozeniny: Táta'});
+  assert.equal(calendarEventInYear(dad, 2028).title, '39. narozeniny: Táta');
+  assert.equal(calendarEventInYear(dad, 1989).title, 'Narození: Táta');
+  assert.equal(calendarEventInYear(dad, 1988), null);
+  const leap = {date: '2024-02-29', label: 'Ema', kind: 'birthday'};
+  assert.equal(calendarEventInYear(leap, 2027), null);
+  assert.equal(calendarEventInYear(leap, 2028).title, '4. narozeniny: Ema');
+  assert.equal(calendarEventInYear({...dad, kind: 'once'}, 2027), null);
 });
 
 test('all photo boxes fit within A4 margins and the bounded print bitmap', () => {
