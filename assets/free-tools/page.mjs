@@ -1,4 +1,5 @@
 import {publishTelemetry, receiveEditorMessage} from './telemetry.mjs';
+import {syncEditorTheme} from './theme.mjs';
 
 export function markSeasonal(catalog, month = new Date().getMonth() + 1) {
   for (const card of catalog.querySelectorAll('[data-season]')) {
@@ -59,6 +60,7 @@ if (typeof document !== 'undefined') {
   const share = document.querySelector('[data-free-share]');
   if (share && canonical) bindShare(share, canonical, document.querySelector('h1').textContent);
   if (iframe) {
+    syncEditorTheme(iframe);
     const track = (event, details) => publishTelemetry(
       window, toolPage.dataset.freeTool, locale, event, details, toolPage.dataset.freeTemplates.split(' '),
     );

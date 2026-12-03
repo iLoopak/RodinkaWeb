@@ -63,6 +63,35 @@ async function checkShare(page, publicPath) {
   await panel.locator('[data-share-url]').waitFor();
 }
 
+async function checkTheme(page, url) {
+  await page.setViewportSize({width: 1440, height: 900});
+  await page.emulateMedia({colorScheme: 'dark'});
+  await page.goto(new URL(routes.cs.tools.calendar.path, url).href);
+  const editor = page.frameLocator('iframe[title]');
+  const canvas = editor.locator('.free-tool-preview canvas');
+  await canvas.waitFor();
+  const checkColors = async (theme) => {
+    await editor.locator(`html[data-theme="${theme}"]`).waitFor({state: 'attached'});
+    const parentBackground = await page.locator('body').evaluate((body) => getComputedStyle(body).backgroundColor);
+    assert.deepEqual(await editor.locator('body').evaluate((body) => [
+      getComputedStyle(document.documentElement).colorScheme, getComputedStyle(body).backgroundColor,
+    ]), [theme, parentBackground]);
+  };
+  await checkColors('dark');
+  const output = await canvas.evaluate((element) => element.toDataURL());
+  const toggle = page.locator('[data-theme-switch]');
+  await toggle.press('Enter');
+  await checkColors('light');
+  assert.equal(await canvas.evaluate((element) => element.toDataURL()), output);
+  await page.reload();
+  await checkColors('light');
+  await toggle.press('Enter');
+  await checkColors('dark');
+  await page.evaluate(() => localStorage.removeItem('rodinka_theme'));
+  await page.emulateMedia({colorScheme: 'light'});
+  await page.setViewportSize({width: 390, height: 844});
+}
+
 async function main() {
   const server = spawn(python, ['tools/serve_site.py', '--port', '0'], {cwd: root, stdio: ['ignore', 'pipe', 'ignore']});
   const lines = readline.createInterface({input: server.stdout});
@@ -93,6 +122,7 @@ async function main() {
       };
     });
 
+    await checkTheme(page, url);
     for (const [lang, {catalog, tools}] of Object.entries(routes)) {
       const copy = lang === 'cs' ? {} : (await import(`../assets/free-tools/editors/tool-copy-${lang}.mjs`)).default;
       const translated = (source) => copy[source] ?? source;

@@ -264,6 +264,7 @@ def editor_document(tool_id, locale, title=None):
   </head>
   <body class="free-tool-frame">
     <main id="editor"></main>
+    <script type="module" src="{ASSETS}theme.mjs"></script>
     <script type="module" src="{ASSETS}editors/{tool_id}.mjs"></script>
   </body>
 </html>
