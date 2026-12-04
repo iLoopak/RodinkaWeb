@@ -272,8 +272,8 @@ DIRECT_ANSWERS = {
             "Rodinka spojuje orientační cestu po týdnech, praktické přípravy a společný výběr jména v jednom rodinném prostoru. Oba rodiče tak vidí, co už mají připravené, co ještě chtějí zařídit a která jména zvažují. Nejde o zdravotní těhotenský tracker, ale o společnou organizaci před narozením dítěte.",
         ),
         "circle": (
-            "Jak zapojit babičku nebo chůvu do rodinného plánu?",
-            "Babička ani chůva nemusí vidět celý váš rodinný kalendář. Pozvete je jako pomocníky a vyberete jako doprovod: uvidí jen tyto termíny — v Moje pomoc, a pokud mají vlastní Rodinku, i ve svém kalendáři, kde je nikdo další z jejich rodiny nevidí. U každého termínu odpoví, jestli půjdou. Kdo účet nemá, potvrdí jednotlivý termín odkazem.",
+            "Jak zapojit prarodiče a další blízké do rodinného plánu?",
+            "Prarodiče ani další blízcí nemusí vidět celý váš rodinný kalendář. Pozvete je jako pomocníky a vyberete jako doprovod: uvidí jen tyto termíny — v Moje pomoc, a pokud mají vlastní Rodinku, i ve svém kalendáři, kde je nikdo další z jejich rodiny nevidí. U každého termínu odpoví, jestli půjdou. Kdo účet nemá, potvrdí jednotlivý termín odkazem.",
         ),
         "trips": (
             "Jak naplánovat rodinný výlet, aby rozhodovala celá rodina?",
@@ -322,8 +322,8 @@ DIRECT_ANSWERS = {
             "Rodinka spája orientačnú cestu po týždňoch, praktické prípravy a spoločný výber mena v jednom rodinnom priestore. Obaja rodičia tak vidia, čo už majú pripravené, čo ešte chcú zariadiť a ktoré mená zvažujú. Nejde o zdravotný tehotenský tracker, ale o spoločnú organizáciu pred narodením dieťaťa.",
         ),
         "circle": (
-            "Ako zapojiť starú mamu alebo opatrovateľku do rodinného plánu?",
-            "Stará mama ani opatrovateľka nemusia vidieť celý váš rodinný kalendár. Pozvete ich ako pomocníkov a vyberiete ako sprievod: uvidia len tieto termíny — v Moja pomoc, a ak majú vlastnú Rodinku, aj vo svojom kalendári, kde ich nikto ďalší z ich rodiny nevidí. Pri každom termíne odpovedia, či pôjdu. Kto účet nemá, potvrdí jednotlivý termín odkazom.",
+            "Ako zapojiť starých rodičov a ďalších blízkych do rodinného plánu?",
+            "Starí rodičia ani ďalší blízki nemusia vidieť celý váš rodinný kalendár. Pozvete ich ako pomocníkov a vyberiete ako sprievod: uvidia len tieto termíny — v Moja pomoc, a ak majú vlastnú Rodinku, aj vo svojom kalendári, kde ich nikto ďalší z ich rodiny nevidí. Pri každom termíne odpovedia, či pôjdu. Kto účet nemá, potvrdí jednotlivý termín odkazom.",
         ),
         "trips": (
             "Ako naplánovať rodinný výlet, aby rozhodovala celá rodina?",
@@ -372,8 +372,8 @@ DIRECT_ANSWERS = {
             "Rodinka brings a light week-by-week journey, practical preparations and choosing a name into one shared family space. Both parents can see what is ready, what they still want to arrange and which names they are considering. It is not a medical pregnancy tracker; it helps the family organize together before the baby arrives.",
         ),
         "circle": (
-            "How can grandparents or a nanny join the family plan?",
-            "Grandparents or a nanny do not need to see your whole family calendar. Invite them as helpers and pick them as the companion: they see only those sessions — in My help and, if they have their own Rodinka, in their own calendar, where nobody else in their family can see them. For each session they answer whether they can go. Someone without an account can confirm a single session by link.",
+            "How can grandparents and others close to you join the family plan?",
+            "Grandparents and others who help with the children don’t need to see your whole family calendar. Invite them as helpers and pick them as the companion: they see only those sessions — in My help and, if they have their own Rodinka, in their own calendar, where nobody else in their family can see them. For each session they answer whether they can go. Someone without an account can confirm a single session by link.",
         ),
         "trips": (
             "How can a family plan a trip that everyone gets a say in?",
@@ -1195,7 +1195,7 @@ HOME_NOVAK = {
         },
         "cast": {
             "kicker": "SEZNAMTE SE",
-            "title": "Novákovi. Rodina jako ta vaše.",
+            "title": "Jak to chodí u Novákových",
             "lead": "Dva rodiče, dvě děti, babička na telefonu a pes, který by šel ven pořád. Každý má v Rodince to svoje a všichni vidí, co se jich týká.",
             "people": (
                 ("Zapíše Kubovi zubaře a v sobotu vybírá s dětmi výlet.", "Termín vidí celá rodina."),
@@ -1243,7 +1243,7 @@ HOME_NOVAK = {
         },
         "cast": {
             "kicker": "ZOZNÁMTE SA",
-            "title": "Novákovci. Rodina ako tá vaša.",
+            "title": "Ako to chodí u Novákovcov",
             "lead": "Dvaja rodičia, dve deti, babka na telefóne a pes, ktorý by šiel von stále. Každý má v Rodinke to svoje a všetci vidia, čo sa ich týka.",
             "people": (
                 ("Zapíše Kubovi zubára a v sobotu vyberá s deťmi výlet.", "Termín vidí celá rodina."),
@@ -1291,7 +1291,7 @@ HOME_NOVAK = {
         },
         "cast": {
             "kicker": "MEET THE FAMILY",
-            "title": "The Nováks. A family like yours.",
+            "title": "Life with the Nováks",
             "lead": "Two parents, two children, Grandma on the phone and a dog who would go out all day. Everyone has their own corner of Rodinka, and everyone sees what concerns them.",
             "people": (
                 ("Adds Kuba’s dentist appointment and picks a Saturday outing with the kids.", "The whole family can see the appointment."),

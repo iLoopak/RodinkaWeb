@@ -114,8 +114,8 @@ DIRECT_ANSWERS = {
         "Rodinka łączy prosty przewodnik tydzień po tygodniu, praktyczne przygotowania i wybór imienia w jednej wspólnej przestrzeni rodziny. Oboje rodzice widzą, co jest już gotowe, co chcą jeszcze załatwić i jakie imiona rozważają. To nie jest medyczny tracker ciąży; to pomoc w tym, by rodzina wspólnie zorganizowała się przed przyjściem dziecka na świat.",
     ),
     "circle": (
-        "Jak dziadkowie lub niania mogą dołączyć do planu rodziny?",
-        "Babcia czy niania nie muszą widzieć całego waszego kalendarza rodzinnego. Zaproście je jako pomocników i wybierzcie jako opiekunki: zobaczą tylko te terminy – w „Moja pomoc”, a jeśli mają własną Rodinkę, także we własnym kalendarzu, gdzie nikt inny z ich rodziny ich nie widzi. Przy każdym terminie odpowiedzą, czy przyjdą. Kto nie ma konta, potwierdzi pojedynczy termin linkiem.",
+        "Jak włączyć dziadków i innych bliskich w planowanie rodzinne?",
+        "Dziadkowie i inni bliscy nie muszą widzieć całego waszego kalendarza rodzinnego. Zaproście ich jako pomocników i wskażcie, kto opiekuje się dziećmi w danym terminie: zobaczą tylko te terminy – w „Moja pomoc”, a jeśli mają własną Rodinkę, także we własnym kalendarzu, gdzie nikt inny z ich rodziny ich nie widzi. Przy każdym terminie odpowiedzą, czy przyjdą. Kto nie ma konta, potwierdzi pojedynczy termin linkiem.",
     ),
     "trips": (
         "Jak zaplanować rodzinną wycieczkę, w której każdy ma głos?",
@@ -1223,7 +1223,7 @@ HOME_NOVAK = {
     },
     "cast": {
         "kicker": "POZNAJCIE ICH",
-        "title": "Nowakowie. Rodzina taka jak wasza.",
+        "title": "Jak to wygląda u Nowaków",
         "lead": "Dwoje rodziców, dwoje dzieci, babcia pod telefonem i pies, który najchętniej wychodziłby bez przerwy. Każdy ma w Rodince swoje sprawy i każdy widzi to, co go dotyczy.",
         "people": (
             ("Wpisuje Kubie wizytę u dentysty i wybiera z dziećmi sobotnią wycieczkę.", "Termin widzi cała rodzina."),

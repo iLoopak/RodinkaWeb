@@ -114,8 +114,8 @@ DIRECT_ANSWERS = {
         "Rodinka verbindet eine einfache Orientierung von Woche zu Woche, praktische Vorbereitungen und die Namenswahl in einem gemeinsamen Familienbereich. Beide Eltern sehen, was schon bereit ist, was sie noch erledigen möchten und welche Namen sie in Betracht ziehen. Rodinka ist kein medizinischer Schwangerschaftstracker; die App hilft der Familie, sich vor der Ankunft des Babys gemeinsam zu organisieren.",
     ),
     "circle": (
-        "Wie können Großeltern oder eine Babysitterin in den Familienplan eingebunden werden?",
-        "Oma oder eine Babysitterin müssen nicht euren ganzen Familienkalender sehen. Ladet sie als helfende Personen ein und wählt sie als Begleitung: Sie sehen nur diese Termine – in „Meine Hilfe“ und, wenn sie eine eigene Rodinka haben, in ihrem eigenen Kalender, wo sonst niemand aus ihrer Familie sie sieht. Bei jedem Termin antworten sie, ob sie kommen. Wer kein Konto hat, bestätigt einen einzelnen Termin per Link.",
+        "Wie können Großeltern und andere Vertraute beim Familienplan mithelfen?",
+        "Großeltern und andere Menschen, die euch mit den Kindern helfen, müssen nicht euren ganzen Familienkalender sehen. Ladet sie als helfende Personen ein und wählt sie als Begleitung: Sie sehen nur diese Termine – in „Meine Hilfe“ und, wenn sie eine eigene Rodinka haben, in ihrem eigenen Kalender, wo sonst niemand aus ihrer Familie sie sieht. Bei jedem Termin antworten sie, ob sie kommen. Wer kein Konto hat, bestätigt einen einzelnen Termin per Link.",
     ),
     "trips": (
         "Wie plant eine Familie einen Ausflug, bei dem alle mitreden?",
@@ -1223,7 +1223,7 @@ HOME_NOVAK = {
     },
     "cast": {
         "kicker": "DIE FAMILIE",
-        "title": "Die Nowaks. Eine Familie wie eure.",
+        "title": "So läuft’s bei den Nowaks",
         "lead": "Zwei Eltern, zwei Kinder, Oma am Telefon und ein Hund, der am liebsten ständig raus würde. Alle haben in Rodinka ihren eigenen Teil, und alle sehen, was sie betrifft.",
         "people": (
             ("Trägt Jakobs Zahnarzttermin ein und sucht mit den Kindern einen Samstagsausflug aus.", "Die ganze Familie sieht den Termin."),
