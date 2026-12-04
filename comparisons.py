@@ -619,11 +619,11 @@ GUIDE = {
         "og_alt": "Průvodce výběrem rodinného plánovače od Rodinky",
         "eyebrow": "PRŮVODCE VÝBĚREM",
         "h1": "Nejlepší rodinný plánovač je ten, který rodina opravdu používá",
-        "lead": "Univerzální vítěz neexistuje. Rodina se dvěma školáky a babičkou na hlídání potřebuje něco jiného než pár, který chce hlavně sdílený kalendář. Tento průvodce vám pomůže ujasnit si, co od aplikace čekáte.",
+        "lead": "Univerzální vítěz neexistuje. Rodina se dvěma školáky a prarodiči, kteří pomáhají s vyzvedáváním potřebuje něco jiného než pár, který chce hlavně sdílený kalendář. Tento průvodce vám pomůže ujasnit si, co od aplikace čekáte.",
         "answer": ("Jaká je nejlepší aplikace pro organizaci rodiny?", "Ta, kterou budou používat všichni dospělí a podle věku i děti. Než začnete vybírat, ujasněte si, jestli potřebujete hlavně sdílený rodinný kalendář, nebo celý rodinný plánovač s úkoly, nákupy a jídly, jestli se mají zapojit děti a prarodiče, v jakém jazyce a na jakých zařízeních. Podle toho dává smysl jiná aplikace."),
         "criteria_title": "Šest otázek před výběrem",
         "criteria": (
-            ("Kdo všechno se má zapojit?", "Jen dva dospělí, nebo i děti, babička či chůva? Zjistěte, jestli aplikace umí dětské účty a jestli lze pomocníkům ukázat jen část plánu."),
+            ("Kdo všechno se má zapojit?", "Jen dva dospělí, nebo i děti, prarodiče a další blízcí? Zjistěte, jestli aplikace umí dětské účty a jestli lze pomocníkům ukázat jen část plánu."),
             ("Co doma řešíte nejčastěji?", "Kroužky a vyzvedávání, nákupy, vaření, domácí povinnosti? Vyberte aplikaci, která dobře zvládá právě vaši nejčastější starost, ne tu s nejdelším seznamem funkcí."),
             ("Potřebujete propojit jiné kalendáře?", "Pokud máte pracovní kalendář v Google nebo Outlooku a chcete ho vidět vedle rodinného, ověřte, jestli a jak aplikace propojení podporuje."),
             ("V jakém jazyce a na čem?", "Bude se aplikace líbit i prarodičům v češtině nebo slovenštině? Běží na všech telefonech, které doma máte, i na počítači?"),
@@ -661,7 +661,7 @@ GUIDE = {
         "answer": ("Aká je najlepšia aplikácia na organizáciu rodiny?", "Tá, ktorú budú používať všetci dospelí a podľa veku aj deti. Skôr než začnete vyberať, ujasnite si, či potrebujete hlavne zdieľaný rodinný kalendár, alebo celý rodinný plánovač s úlohami, nákupmi a jedlami, či sa majú zapojiť deti a starí rodičia, v akom jazyku a na akých zariadeniach. Podľa toho dáva zmysel iná aplikácia."),
         "criteria_title": "Šesť otázok pred výberom",
         "criteria": (
-            ("Kto všetko sa má zapojiť?", "Len dvaja dospelí, alebo aj deti, stará mama či opatrovateľka? Zistite, či aplikácia vie detské účty a či možno pomocníkom ukázať len časť plánu."),
+            ("Kto všetko sa má zapojiť?", "Len dvaja dospelí, alebo aj deti, starí rodičia a ďalší blízki? Zistite, či aplikácia vie detské účty a či možno pomocníkom ukázať len časť plánu."),
             ("Čo doma riešite najčastejšie?", "Krúžky a vyzdvihovanie, nákupy, varenie, domáce povinnosti? Vyberte aplikáciu, ktorá dobre zvláda práve vašu najčastejšiu starosť, nie tú s najdlhším zoznamom funkcií."),
             ("Potrebujete prepojiť iné kalendáre?", "Ak máte pracovný kalendár v Google alebo Outlooku a chcete ho vidieť vedľa rodinného, overte, či a ako aplikácia prepojenie podporuje."),
             ("V akom jazyku a na čom?", "Bude sa aplikácia páčiť aj starým rodičom po slovensky? Beží na všetkých telefónoch, ktoré doma máte, aj na počítači?"),
@@ -695,7 +695,7 @@ GUIDE = {
         "og_alt": "A guide to choosing a family planner, by Rodinka",
         "eyebrow": "CHOOSING A PLANNER",
         "h1": "The best family planner is the one your family actually uses",
-        "lead": "There is no single winner. A family with two school-age children and a grandmother who babysits needs something different from a couple who mainly want a shared calendar. This guide helps you work out what you need from an app.",
+        "lead": "There is no single winner. A family with two school-age children and grandparents who help with pick-ups needs something different from a couple who mainly want a shared calendar. This guide helps you work out what you need from an app.",
         "answer": ("What is the best app for organizing family life?", "The one that every adult, and children as they grow, will actually use. Before you compare apps, decide whether you mainly need a shared family calendar or a full family planner with chores, shopping and meals, whether children and grandparents should take part, and which languages and devices matter. The right app follows from that."),
         "criteria_title": "Six questions before you choose",
         "criteria": (
@@ -941,7 +941,7 @@ COMPARISON_PAGES["familywall"] = {
             "potřebujete vidět pracovní kalendář Google nebo Outlook vedle rodinného.",
         ),
         "scenarios": (
-            ("Kdo vyzvedne dceru z tréninku", "V Rodince je u tréninku vidět, koho se týká a kdo ho doprovází, a babička může termín potvrdit odkazem bez účtu. Ve FamilyWall najdete termín ve sdíleném kalendáři a podle webu můžete vidět, kde se kdo nachází."),
+            ("Kdo vyzvedne dceru z tréninku", "V Rodince je u tréninku vidět, koho se týká a kdo ho doprovází, a doprovod může termín potvrdit odkazem bez účtu. Ve FamilyWall najdete termín ve sdíleném kalendáři a podle webu můžete vidět, kde se kdo nachází."),
                 ("Plán jídel na týden", "V Rodince je plán jídel s hlasováním a přenosem surovin do nákupu součástí verze zdarma. Ve FamilyWall je plánovač jídel s recepty podle nápovědy součástí Premium."),
             ("Platnost pasů před dovolenou", "Rodinka připomene konec platnosti dokladů s předstihem a doklady vidí jen dospělí. FamilyWall nabízí sdílení dokumentů v Premium; hlídání platnosti jsme na webu nenašli."),
         ),
@@ -1003,7 +1003,7 @@ COMPARISON_PAGES["familywall"] = {
             "potrebujete vidieť pracovný kalendár Google alebo Outlook vedľa rodinného.",
         ),
         "scenarios": (
-            ("Kto vyzdvihne dcéru z tréningu", "V Rodinke pri tréningu vidno, koho sa týka a kto ho sprevádza, a stará mama môže termín potvrdiť odkazom bez účtu. Vo FamilyWall nájdete termín v zdieľanom kalendári a podľa webu môžete vidieť, kde sa kto nachádza."),
+            ("Kto vyzdvihne dcéru z tréningu", "V Rodinke pri tréningu vidno, koho sa týka a kto ho sprevádza, a sprievod môže termín potvrdiť odkazom bez účtu. Vo FamilyWall nájdete termín v zdieľanom kalendári a podľa webu môžete vidieť, kde sa kto nachádza."),
             ("Plán jedál na týždeň", "V Rodinke je plán jedál s hlasovaním a prenosom surovín do nákupu súčasťou verzie zadarmo. Vo FamilyWall je plánovač jedál s receptami podľa nápovedy súčasťou Premium."),
             ("Platnosť pasov pred dovolenkou", "Rodinka pripomenie koniec platnosti dokladov s predstihom a doklady vidia len dospelí. FamilyWall ponúka zdieľanie dokumentov v Premium; stráženie platnosti sme na webe nenašli."),
         ),
@@ -1065,7 +1065,7 @@ COMPARISON_PAGES["familywall"] = {
             "you need your Google or Outlook work calendar next to the family one.",
         ),
         "scenarios": (
-            ("Who picks up from practice", "In Rodinka the practice shows who it is for and who is taking her, and Grandma can confirm by link without an account. In FamilyWall the date is in the shared calendar and, according to the website, you can see where everyone is."),
+            ("Who picks up from practice", "In Rodinka the practice shows who it is for and who is taking her, and the person taking her can confirm by link without an account. In FamilyWall the date is in the shared calendar and, according to the website, you can see where everyone is."),
             ("A week of meals", "In Rodinka the meal plan, with voting and ingredients sent to the shopping list, is part of the free version. In FamilyWall the meal planner with recipes is part of Premium, according to its help center."),
             ("Passports before a holiday", "Rodinka reminds you well before documents expire, and only adults can see them. FamilyWall offers document sharing in Premium; we did not find expiry reminders on its website."),
         ),
