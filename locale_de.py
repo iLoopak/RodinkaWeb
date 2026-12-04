@@ -236,9 +236,9 @@ HOME_CIRCLE = {
     "lead": "Von den ersten Kursen der Kinder bis zu dem Moment, in dem Familienmitglieder einen eigenen Haushalt gründen. Rodinka hilft euch, in Kontakt zu bleiben und zusammenzuarbeiten, ohne euer ganzes Familienleben zu teilen.",
     "cards": (
         ("activities", "people", "Oma hilft mit den Enkeln", "Oma hat ihre eigene Rodinka. Ihr ladet sie als helfende Person ein und wählt sie als Begleitung fürs Schwimmen am Dienstag. Sie sieht den Termin in ihrem eigenen Kalender, antwortet „Ich komme“ oder „Ich kann nicht“, und ihr wisst sofort Bescheid. Sonst sieht sie nichts aus eurer Familie."),
-        ("family", "homes", "Ein erwachsenes Kind hat einen eigenen Haushalt", "Eure Tochter führt ihren eigenen Haushalt und gehört weiter zur Rodinka ihrer Eltern. Ein Konto reicht: Zwischen den Familien wechselt sie in der Kopfzeile. Jede Familie behält ihre eigenen Informationen und Berechtigungen, nichts vermischt sich."),
+        ("family", "homes", "Ein erwachsenes Kind hat einen eigenen Haushalt", "Ein erwachsenes Kind kann einen eigenen Haushalt gründen und in der Rodinka seiner Eltern bleiben. Ein Konto reicht: In der Kopfzeile wechselt es zwischen den Familien. Jede Familie behält ihre eigenen Daten und Berechtigungen."),
         ("memories", "sprout", "Kinder werden Schritt für Schritt selbstständig", "Erst eine Kinderanmeldung ohne E-Mail-Adresse, später ein eigenes Konto. Das Profil mit seiner ganzen Geschichte übergebt ihr, wenn das Kind so weit ist, und das Passwort, das ihr kanntet, funktioniert nicht mehr. Das Profil bleibt ein Kinderprofil und bekommt keine Elternrechte."),
-        ("calendar", "confirm", "Und wer kein Konto hat?", "Schick einer Nachbarin oder der Mutter eines Freundes einen Link zu einem einzelnen Termin. Sie sieht Zeit, Ort und deine Hinweise und bestätigt ohne Registrierung."),
+        ("calendar", "confirm", "Und wer kein Konto hat?", "Am Donnerstag bringt Opa Emma zum Training. Ihre Eltern schicken ihm einen Link mit Uhrzeit, Ort und Hinweisen. Opa bestätigt die Begleitung ohne Konto."),
     ),
     "link": "Wie Rodinka Generationen verbindet",
 }
@@ -422,13 +422,13 @@ TOPICS = {
         "og_alt": "Rodinka – Familienplaner für Eltern, Kinder, Großeltern und helfende Personen",
         "eyebrow": "FAMILIE ÜBER GENERATIONEN",
         "h1": "Familie über Generationen. Alle sehen, was sie betrifft.",
-        "lead": "Oma holt mittwochs ab und plant das in ihrer eigenen Rodinka. Die erwachsene Tochter hat einen eigenen Haushalt, und der Jüngste hat gerade ein eigenes Konto angelegt. Rodinka verbindet, was verbunden sein soll – wann, wo und mit wem – und überlässt den Rest jeder Familie selbst.",
+        "lead": "Am Mittwoch holt Oma ab, am Donnerstag bringt Opa Emma zum Training. Erwachsene Kinder können einen eigenen Haushalt haben und Teil der Rodinka ihrer Eltern bleiben. Alle sehen nur, was sie betrifft.",
         "problem_title": "Hilfe aus der Familie wird immer noch am Telefon geregelt",
         "problem": ("Mit deinem Partner teilst du einen Kalender, aber Oma erfährt von einer Änderung am Telefon und die Babysitterin aus einer Nachricht, die untergeht. Wenn ein Elternteil die Arbeit verlässt, weiß er oft nicht, ob die Abholung wirklich steht.", "Den Großeltern den ganzen Familienkalender zu geben, ist auch keine Lösung. Sie haben einen eigenen Haushalt und eigene Pläne, wollen nicht durch eure Einkäufe scrollen, und ihr wollt nicht alles teilen. Sie müssen ihre Begleitungen dort sehen, wo sie ihren Tag planen, und sagen können, ob sie es schaffen."),
         "scenarios": (
             ("Dienstags Schwimmen mit Oma", "Oma hat ihre eigene Rodinka. Das Schwimmen der Enkelin erscheint in ihrem Kalender, und sie antwortet direkt dort. Opa und der Rest ihrer Familie sehen es nicht."),
             ("Eine Babysitterin für den ganzen Monat", "Die Babysitterin meldet sich als helfende Person an und sieht in „Meine Hilfe“ alle ihre Begleitungen zusammen. Die Namen der Kinder sieht sie nur, wenn ihr es erlaubt."),
-            ("Zwei Familien, eine Anmeldung", "Eine erwachsene Tochter hat ihren eigenen Haushalt und bleibt auch in der Familie ihrer Eltern. Sie wechselt mit einem Tippen zwischen beiden, und nichts vermischt sich."),
+            ("Zwei Familien, eine Anmeldung", "Ein erwachsenes Kind kann einen eigenen Haushalt haben und weiter zur Familie seiner Eltern gehören. Es wechselt mit einem Tippen zwischen beiden Rodinkas, die Daten bleiben getrennt."),
         ),
         "help_title": "Wie Rodinka Generationen verbindet",
         "help_intro": "Fünf Möglichkeiten, die ihr einzeln nutzen könnt. Keine davon gibt jemandem Zugang zu eurer ganzen Familie, solange ihr die Person nicht als Mitglied einladet.",
@@ -453,7 +453,7 @@ TOPICS = {
             ("Gehört das zu Rodinka Pro?", "Nein. Begleitung per Link, helfende Personen, Begleitungen im eigenen Kalender, mehrere Familien und die Übergabe eines Profils funktionieren alle ohne Rodinka Pro."),
         ),
         "card": "Großeltern, eine Babysitterin und andere nahe Menschen sehen nur die Termine, die sie betreffen – auch in ihrer eigenen Rodinka.",
-        "cta_title": "Ladet Oma zu ihrem ersten Termin ein.",
+        "cta_title": "Vereinbart die erste Begleitung.",
         "cta_text": "Öffne in Rodinka einen Termin, bei dem jemand außerhalb des Haushalts die Kinder begleitet, und wähle die Person als Begleitung. Schick ihr einen Link zur Bestätigung oder lade sie als helfende Person ein.",
     },
     "chores": {
@@ -1226,8 +1226,8 @@ HOME_NOVAK = {
         "title": "Die Nowaks. Eine Familie wie eure.",
         "lead": "Zwei Eltern, zwei Kinder, Oma am Telefon und ein Hund, der am liebsten ständig raus würde. Alle haben in Rodinka ihren eigenen Teil, und alle sehen, was sie betrifft.",
         "people": (
-            ("Weiß, wer wann Training, Zahnarzt und Geburtstag hat.", "Jetzt sehen es auch die anderen."),
-            ("Holt ab. Wenn er weiß, dass er dran ist.", "Jetzt weiß er es immer."),
+            ("Trägt Jakobs Zahnarzttermin ein und sucht mit den Kindern einen Samstagsausflug aus.", "Die ganze Familie sieht den Termin."),
+            ("Organisiert Emmas Judo und bringt sie zum Training.", "Ändert sich die Uhrzeit, trägt er sie im Kalender nach."),
             ("Fragt ständig, wohin wir am Wochenende fahren.", "Jetzt entscheiden wir zusammen."),
             ("Kann noch nicht schreiben. Joghurt kommt trotzdem auf die Liste.", "Per Stimme.*"),
         ),
