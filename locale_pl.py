@@ -236,9 +236,9 @@ HOME_CIRCLE = {
     "lead": "Od pierwszych zajęć dodatkowych dzieci aż po chwile, gdy członkowie rodziny zakładają własne domy. Rodinka pomaga być w kontakcie i współpracować bez dzielenia się całym życiem rodzinnym.",
     "cards": (
         ("activities", "people", "Babcia pomaga przy wnukach", "Babcia ma własną Rodinkę. Zapraszacie ją jako pomocnika i wybieracie jako opiekunkę na wtorkowy basen. Termin zobaczy we własnym kalendarzu, odpowie „Przyjdę” albo „Nie mogę”, a wy od razu wiecie. Nic więcej z waszej rodziny nie zobaczy."),
-        ("family", "homes", "Dorosłe dziecko ma własny dom", "Córka ma własny dom i nadal należy do Rodinki rodziców. Wystarczy jej jedno konto: między rodzinami przełącza się w nagłówku. Każda rodzina ma własne dane i uprawnienia, nic się nie miesza."),
+        ("family", "homes", "Dorosłe dziecko ma własny dom", "Dorosłe dziecko może założyć własny dom i nadal należeć do Rodinki rodziców. Wystarczy jedno konto: między rodzinami przełącza się w nagłówku. Każda rodzina ma własne dane i uprawnienia."),
         ("memories", "sprout", "Dzieci krok po kroku stają się samodzielne", "Najpierw logowanie dziecka bez e-maila, później własne konto. Profil z całą historią przekażecie dziecku, gdy będzie gotowe, a hasło, które znaliście, przestanie działać. Profil pozostaje profilem dziecka i nie zyskuje uprawnień rodzica."),
-        ("calendar", "confirm", "A ktoś bez konta?", "Sąsiadce albo mamie kolegi wyślijcie link do jednego terminu. Zobaczy godzinę, miejsce i wasze wskazówki i potwierdzi bez rejestracji."),
+        ("calendar", "confirm", "A ktoś bez konta?", "W czwartek dziadek wiezie Emę na trening. Rodzice wysyłają mu link z godziną, miejscem i wskazówkami. Dziadek potwierdza bez zakładania konta."),
     ),
     "link": "Jak Rodinka łączy pokolenia",
 }
@@ -422,13 +422,13 @@ TOPICS = {
         "og_alt": "Rodinka – planer rodzinny dla rodziców, dzieci, dziadków i pomocników",
         "eyebrow": "RODZINA PONAD POKOLENIAMI",
         "h1": "Rodzina ponad pokoleniami. Każdy widzi to, co go dotyczy.",
-        "lead": "Babcia odbiera w środy i planuje to we własnej Rodince. Dorosła córka ma własny dom, a najmłodszy syn właśnie założył własne konto. Rodinka łączy to, co ma być połączone – kiedy, gdzie i z kim – a resztę zostawia każdej rodzinie.",
+        "lead": "W środę odbiera babcia, a w czwartek dziadek wiezie Emę na trening. Dorosłe dzieci mogą mieć własny dom i nadal należeć do Rodinki rodziców. Każdy widzi tylko to, co go dotyczy.",
         "problem_title": "Pomoc w rodzinie wciąż ustala się przez telefon",
         "problem": ("Z partnerem dzielisz kalendarz, ale babcia dowiaduje się o zmianie przez telefon, a niania z wiadomości, która ginie w natłoku. Gdy rodzic wychodzi z pracy, często nie wie, czy odbiór naprawdę jest aktualny.", "Danie dziadkom całego rodzinnego kalendarza też nie jest rozwiązaniem. Mają własny dom i własne plany, nie chcą przeglądać waszych zakupów, a wy nie chcecie dzielić się wszystkim. Muszą widzieć swoje terminy opieki tam, gdzie planują własny dzień, i móc dać znać, czy dadzą radę."),
         "scenarios": (
             ("Wtorkowy basen z babcią", "Babcia ma własną Rodinkę. Basen wnuczki pojawia się w jej kalendarzu i to tam odpowiada. Dziadek ani nikt inny z jej rodziny go nie widzi."),
             ("Niania na cały miesiąc", "Niania loguje się jako pomocnik i w „Moja pomoc” widzi wszystkie swoje terminy razem. Imiona dzieci zobaczy tylko wtedy, gdy na to pozwolicie."),
-            ("Dwie rodziny, jedno logowanie", "Dorosła córka ma własny dom i nadal należy do rodziny rodziców. Przełącza się między nimi jednym stuknięciem, a dane się nie mieszają."),
+            ("Dwie rodziny, jedno logowanie", "Dorosłe dziecko może mieć własny dom i nadal należeć do rodziny rodziców. Przełącza się między dwiema Rodinkami jednym dotknięciem, a dane pozostają oddzielne."),
         ),
         "help_title": "Jak Rodinka łączy pokolenia",
         "help_intro": "Pięć możliwości, z których możecie korzystać osobno. Żadna z nich nie daje nikomu dostępu do całej rodziny, dopóki nie zaprosicie go jako członka.",
@@ -453,7 +453,7 @@ TOPICS = {
             ("Czy to część Rodinki Pro?", "Nie. Potwierdzanie opieki, pomocnicy, terminy we własnym kalendarzu, kilka rodzin i przekazanie profilu działają bez Rodinki Pro."),
         ),
         "card": "Dziadkowie, niania i inne bliskie osoby widzą tylko terminy, które ich dotyczą – także we własnej Rodince.",
-        "cta_title": "Zaproście babcię na jej pierwszy termin.",
+        "cta_title": "Ustalcie pierwszy odbiór lub dowóz.",
         "cta_text": "Otwórz w Rodince termin, na który dzieci zabiera ktoś spoza domu, i wybierz tę osobę jako opiekuna. Wyślij jej link do potwierdzenia albo zaproś ją jako pomocnika.",
     },
     "chores": {
@@ -1226,8 +1226,8 @@ HOME_NOVAK = {
         "title": "Nowakowie. Rodzina taka jak wasza.",
         "lead": "Dwoje rodziców, dwoje dzieci, babcia pod telefonem i pies, który najchętniej wychodziłby bez przerwy. Każdy ma w Rodince swoje sprawy i każdy widzi to, co go dotyczy.",
         "people": (
-            ("Wie, kto kiedy ma zajęcia, dentystę i urodziny.", "Teraz widzą to też inni."),
-            ("Odbiera dzieci. Kiedy wie, że to jego kolej.", "Teraz wie zawsze."),
+            ("Wpisuje Kubie wizytę u dentysty i wybiera z dziećmi sobotnią wycieczkę.", "Termin widzi cała rodzina."),
+            ("Organizuje Emie judo i wozi ją na treningi.", "Gdy zmienia się godzina, aktualizuje ją w kalendarzu."),
             ("Ciągle pyta, dokąd pojedziemy w weekend.", "Teraz wybieramy razem."),
             ("Nie umie jeszcze pisać. Jogurty i tak doda do listy.", "Głosem.*"),
         ),
