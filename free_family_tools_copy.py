@@ -3,7 +3,7 @@
 CATALOG_COPY = {
     "sk": (
         "/sk/nastroje/", "Nástroje", "Rodinné nástroje zadarmo",
-        "Vytvorte fotokalendáre, poukážky, pozvánky, rozvrhy a vianočné pozdravy zdarma v prehliadači.",
+        "Vytvorte rodinné dokumenty na tlač alebo nechajte deti maľovať. Zadarmo a priamo v prehliadači.",
         "Vaše fotky a osobné údaje zostávajú v zariadení. Nikam ich neposielame.",
         "Práve sa hodí", "Ďalšie rodinné nástroje zadarmo", "Ako na to", "Časté otázky",
         "Vyskúšajte Rodinku na každodenné plánovanie s rodinou.",
@@ -14,7 +14,7 @@ CATALOG_COPY = {
     ),
     "en": (
         "/en/tools/", "Tools", "Free family tools",
-        "Make printable photo calendars, vouchers, invitations, school timetables and Christmas cards for free in your browser.",
+        "Make family printables or let the kids paint. Free, right in your browser.",
         "Your photos and personal details stay on your device. We never send them anywhere.",
         "In season", "More free family tools", "How to use it", "Frequently asked questions",
         "Try Rodinka for everyday family planning.",
@@ -25,7 +25,7 @@ CATALOG_COPY = {
     ),
     "de": (
         "/de/werkzeuge/", "Werkzeuge", "Kostenlose Familienwerkzeuge",
-        "Gestalte Fotokalender, Gutscheine, Einladungen, Stundenpläne und Weihnachtsgrüße kostenlos im Browser.",
+        "Gestalte Vorlagen zum Ausdrucken oder lass die Kinder malen. Kostenlos direkt im Browser.",
         "Deine Fotos und persönlichen Angaben bleiben auf deinem Gerät. Wir übertragen sie nicht.",
         "Passt zur Saison", "Weitere kostenlose Familienwerkzeuge", "So geht’s", "Häufige Fragen",
         "Plane euren Familienalltag mit Rodinka.",
@@ -36,7 +36,7 @@ CATALOG_COPY = {
     ),
     "pl": (
         "/pl/narzedzia/", "Narzędzia", "Darmowe narzędzia dla rodzin",
-        "Przygotuj w przeglądarce fotokalendarz, kupony, zaproszenia, plan lekcji lub kartki świąteczne do druku.",
+        "Przygotuj rodzinne materiały do druku lub pozwól dzieciom malować. Bezpłatnie w przeglądarce.",
         "Zdjęcia i dane osobowe pozostają na Twoim urządzeniu. Nigdzie ich nie wysyłamy.",
         "Na tę porę roku", "Więcej darmowych narzędzi dla rodzin", "Jak to działa", "Najczęstsze pytania",
         "Wypróbuj Rodinkę do codziennego planowania z rodziną.",
@@ -51,6 +51,18 @@ CATALOG_COPY = {
 # instructions, contextual app CTA, and visible questions with answers.
 TOOL_COPY = {
     "de": {
+        "painting": (
+            "malen", "Kostenlos online malen für Kinder",
+            "Male mit dem Finger, der Maus oder einem Stift. Wasserfarben ziehen ins Papier ein, verlaufen und mischen sich. Male direkt im Browser und speichere dein Bild als PNG.",
+            "Kreativzeit", "Aquarelllandschaft mit Bergen, blauem See und gelber Sonne",
+            ("Wähle eine Farbe und male auf dem Papier. Pinselgröße und Wassermenge kannst du einstellen.",
+             "Lege zwei nasse Pinselstriche übereinander. Mit klarem Wasser verläuft die Farbe, mit dem Schwamm hellst du sie auf.",
+             "Speichere dein fertiges Bild als PNG.",),
+            "Sammelt Kinderbilder und andere Erinnerungen in einem gemeinsamen Familienalbum.",
+            (("Wie mischen sich die Farben?", "Nasse Pinselstriche gehen ineinander über, während die Farbe ins Papier einzieht. Mit klarem Wasser bringst du die Farbe wieder zum Verlaufen."),
+             ("Kann ich auf dem Handy malen?", "Ja, male mit dem Finger direkt auf dem Papier. Du kannst auch eine Maus oder auf geeigneten Geräten einen druckempfindlichen Stift verwenden."),
+             ("Wo wird das Bild gespeichert?", "Du malst auf deinem Gerät. Lade das Bild als PNG herunter, bevor du die Seite schließt oder neu lädst."),),
+        ),
         "letter": (
             "brief-vom-weihnachtsmann", "Kostenloser Brief vom Weihnachtsmann zum Ausdrucken",
             "Gestalte einen persönlichen Brief vom Weihnachtsmann mit dem Namen deines Kindes, eigenem Text und einem von sechs Motiven. Lade ihn als A4-PDF herunter.",
@@ -117,6 +129,18 @@ TOOL_COPY = {
         ),
     },
     "pl": {
+        "painting": (
+            "malowanie", "Darmowe malowanie online dla dzieci",
+            "Maluj palcem, myszką lub rysikiem. Akwarele wsiąkają w papier, rozpływają się i mieszają. Zacznij w przeglądarce i zapisz obrazek jako PNG.",
+            "Tworzenie", "Akwarelowy pejzaż z górami, niebieskim jeziorem i żółtym słońcem",
+            ("Wybierz kolor i maluj po papierze. Możesz zmienić rozmiar pędzla i ilość wody.",
+             "Nałóż na siebie dwa mokre pociągnięcia, by wymieszać kolory. Czysta woda rozmywa farbę, a gąbka ją rozjaśnia.",
+             "Zapisz gotowy obrazek jako PNG.",),
+            "Zachowuj rysunki dzieci i inne wspomnienia we wspólnym albumie rodzinnym.",
+            (("Jak mieszają się kolory?", "Mokre pociągnięcia łączą się, gdy papier chłonie farbę. Dodaj czystej wody, aby pigment znów zaczął się rozpływać."),
+             ("Czy można malować na telefonie?", "Tak, maluj palcem bezpośrednio na papierze. Możesz również użyć myszki lub rysika z obsługą nacisku na zgodnym urządzeniu."),
+             ("Gdzie zapisuje się obrazek?", "Malujesz na swoim urządzeniu. Pobierz obrazek jako PNG przed zamknięciem lub odświeżeniem strony."),),
+        ),
         "letter": (
             "list-od-swietego-mikolaja", "Darmowy list od Świętego Mikołaja do druku",
             "Przygotuj osobisty list od Świętego Mikołaja z imieniem dziecka, własną treścią i jednym z sześciu motywów. Pobierz darmowy PDF A4.",
@@ -183,6 +207,18 @@ TOOL_COPY = {
         ),
     },
     "en": {
+        "painting": (
+            "watercolor-painting", "Free online watercolor painting for kids",
+            "Paint with a finger, mouse or stylus. Watercolors soak into the paper, spread and mix. Get started in your browser and save your picture as a PNG.",
+            "Creative play", "Watercolor landscape with mountains, a blue lake and a yellow sun",
+            ("Pick a color and paint on the paper. You can change the brush size and how much water it holds.",
+             "Overlap two wet strokes to mix colors. Use clean water to spread the paint or a sponge to lift it.",
+             "Save your finished picture as a PNG.",),
+            "Keep children’s artwork and other memories in a shared family album.",
+            (("How do the colors mix?", "Wet strokes blend as the paper absorbs the paint. Add clean water to make the pigment spread again."),
+             ("Can I paint on a phone?", "Yes, paint directly on the paper with your finger. You can also use a mouse or a pressure-sensitive stylus on supported devices."),
+             ("Where is the picture saved?", "Painting happens on your device. Download your picture as a PNG before closing or reloading the page."),),
+        ),
         "letter": (
             "letter-from-santa", "Free printable letter from Santa",
             "Make a personalised letter from Santa with your child’s name, a message of your own and one of six Christmas designs. Download a free A4 PDF.",
@@ -249,6 +285,18 @@ TOOL_COPY = {
         ),
     },
     "sk": {
+        "painting": (
+            "malovanie", "Maľovanie online pre deti zadarmo",
+            "Maľuj prstom, myšou alebo perom. Vodové farby sa vpíjajú do papiera, rozpíjajú sa a miešajú. Maľuj hneď v prehliadači a obrázok si ulož ako PNG.",
+            "Tvorenie", "Akvarelová krajina s horami, modrým jazerom a žltým slnkom",
+            ("Vyber si farbu a maľuj na papier. Uprav si veľkosť štetca aj množstvo vody.",
+             "Prekry dva mokré ťahy a sleduj miešanie farieb. Čistou vodou farbu rozpiješ, hubkou ju zosvetlíš.",
+             "Hotový obrázok si ulož ako PNG.",),
+            "Ukladajte si detské obrázky a ďalšie spomienky do spoločného rodinného albumu.",
+            (("Ako sa farby miešajú?", "Mokré ťahy sa prelínajú a farba sa postupne vpíja do papiera. Keď pridáš čistú vodu, pigment sa znova začne rozpíjať."),
+             ("Dá sa maľovať na telefóne?", "Áno, kresli prstom priamo na papier. Funguje aj myš a na podporovanom zariadení pero s prítlakom."),
+             ("Kam sa obrázok ukladá?", "Maľovanie prebieha v zariadení. Hotový obrázok si stiahni ako PNG pred zatvorením alebo obnovením stránky."),),
+        ),
         "letter": (
             "list-od-jeziska", "List od Ježiška zadarmo na vytlačenie",
             "Vytvorte osobný list od Ježiška s menom dieťaťa, vlastným textom a jedným zo šiestich vianočných motívov. Stiahnite si PDF A4 zadarmo.",
