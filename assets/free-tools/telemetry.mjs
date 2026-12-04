@@ -4,7 +4,7 @@ const editorEvents = new Set([
   'start', 'template_select', 'export_start', 'export_success', 'export_error', 'download',
 ]);
 const pageEvents = new Set(['view', 'store_click', 'web_app_click', 'related_click']);
-const tools = new Set(['letter', 'postcard', 'calendar', 'vouchers', 'greeting', 'invitation', 'schedule']);
+const tools = new Set(['letter', 'postcard', 'calendar', 'vouchers', 'greeting', 'invitation', 'schedule', 'painting']);
 const locales = new Set(['cs', 'sk', 'en', 'de', 'pl']);
 const formats = new Set(['pdf', 'png']);
 const sizes = new Set(['a4', 'a5', 'a6', 'square', 'custom']);

@@ -20,6 +20,7 @@ class Edition:
     templates: tuple[str, ...]
     faq: tuple[tuple[str, str], ...] = ()
     related: tuple[str, ...] = ()
+    localized_sample: bool = True
 
 
 @dataclass(frozen=True)
@@ -31,6 +32,29 @@ class Tool:
 
 # Add an edition only once its editor, exports, sample and copy ship together.
 TOOLS = (
+    Tool("painting", (), {"cs": Edition(
+        slug="malovani",
+        title="Malování online pro děti zdarma",
+        description="Maluj prstem, myší nebo perem. Vodové barvy se vpíjejí do papíru a míchají jako akvarel. Obrázek si můžeš stáhnout.",
+        category="Tvoření",
+        sample="/assets/free-tools/examples/malovani.webp",
+        sample_alt="Akvarelová krajina s horami, modrým jezerem a žlutým sluncem",
+        instructions=(
+            "Vyber barvu a maluj přímo na papír. Velikost štětce a množství vody si můžeš upravit.",
+            "Překryj dva mokré tahy a sleduj míchání barev. Čistou vodou barvu rozpiješ, houbičkou ji zesvětlíš.",
+            "Hotový obrázek si ulož jako PNG.",
+        ),
+        cta="Ukládejte si dětské obrázky a další vzpomínky do společného rodinného alba.",
+        feature="memories",
+        templates=(),
+        faq=(
+            ("Jak se barvy míchají?", "Mokré tahy se po překrytí prolínají a barva se postupně vpíjí. Když přidáš čistou vodu, pigment se znovu začne rozpíjet."),
+            ("Dá se malovat na telefonu?", "Ano. Kresli prstem přímo na papír. Na počítači funguje myš a na podporovaném zařízení i pero s přítlakem."),
+            ("Kam se obrázek ukládá?", "Malování běží v zařízení. Hotový obrázek si stáhni jako PNG před zavřením nebo obnovením stránky."),
+        ),
+        related=("greeting", "invitation"),
+        localized_sample=False,
+    )}),
     Tool("letter", (11, 12), {"cs": Edition(
         slug="dopis-od-jeziska",
         title="Dopis od Ježíška zdarma k vytištění",
@@ -186,7 +210,7 @@ CATALOG = {
         "root": "/nastroje/",
         "nav": "Nástroje",
         "title": "Rodinné nástroje zdarma",
-        "description": "Vytvořte si rodinné dokumenty k vytištění a sdílení zdarma, přímo v prohlížeči a bez účtu.",
+        "description": "Vytvořte si rodinné dokumenty k vytištění nebo nechte děti malovat. Zdarma, přímo v prohlížeči a bez účtu.",
         "privacy": "Vaše fotografie i osobní údaje zůstávají ve vašem zařízení. Nikam je neodesíláme.",
         "seasonal": "Právě se hodí",
         "related": "Další rodinné nástroje zdarma",
@@ -213,7 +237,7 @@ for _tool in TOOLS:
         _slug, _title, _description, _category, _alt, _instructions, _cta, _faq = _tools[_tool.id]
         _tool.editions[_locale] = replace(
             _base, slug=_slug, title=_title, description=_description, category=_category,
-            sample=_base.sample.removesuffix(".webp") + f"-{_locale}.webp",
+            sample=(_base.sample.removesuffix(".webp") + f"-{_locale}.webp" if _base.localized_sample else _base.sample),
             sample_alt=_alt, instructions=_instructions, cta=_cta, faq=_faq,
         )
 
@@ -250,6 +274,7 @@ def editor_paths():
 
 
 def editor_document(tool_id, locale, title=None):
+    painting_styles = f'\n    <link rel="stylesheet" href="{ASSETS}painting.css">' if tool_id == "painting" else ""
     return f'''<!doctype html>
 <html lang="{escape(locale)}">
   <head>
@@ -259,7 +284,7 @@ def editor_document(tool_id, locale, title=None):
     <meta name="referrer" content="no-referrer">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
     <link rel="stylesheet" href="/styles.css">
-    <link rel="stylesheet" href="{ASSETS}tools.css">
+    <link rel="stylesheet" href="{ASSETS}tools.css">{painting_styles}
     <title>{escape(title or tool_id)}</title>
   </head>
   <body class="free-tool-frame">
@@ -373,12 +398,12 @@ def render_tool(tool, locale, paths, feature_link, store_buttons):
     faq = f'<section><h2>{escape(cfg["faq"])}</h2>{questions}</section>' if questions else ""
     catalog_path = paths[CATALOG_KEY][locale]
     feature_path, feature_label = feature_link
+    privacy = "" if tool.id == "painting" else f'\n        <p class="free-tool-privacy">{escape(cfg["privacy"])}</p>'
     page = f'''
       <article class="free-tools-layout" data-free-tool="{escape(tool.id)}" data-free-templates="{escape(" ".join(edition.templates))}">
         <a href="{escape(catalog_path)}">{escape(cfg["title"])}</a>
         <h1>{escape(edition.title)}</h1>
-        <section class="direct-answer free-tools-intro" aria-label="{escape(edition.title)}"><p>{escape(edition.description)}</p></section>
-        <p class="free-tool-privacy">{escape(cfg["privacy"])}</p>
+        <section class="direct-answer free-tools-intro" aria-label="{escape(edition.title)}"><p>{escape(edition.description)}</p></section>{privacy}
         <noscript><p>{escape(cfg["no_script"])}</p></noscript>
         <iframe class="free-tool-editor" title="{escape(edition.title)}" sandbox="allow-scripts allow-downloads"
           loading="lazy" referrerpolicy="no-referrer" src="{escape(editor_url(tool.id, locale))}"></iframe>

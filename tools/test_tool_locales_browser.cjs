@@ -92,6 +92,60 @@ async function checkTheme(page, url) {
   await page.setViewportSize({width: 390, height: 844});
 }
 
+async function checkPainting(page, frame, lang, translated) {
+  const control = (label) => frame.getByRole('button', {name: translated(label), exact: true});
+  const canvas = frame.getByLabel(translated('Papír na malování'));
+  const image = () => canvas.evaluate((element) => element.toDataURL());
+  const blank = await image();
+  await page.locator('iframe[title]').evaluate((iframe) => iframe.scrollIntoView({block: 'center', behavior: 'instant'}));
+  await canvas.scrollIntoViewIfNeeded();
+
+  if (lang === 'cs') {
+    const bounds = await canvas.boundingBox();
+    const x = Math.round(bounds.x + bounds.width * 0.3);
+    const y = Math.round(bounds.y + bounds.height * 0.5);
+    const touch = await page.context().newCDPSession(page);
+    await touch.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x, y}]});
+    await touch.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: [{x: x + 80, y: y + 20}]});
+    await touch.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
+    await touch.detach();
+  } else {
+    await canvas.press('Space');
+    await canvas.press('Shift+ArrowRight');
+    await canvas.press('Escape');
+  }
+  assert.notEqual(await image(), blank, `${lang}: a stroke should appear on the paper`);
+  await control('Zpět').press('Enter');
+  assert.equal(await image(), blank);
+  await control('Znovu').press('Enter');
+  assert.notEqual(await image(), blank);
+  await control('Čistý papír').press('Enter');
+  assert.equal(await image(), blank);
+  await control('Zpět').press('Enter');
+  await control('Čistá voda').press('Enter');
+  assert.equal(await frame.getByLabel(translated('Voda ve štětci')).isDisabled(), true);
+  await control('Žlutá').press('Enter');
+  assert.equal(await frame.getByLabel(translated('Voda ve štětci')).isEnabled(), true);
+  if (lang === 'cs') {
+    await page.emulateMedia({colorScheme: 'dark'});
+    await frame.locator('html[data-theme="dark"]').waitFor({state: 'attached'});
+    assert.notEqual(await image(), blank);
+    await page.emulateMedia({colorScheme: 'light'});
+  }
+  await control('Uložit obrázek').press('Enter');
+  const link = frame.getByRole('link', {name: translated('Stáhnout soubor'), exact: true});
+  const [download] = await Promise.all([page.waitForEvent('download'), link.press('Enter')]);
+  assert.equal(download.suggestedFilename(), translated('moje-malovani.png'));
+  const png = await readFile(await download.path());
+  assert.equal(png.subarray(1, 4).toString(), 'PNG');
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [768, 576]);
+  assert.notEqual(`data:image/png;base64,${png.toString('base64')}`, blank);
+  const app = page.locator('[data-free-tool-app]');
+  assert.equal(await app.isVisible(), true);
+  assert.equal(await app.locator('[data-store-platform]').count(), 2);
+  assert.equal(await frame.locator('body').evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+}
+
 async function main() {
   const server = spawn(python, ['tools/serve_site.py', '--port', '0'], {cwd: root, stdio: ['ignore', 'pipe', 'ignore']});
   const lines = readline.createInterface({input: server.stdout});
@@ -123,19 +177,31 @@ async function main() {
     });
 
     await checkTheme(page, url);
+    await page.locator('[data-consent-choice="denied"]').click();
     for (const [lang, {catalog, tools}] of Object.entries(routes)) {
       const copy = lang === 'cs' ? {} : (await import(`../assets/free-tools/editors/tool-copy-${lang}.mjs`)).default;
       const translated = (source) => copy[source] ?? source;
-      assert.equal(Object.keys(tools).length, 7);
+      assert.equal(Object.keys(tools).length, 8);
       await page.goto(new URL(catalog + '?preview=ignored#share', url).href);
-      assert.equal(await page.locator('[data-free-seasonal] [data-free-related]').count(), 7);
+      assert.equal(await page.locator('[data-free-seasonal] [data-free-related]').count(), 8);
       await checkShare(page, catalog);
 
       for (const [id, {path: pathname, sample}] of Object.entries(tools)) {
-        const [heading, button, filename, count] = exportsByTool[id];
         await page.goto(new URL(pathname + '?preview=ignored#share', url).href);
         assert.equal(await page.locator('html').getAttribute('lang'), lang);
         const frame = page.frameLocator('iframe[title]');
+        if (id === 'painting') {
+          if (!writeExamples) {
+            const image = page.locator('.free-tool-sample');
+            await image.scrollIntoViewIfNeeded();
+            await image.evaluate((img) => img.decode());
+            assert.deepEqual(await image.evaluate((img) => [img.naturalWidth, img.naturalHeight]), [640, 480]);
+            await checkShare(page, pathname);
+            await checkPainting(page, frame, lang, translated);
+          }
+          continue;
+        }
+        const [heading, button, filename, count] = exportsByTool[id];
         const canvases = frame.locator('.free-tool-preview canvas');
         await canvases.last().waitFor();
         const editorFrame = page.frames().find((candidate) => candidate.url().endsWith(`/editors/${id}/${lang}/`));
@@ -185,7 +251,7 @@ async function main() {
         const pdf = (await readFile(await download.path())).toString('latin1');
         assert.match(pdf, new RegExp(`/Count ${count}\\b`), `${lang}/${id}`);
       }
-      console.log(`Tool locale ${lang}: all seven previews, PDF exports and share panels passed.`);
+      console.log(`Tool locale ${lang}: previews, PDF and PNG exports, and sharing passed.`);
     }
     assert.deepEqual(errors, []);
   } finally {

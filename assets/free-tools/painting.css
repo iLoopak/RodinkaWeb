@@ -1,0 +1,175 @@
+/* Hallmark v2 | Rodinka tokens | a watercolor sheet with its palette within reach */
+/* Give the paper the largest area and group settings where hands can find them. */
+:root {
+  --paint-red: #b83c52;
+  --paint-orange: #ce761d;
+  --paint-yellow: #ecbf25;
+  --paint-green: #4a884f;
+  --paint-blue: #356ea1;
+  --paint-violet: #795091;
+  --paint-brown: #8d5943;
+  --paint-black: #37373c;
+  --paint-paper: #f7f2e6;
+  --paint-cursor-light: #fff;
+  --paint-cursor-dark: #292521;
+}
+
+.free-tool-frame:has(.paint-studio) { overflow-x: clip; }
+.paint-studio {
+  display: grid;
+  grid-template-areas: "palette" "sheet" "settings" "actions" "result";
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+.paint-palette { grid-area: palette; }
+.paint-sheet {
+  grid-area: sheet;
+  position: relative;
+  isolation: isolate;
+  background: var(--paint-paper);
+  box-shadow: var(--shadow-elevated);
+  border-radius: 0.35rem;
+}
+.paint-paper {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.paint-paper:focus-visible {
+  outline: 2px solid var(--interactive-primary);
+  outline-offset: -2px;
+}
+.paint-cursor {
+  position: absolute;
+  width: 15px;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid var(--paint-cursor-light);
+  box-shadow: 0 0 0 1px var(--paint-cursor-dark);
+  pointer-events: none;
+}
+.paint-palette, .paint-brushes, .paint-actions, .paint-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+.paint-palette {
+  gap: 0;
+  width: fit-content;
+  padding: 0.125rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-medium);
+  background: var(--surface-subtle);
+}
+.paint-swatch {
+  display: grid;
+  place-items: center;
+  width: clamp(32px, 10.1vw, 46px);
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.paint-swatch::before {
+  content: "";
+  width: 67%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--pigment);
+  border: 1px solid var(--border-subtle);
+}
+.paint-studio .paint-swatch:active { background: var(--surface-paper); }
+.paint-swatch[aria-pressed="true"]::before {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 3px;
+}
+.paint-swatch-red { --pigment: var(--paint-red); }
+.paint-swatch-orange { --pigment: var(--paint-orange); }
+.paint-swatch-yellow { --pigment: var(--paint-yellow); }
+.paint-swatch-green { --pigment: var(--paint-green); }
+.paint-swatch-blue { --pigment: var(--paint-blue); }
+.paint-swatch-violet { --pigment: var(--paint-violet); }
+.paint-swatch-brown { --pigment: var(--paint-brown); }
+.paint-swatch-black { --pigment: var(--paint-black); }
+
+.paint-settings {
+  grid-area: settings;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 0.75rem;
+  row-gap: 0.25rem;
+  min-width: 0;
+}
+.paint-brushes, .paint-tip { grid-column: 1 / -1; }
+.paint-tip {
+  margin: 0.2rem 0 0.45rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+.paint-studio .paint-slider { gap: 0; font-size: 0.9rem; }
+.paint-studio input[type="range"] {
+  padding: 0;
+  margin: 0;
+  min-height: 38px;
+  border: 0;
+  background: transparent;
+  accent-color: var(--interactive-primary);
+}
+.paint-slider:has(:disabled) { color: var(--text-muted); }
+.paint-actions { grid-area: actions; }
+.paint-result { grid-area: result; }
+.paint-result:has(p:empty) { display: none; }
+.paint-result p { flex: 1 0 100%; margin: 0; }
+.paint-studio .button, .paint-result button {
+  min-height: 44px;
+  padding: 0.4rem 0.7rem;
+  white-space: normal;
+  font-size: 0.9rem;
+}
+.paint-studio button { appearance: none; }
+.paint-result button {
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-medium);
+  background: var(--surface-paper);
+  color: var(--text-primary);
+}
+.paint-brushes button[aria-pressed="true"] {
+  border-color: var(--interactive-primary);
+  color: var(--interactive-primary);
+}
+.paint-studio button:disabled {
+  cursor: default;
+  color: var(--text-muted);
+  background: var(--surface-subtle);
+  border-color: var(--border-subtle);
+  box-shadow: none;
+}
+.paint-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: clip;
+  white-space: nowrap;
+}
+
+@media (min-width: 850px) {
+  .paint-studio {
+    grid-template-areas: "sheet palette" "sheet settings" "sheet actions" "sheet result" "sheet .";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
+    grid-template-rows: repeat(4, auto) 1fr;
+    column-gap: 1.25rem;
+  }
+  .paint-swatch { width: 36px; }
+}

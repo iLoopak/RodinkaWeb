@@ -34,7 +34,7 @@ jobs:
           python -m unittest discover -s tools -p "test_*.py"
           node --check script.js
           node tools/test_cta_analytics.cjs
-          node --test tools/test_calendar_engine.mjs tools/test_school_tools.mjs tools/test_tool_locales.mjs
+          node --test tools/test_calendar_engine.mjs tools/test_school_tools.mjs tools/test_tool_locales.mjs tools/test_watercolor.mjs
       - name: Prepare Playwright and the preinstalled Chrome
         timeout-minutes: 2
         run: |
@@ -48,6 +48,6 @@ jobs:
         run: |
           node tools/test_free_tools_browser.cjs
           node tools/test_family_tools_pages.cjs
-      - name: Verify localized previews, PDF exports and sharing
+      - name: Verify localized previews, painting, downloads and sharing
         timeout-minutes: 3
         run: node tools/test_tool_locales_browser.cjs
