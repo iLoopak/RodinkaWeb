@@ -1,5 +1,5 @@
 {
-  "source": "iLoopak/Rodinka src/features/legal @ cbdad977",
+  "source": "iLoopak/Rodinka src/features/legal @ 66af07b8",
   "operator": {
     "legalName": "Lukáš Sitta",
     "address": "Podlesí I 5311, 760 05 Zlín",
@@ -16,7 +16,7 @@
       "businessRegisterLabel": "OSVČ zapsaná v živnostenském rejstříku; evidující úřad",
       "phoneLabel": "Telefon",
       "notVatRegistered": "Provozovatel není plátcem DPH.",
-      "lastUpdated": "Poslední aktualizace: 11. 11. 2026",
+      "lastUpdated": "Poslední aktualizace: 7. 12. 2026",
       "terms": {
         "title": "Podmínky používání a pravidla obsahu",
         "intro": "Tyto podmínky popisují, jak Rodinku používat, co do ní nepatří a jak funguje předplatné Rodinka Pro.",
@@ -201,6 +201,17 @@
             "links": []
           },
           {
+            "id": "mcp-ai-integrations-terms",
+            "heading": "Propojení s externími AI asistenty",
+            "paragraphs": [
+              "Propojení s AI asistentem (ChatGPT, Claude nebo Codex) je volitelné. Aktivní dospělý člen rodiny s rolí správce nebo rodiče musí připojení výslovně schválit pro jednu vybranou rodinu. Přístup lze kdykoli odvolat v Rodince v části Více → Účet a rodina → Propojené aplikace. Podmínky daného AI poskytovatele se uplatní také.",
+              "Aktuální MCP pilot umožňuje pouze čtení základního kontextu rodiny, kalendářních událostí, úkolů a nákupního seznamu s povolenou nedávnou historií. Neobsahuje nástroje pro vytvoření, změnu, dokončení, nákup ani smazání záznamů a neumožňuje přístup k jiné rodině. Asistent může obdržet pouze údaje vrácené nástrojem, který si vyžádal.",
+              "Připojením povolíte zvolenému poskytovateli číst výše uvedené údaje, včetně názvů a zobrazovaných jmen účastníků či přiřazených členů. Propojení použijte jen tehdy, když máte právo tyto údaje sdílet. Schválení připojení v Rodince samo o sobě takové právo nezakládá."
+            ],
+            "items": [],
+            "links": []
+          },
+          {
             "heading": "Co do Rodinky nepatří",
             "paragraphs": [
               "Obsah, který do aplikace vložíte — zprávy, fotky, dokumenty i názvy záznamů — nesmí:"
@@ -262,7 +273,7 @@
               "Místa: rodinná místa včetně adres a souřadnic.",
               "Bezpečný příchod: které uložené rodinné místo jste ručně potvrdili jako místo příchodu a kdy, nebo — pouze pokud to sami zvolíte — jednorázově sdílená přesná poloha zařízení (zeměpisná šířka a délka, odhad přesnosti a volitelný čitelný popisek místa); případně rodinné místo a čas, do kdy chcete příchod potvrdit.",
               "Jídelníček a nákupní seznam.",
-              "Zprávy: text zpráv, reakce a přílohy uvnitř vaší rodiny.",
+              "Zprávy: text zpráv, reakce a přílohy uvnitř vaší rodiny a text soukromých vzkazů mezi odesílatelem a zvoleným příjemcem.",
               "Poznámky ke členům rodiny: text, nepovinný název a volitelné údaje (název a hodnota), které dospělý člen zapíše k sobě nebo k jinému členovi rodiny, a nastavení, zda je poznámka soukromá, nebo sdílená s dospělými v rodině.",
               "Notifikace: push endpoint prohlížeče nebo zařízení a vaše nastavení připomínek."
             ],
@@ -347,14 +358,76 @@
             "links": []
           },
           {
-            "id": "smart-quick-add",
-            "heading": "Chytré přidávání s AI (připravovaná funkce)",
+            "id": "cross-family-access-privacy",
+            "heading": "Pozvánky mezi rodinami a ochrana dětských účtů",
             "paragraphs": [
-              "Připravujeme volitelnou funkci Chytré přidávání: z krátkého textu, který dospělý člen rodiny napíše nebo nadiktuje, navrhne položky nákupního seznamu a úkoly. Funkce zatím není veřejně dostupná a Rodinka v jejím rámci dosud nezpracovává žádné údaje rodin. Než funkci zpřístupníme, tuto část aktualizujeme.",
-              "Po zpřístupnění se text, který do funkce zadáte, odešle přes náš server službě Mistral AI SAS (Francie), která z něj připraví návrh. Text může obsahovat jména členů rodiny, včetně dětí, a cokoli dalšího, co do něj napíšete. Seznam členů rodiny ani jejich profily Mistral AI neposíláme; jména v návrhu přiřazuje ke členům až náš server. Před prvním použitím vás aplikace požádá o výslovné svolení.",
+              "Pokud byl váš účet vytvořen jako dětský účet v rodině, můžete po dosažení 18 let požádat tuto rodinu („původní rodinu“), aby potvrdila, že jste plnoletí. Pak můžete dostávat pozvánky na události od jiných rodin.",
+              "Jaké údaje zpracováváme: stav vašeho účtu pro pozvánky; vaši žádost (stav a data podání, rozhodnutí, odvolání nebo vypršení); který dospělý původní rodiny rozhodl; verzi potvrzení, které viděl; záznam o těchto krocích.",
+              "Věk počítáme z data narození v profilu, které vede vaše rodina. Doklady nevyžadujeme ani neukládáme. Dospělý nepíše žádný důvod zamítnutí.",
+              "Proč a na jakém základě. Abychom funkci mohli poskytnout plnění smlouvy podle čl. 6 odst. 1 písm. b GDPR, a abychom chránili dětské účty před zneužitím a doložili, kdo a kdy přístup povolil (oprávněný zájem). Schválení rodiny není souhlas se zpracováním osobních údajů.",
+              "Kdo údaje vidí: vy; dospělí vaší původní rodiny, jen u žádostí své rodiny; provozovatel Rodinky pro podporu a bezpečnost; zpracovatelé: hosting databáze a pro oznámení Apple a Google.",
+              "Oznámení obsahují obecnou větu bez jmen a výsledku a pseudonymní identifikátory pro otevření žádosti. Jiné rodiny vaši žádost nevidí.",
+              "Jak dlouho: nevyřízená žádost vyprší po 30 dnech; platné schválení uchováváme, dokud platí; ukončené žádosti 400 dní od ukončení; záznam rozhodnutí 3 roky; technické záznamy oznámení 30 dní.",
+              "Výjimečně můžeme lhůtu omezeně pozastavit kvůli bezpečnostnímu incidentu, sporu nebo vyřízení vaší žádosti, vždy s odůvodněním a datem přezkumu.",
+              "Smazání a práva. Smazáním účtu odstraníme údaje o vaší žádosti. Jen u otevřeného závažného bezpečnostního incidentu nebo hrozícího právního nároku můžeme ponechat minimální pseudonymizovaný záznam, nejdéle tři roky od uzavření incidentu. Máte právo na přístup, opravu, výmaz, omezení, námitku proti zpracování na základě oprávněného zájmu a stížnost u dozorového úřadu (v Česku Úřad pro ochranu osobních údajů)."
+            ],
+            "items": [],
+            "links": []
+          },
+          {
+            "id": "mcp-ai-integrations-privacy",
+            "heading": "Propojení s externími AI asistenty",
+            "paragraphs": [
+              "Pokud je integrace MCP dostupná, dospělý člen rodiny s aktivní rolí správce nebo rodiče může výslovně propojit jednoho AI asistenta (ChatGPT, Claude nebo Codex) s jednou vybranou rodinou. Přístup lze kdykoli odvolat v Rodince v části Více → Účet a rodina → Propojené aplikace.",
+              "Asistent může obdržet název vybrané rodiny, zobrazované jméno a roli dospělého volajícího, časové pásmo, názvy a termíny sdílených událostí a úkolů, stav a množství nákupu včetně názvů položek a zobrazovaná jména účastníků či přiřazených členů, včetně dětí. Odpovědi vynechávají soukromé události a úkoly, poznámky, popisy, místa, adresy a zdravotní záznamy.",
+              "Názvy záznamů a dotazy jsou volný text. Nezadávejte do nich údaje, které nemáte právo sdílet, ani zdravotní či jiné citlivé údaje. Odpojení zastaví další přístup, již předaná data spravuje poskytovatel.",
+              "Rodinka uchovává záznamy o OAuth oprávněních, vazbách relací a čítačích limitů, které slouží ke správě připojení, jeho odvolání a ochraně před zneužitím. Odpojení odstraní příslušný grant a OAuth relace; při změně oprávnění se grant označí jako odvolaný. Minutová okna starší než 24 hodin Rodinka maže hodinovým úklidem. Další technické záznamy mohou vznikat při provozu databáze, hostingu a diagnostiky; jejich rozsah a uchovávání závisejí na konfiguraci těchto služeb. Rodinka netvrdí, že technické logování neprobíhá.",
+              "Údaje předané přes ChatGPT nebo Codex zpracovává OpenAI a údaje předané přes Claude zpracovává Anthropic podle podmínek, zásad a nastavení daného produktu či účtu. Zacházení AI poskytovatele s daty, včetně jejich případného uchovávání nebo použití k trénování, je oddělené od uchovávání v Rodince a Rodinka je nemůže zaručit."
+            ],
+            "items": [],
+            "links": []
+          },
+          {
+            "id": "smart-quick-add",
+            "heading": "Chytré přidávání s AI",
+            "paragraphs": [
+              "Chytré přidávání je volitelné pro dospělé členy rodin s Rodinkou Pro. Z krátkého textu, který napíšete nebo nadiktujete, připraví návrhy k uložení. Před prvním použitím vás požádáme o výslovné svolení k předání textu. Svolení můžete kdykoli odvolat v Nastavení → Soukromí a data.",
+              "S vaším svolením se text, který do funkce zadáte, odešle přes náš server službě Mistral AI SAS (Francie), která z něj připraví návrh. Text může obsahovat jména členů rodiny, včetně dětí, a cokoli dalšího, co do něj napíšete. Seznam členů rodiny ani jejich profily Mistral AI neposíláme; jména v návrhu přiřazuje ke členům až náš server.",
               "AI pouze navrhuje: do kalendáře, úkolů ani nákupního seznamu se nic nezapíše, dokud návrh sami nepotvrdíte. Dětské účty funkci používat nemohou.",
               "Zadaný text ani návrh Rodinka neukládá do své databáze využití. Ukládá jen technické záznamy o použití spojené s vaším účtem a rodinou (například čas, počet navržených položek, výsledek a spotřebu), aby mohla hlídat limity a náklady; po 13 měsících je nahradí jen anonymní měsíční součty.",
-              "Účelem je usnadnit zadávání položek a úkolů; právním základem je plnění smlouvy o používání Rodinky u funkce, kterou sami spustíte. Mistral AI bude text zpracovávat jako náš zpracovatel podle smlouvy o zpracování osobních údajů, s hostováním v EU, a používání těchto dat k tréninku modelů u něj před spuštěním vypneme. Podle svých podmínek může poskytovatel vstupy a výstupy po omezenou dobu uchovávat, například k ochraně před zneužitím, a část jeho infrastruktury (například síť pro doručování obsahu a bezpečnostní služby) může působit i mimo EHP na základě smluvních záruk, jako jsou standardní smluvní doložky. Přesné podmínky uchování ověříme a popíšeme před spuštěním. Platí práva popsaná v části Vaše práva a kontakt."
+              "Účelem je usnadnit zadávání položek a úkolů; právním základem je plnění smlouvy o používání Rodinky u funkce, kterou sami spustíte. Mistral AI zpracovává text jako náš zpracovatel podle smlouvy o zpracování osobních údajů. Ke zpracování požadavků používáme evropské rozhraní Mistral AI. Některé podpůrné služby mohou zpracovávat údaje mimo EHP; použijí se záruky popsané v části o mezinárodním zpracování. Více informací o uchovávání u zpracovatele a o zárukách si můžete vyžádat na uvedeném kontaktu. Platí práva popsaná v části Vaše práva a kontakt."
+            ],
+            "items": [],
+            "links": []
+          },
+          {
+            "id": "google-work-calendar-privacy",
+            "heading": "Pracovní kalendář Google",
+            "paragraphs": [
+              "Pokud máte v Rodince Pro a aktivní roli rodiče nebo správce, můžete si po udělení oprávnění u Googlu volitelně připojit svůj hlavní Google kalendář. Jde o samostatné propojení, nikoli o přihlášení do Rodinky. Oprávnění calendar.freebusy umožňuje Rodince číst jen dostupnost. Rodinka z hlavního kalendáře načítá začátky a konce obsazených termínů v plánovacím okně 14 dní. Nežádá o názvy, popisy, místa, účastníky ani odkazy na události a do kalendáře Google nic nezapisuje.",
+              "Obsazenost pomáhá oprávněným dospělým téže rodiny ověřit, kdo může zajistit doprovod. To platí i při volbě Jen já v nastavení rodinného kalendáře: tato volba řídí zobrazení časových bloků v rodinném kalendáři, nikoli ověřování dostupnosti při plánování doprovodu. V rodinném kalendáři jsou vaše bloky dostupné výchozí jen vám. Další oprávnění dospělí téže rodiny je v kalendáři uvidí jen tehdy, pokud zvolíte Všichni dospělí. Sdílený blok obsahuje jen vaše zobrazované jméno a dobu obsazenosti.",
+              "Rodinka v databázi uchovává propojení s vaším účtem a rodinou, nastavení viditelnosti, technický stav připojení, šifrovaný obnovovací token a poslední výsledek načtení obsazenosti, nikoli historii. Přístupový token používá server jen po dobu požadavku. Údaje z posledního úspěšného načtení přestane Rodinka používat nejpozději po 10 minutách, pokud se neobnoví. Pravidelný úklid je naplánovaný každých 5 minut a odstraňuje neaktuální bloky i prošlá data nedokončeného propojení.",
+              "V části Více → Účet a rodina → Pracovní kalendář můžete Google kalendář odpojit. Tím Rodinka okamžitě odstraní propojení, uložený token a bloky z provozní databáze a přestane kalendář číst. Oprávnění můžete odebrat také v účtu Google.",
+              "Údaje získané přes Google Calendar API používáme pouze pro popsané funkce dostupnosti. Nepoužíváme je pro reklamu ani k trénování AI a neprodáváme je. Jejich použití se řídí zásadami Google API Services User Data Policy včetně požadavků Limited Use."
+            ],
+            "items": [],
+            "links": [
+              {
+                "label": "Google API Services User Data Policy (včetně požadavků Limited Use)",
+                "href": "https://developers.google.com/terms/api-services-user-data-policy"
+              },
+              {
+                "label": "Správa připojení v účtu Google",
+                "href": "https://myaccount.google.com/connections"
+              }
+            ]
+          },
+          {
+            "id": "microsoft-work-calendar-privacy",
+            "heading": "Pracovní kalendář Microsoft 365",
+            "paragraphs": [
+              "Dospělý s rolí rodiče nebo správce v Rodince Pro může volitelně připojit výchozí Outlook kalendář pracovního nebo školního účtu. Organizace může vyžadovat souhlas správce. Pro čtení používáme oprávnění Calendars.ReadBasic; oprávnění offline_access umožňuje obnovovat dostupnost bez dalšího přihlašování. Adresu schránky používáme jen při dotazu na dostupnost vlastního výchozího kalendáře. Z odpovědi Microsoftu používáme jen obsazenost na 14 dní. Podrobnosti schůzek neukládáme ani nesdílíme a do Outlooku nic nezapisujeme.",
+              "Pro viditelnost v rodině, doprovod, šifrovaný obnovovací token a lhůty uchování platí stejná pravidla jako u pracovního kalendáře Google výše. Outlook lze odpojit ve Více → Účet a rodina → Pracovní kalendář; tím se propojení, token i bloky odstraní z provozní databáze. Údaje z Outlooku nepoužíváme pro reklamu ani k trénování AI a neprodáváme je."
             ],
             "items": [],
             "links": []
@@ -372,10 +445,10 @@
               "PostHog — analytika, pouze pokud ji zapnete.",
               "Sentry — technické záznamy neočekávaných chyb, pokud je provozní diagnostika zapnutá při nasazení.",
               "LocationIQ — napovídání adres při hledání místa a převod souřadnic načtených pro jednorázové sdílení polohy v Bezpečném příchodu na čitelný popisek místa či adresy (reverse geocoding); souřadnice se předávají přes náš server.",
-              "Google — pouze pokud si zvolíte přihlášení přes Google.",
+              "Google — přihlášení přes Google nebo čtení obsazenosti, pokud si připojíte pracovní kalendář Google.",
               "Mapy.com, OpenStreetMap, Apple Maps, Google Maps — otevírají se jako externí odkaz, když si necháte zobrazit trasu.",
-              "Push služby prohlížečů a zařízení — doručení oznámení; jejich obsah je šifrovaný.",
-              "Mistral AI SAS (Francie) — připravovaná volitelná funkce Chytré přidávání; dokud není zpřístupněná, žádné údaje rodin se mu neposílají."
+              "Push služby prohlížečů a zařízení — doručení oznámení.",
+              "Mistral AI SAS (Francie) — příprava návrhů pro volitelné Chytré přidávání."
             ],
             "links": []
           },
@@ -438,7 +511,7 @@
           {
             "heading": "Uložení a zabezpečení",
             "paragraphs": [
-              "Komunikace probíhá přes HTTPS. Obsah push oznámení je šifrovaný.",
+              "Komunikace probíhá přes HTTPS. Obsah oznámení Web Push je šifrovaný. Nativní oznámení zpracovávají Apple (APNs) a Google (FCM); tyto služby mají k jejich obsahu technický přístup.",
               "Pro offline provoz si aplikace ukládá kopii kalendáře, úkolů a nákupního seznamu přímo ve vašem zařízení. Přílohy dokumentů se do zařízení neukládají.",
               "Při odhlášení se lokální kopie i uložené fotografie z tohoto zařízení odstraní."
             ],
@@ -466,7 +539,7 @@
       "businessRegisterLabel": "SZČO zapísaná v českom živnostenskom registri; evidujúci úrad",
       "phoneLabel": "Telefón",
       "notVatRegistered": "Prevádzkovateľ nie je platiteľom DPH.",
-      "lastUpdated": "Posledná aktualizácia: 11. 11. 2026",
+      "lastUpdated": "Posledná aktualizácia: 7. 12. 2026",
       "terms": {
         "title": "Podmienky používania a pravidlá obsahu",
         "intro": "Tieto podmienky opisujú, ako Rodinku používať, čo do nej nepatrí a ako funguje predplatné Rodinka Pro.",
@@ -651,6 +724,17 @@
             "links": []
           },
           {
+            "id": "mcp-ai-integrations-terms",
+            "heading": "Prepojenie s externými AI asistentmi",
+            "paragraphs": [
+              "Prepojenie s AI asistentom (ChatGPT, Claude alebo Codex) je voliteľné. Aktívny dospelý člen rodiny s rolou správcu alebo rodiča musí pripojenie výslovne schváliť pre jednu vybranú rodinu. Prístup možno kedykoľvek odvolať v Rodinke v časti Viac → Účet a rodina → Prepojené aplikácie. Uplatňujú sa aj podmienky príslušného poskytovateľa AI.",
+              "Aktuálny MCP pilot umožňuje iba čítanie základného kontextu rodiny, udalostí kalendára, úloh a nákupného zoznamu s povolenou nedávnou históriou. Neobsahuje nástroje na vytvorenie, zmenu, dokončenie, nákup ani odstránenie záznamov a neumožňuje prístup k inej rodine. Asistent môže dostať iba údaje vrátené nástrojom, o ktorý požiadal.",
+              "Pripojením povolíte vybranému poskytovateľovi čítať uvedené údaje vrátane názvov a zobrazovaných mien účastníkov či priradených členov. Pripojenie použite, iba ak máte právo tieto údaje zdieľať. Schválenie pripojenia v Rodinke samo osebe takéto právo nezakladá."
+            ],
+            "items": [],
+            "links": []
+          },
+          {
             "heading": "Čo do Rodinky nepatrí",
             "paragraphs": [
               "Obsah, ktorý do aplikácie vložíte — správy, fotky, dokumenty aj názvy záznamov — nesmie:"
@@ -712,7 +796,7 @@
               "Miesta: rodinné miesta vrátane adries a súradníc.",
               "Bezpečný príchod: ktoré uložené rodinné miesto ste ručne potvrdili ako miesto príchodu a kedy, alebo — iba ak to sami zvolíte — jednorazovo zdieľaná presná poloha zariadenia (zemepisná šírka a dĺžka, odhad presnosti a voliteľný čitateľný popis miesta); prípadne rodinné miesto a čas, do kedy chcete príchod potvrdiť.",
               "Jedálniček a nákupný zoznam.",
-              "Správy: text správ, reakcie a prílohy vnútri vašej rodiny.",
+              "Správy: text správ, reakcie a prílohy vnútri vašej rodiny a text súkromných odkazov medzi odosielateľom a zvoleným príjemcom.",
               "Poznámky k členom rodiny: text, nepovinný názov a voliteľné údaje (názov a hodnota), ktoré dospelý člen zapíše k sebe alebo k inému členovi rodiny, a nastavenie, či je poznámka súkromná, alebo zdieľaná s dospelými v rodine.",
               "Notifikácie: push endpoint prehliadača alebo zariadenia a vaše nastavenie pripomienok."
             ],
@@ -797,14 +881,76 @@
             "links": []
           },
           {
-            "id": "smart-quick-add",
-            "heading": "Inteligentné pridávanie s AI (pripravovaná funkcia)",
+            "id": "cross-family-access-privacy",
+            "heading": "Pozvánky medzi rodinami a ochrana detských účtov",
             "paragraphs": [
-              "Pripravujeme voliteľnú funkciu Inteligentné pridávanie: z krátkeho textu, ktorý dospelý člen rodiny napíše alebo nadiktuje, navrhne položky nákupného zoznamu a úlohy. Funkcia zatiaľ nie je verejne dostupná a Rodinka v jej rámci doteraz nespracúva žiadne údaje rodín. Skôr než funkciu sprístupníme, túto časť aktualizujeme.",
-              "Po sprístupnení sa text, ktorý do funkcie zadáte, odošle cez náš server službe Mistral AI SAS (Francúzsko), ktorá z neho pripraví návrh. Text môže obsahovať mená členov rodiny vrátane detí a čokoľvek ďalšie, čo doň napíšete. Zoznam členov rodiny ani ich profily Mistral AI neposielame; mená v návrhu priraďuje k členom až náš server. Pred prvým použitím vás aplikácia požiada o výslovné povolenie.",
+              "Ak bol váš účet vytvorený ako detský účet v rodine, môžete po dovŕšení 18 rokov požiadať túto rodinu („pôvodnú rodinu“), aby potvrdila, že ste plnoletí. Potom môžete dostávať pozvánky na udalosti od iných rodín.",
+              "Aké údaje spracúvame: stav vášho účtu pre pozvánky; vašu žiadosť (stav a dátumy podania, rozhodnutia, odvolania alebo uplynutia); ktorý dospelý pôvodnej rodiny rozhodol; verziu potvrdenia, ktoré videl; záznam o týchto krokoch.",
+              "Vek počítame z dátumu narodenia v profile, ktorý vedie vaša rodina. Doklady nevyžadujeme ani neukladáme. Dospelý nepíše žiadny dôvod zamietnutia.",
+              "Prečo a na akom základe. Aby sme mohli funkciu poskytnúť plnenie zmluvy podľa čl. 6 ods. 1 písm. b GDPR, a aby sme chránili detské účty pred zneužitím a doložili, kto a kedy prístup povolil (oprávnený záujem). Schválenie rodiny nie je súhlas so spracúvaním osobných údajov.",
+              "Kto údaje vidí: vy; dospelí vašej pôvodnej rodiny, len pri žiadostiach svojej rodiny; prevádzkovateľ Rodinky na podporu a bezpečnosť; sprostredkovatelia: hosting databázy a pre oznámenia Apple a Google.",
+              "Oznámenia obsahujú všeobecnú vetu bez mien a výsledku a pseudonymné identifikátory na otvorenie žiadosti. Iné rodiny vašu žiadosť nevidia.",
+              "Ako dlho: nevybavená žiadosť uplynie po 30 dňoch; platné schválenie uchovávame, kým platí; ukončené žiadosti 400 dní od ukončenia; záznam rozhodnutí 3 roky; technické záznamy oznámení 30 dní.",
+              "Výnimočne môžeme lehotu obmedzene pozastaviť pre bezpečnostný incident, spor alebo vybavenie vašej žiadosti, vždy s odôvodnením a dátumom preskúmania.",
+              "Vymazanie a práva. Vymazaním účtu odstránime údaje o vašej žiadosti. Len pri otvorenom závažnom bezpečnostnom incidente alebo hroziacom právnom nároku môžeme ponechať minimálny pseudonymizovaný záznam, najdlhšie tri roky od uzavretia incidentu. Máte právo na prístup, opravu, vymazanie, obmedzenie, námietku proti spracúvaniu na základe oprávneného záujmu a sťažnosť na dozornom orgáne (na Slovensku Úrad na ochranu osobných údajov)."
+            ],
+            "items": [],
+            "links": []
+          },
+          {
+            "id": "mcp-ai-integrations-privacy",
+            "heading": "Prepojenie s externými AI asistentmi",
+            "paragraphs": [
+              "Ak je integrácia MCP dostupná, dospelý člen rodiny s aktívnou rolou správcu alebo rodiča môže výslovne prepojiť jedného AI asistenta (ChatGPT, Claude alebo Codex) s jednou vybranou rodinou. Prístup možno kedykoľvek odvolať v Rodinke v časti Viac → Účet a rodina → Prepojené aplikácie.",
+              "Asistent môže dostať názov vybranej rodiny, zobrazované meno a rolu dospelého volajúceho, časové pásmo, názvy a termíny zdieľaných udalostí a úloh, stav a množstvo nákupu vrátane názvov položiek a zobrazované mená účastníkov či priradených členov vrátane detí. Odpovede vynechávajú súkromné udalosti a úlohy, poznámky, opisy, miesta, adresy a zdravotné záznamy.",
+              "Názvy záznamov a otázky sú voľný text. Nezadávajte do nich údaje, ktoré nemáte právo zdieľať, ani zdravotné či iné citlivé údaje. Odpojenie zastaví ďalší prístup, už odovzdané údaje spravuje poskytovateľ.",
+              "Rodinka uchováva záznamy o OAuth oprávneniach, väzbách relácií a počítadlách limitov, ktoré slúžia na správu pripojenia, jeho odvolanie a ochranu pred zneužitím. Odpojením sa odstráni príslušný grant a OAuth relácie; pri zmene oprávnení sa grant označí ako odvolaný. Minútové okná staršie ako 24 hodín Rodinka odstraňuje hodinovým čistením. Ďalšie technické záznamy môžu vznikať pri prevádzke databázy, hostingu a diagnostiky; ich rozsah a uchovávanie závisia od konfigurácie týchto služieb. Rodinka netvrdí, že technické logovanie neprebieha.",
+              "Údaje odovzdané cez ChatGPT alebo Codex spracúva OpenAI a údaje odovzdané cez Claude spracúva Anthropic podľa podmienok, zásad a nastavení daného produktu či účtu. Zaobchádzanie poskytovateľa AI s údajmi vrátane ich prípadného uchovávania alebo použitia na tréning je oddelené od uchovávania v Rodinke a Rodinka ho nemôže zaručiť."
+            ],
+            "items": [],
+            "links": []
+          },
+          {
+            "id": "smart-quick-add",
+            "heading": "Inteligentné pridávanie s AI",
+            "paragraphs": [
+              "Inteligentné pridávanie je voliteľné pre dospelých členov rodín s Rodinkou Pro. Z krátkeho textu, ktorý napíšete alebo nadiktujete, pripraví návrhy na uloženie. Pred prvým použitím vás požiadame o výslovné povolenie na odoslanie textu. Povolenie môžete kedykoľvek odvolať v Nastaveniach → Súkromie a dáta.",
+              "S vaším povolením sa text, ktorý do funkcie zadáte, odošle cez náš server službe Mistral AI SAS (Francúzsko), ktorá z neho pripraví návrh. Text môže obsahovať mená členov rodiny vrátane detí a čokoľvek ďalšie, čo doň napíšete. Zoznam členov rodiny ani ich profily Mistral AI neposielame; mená v návrhu priraďuje k členom až náš server.",
               "AI iba navrhuje: do kalendára, úloh ani nákupného zoznamu sa nič nezapíše, kým návrh sami nepotvrdíte. Detské účty funkciu používať nemôžu.",
               "Zadaný text ani návrh Rodinka neukladá do svojej databázy využitia. Ukladá iba technické záznamy o použití prepojené s vaším účtom a rodinou (napríklad čas, počet navrhnutých položiek, výsledok a spotrebu), aby mohla strážiť limity a náklady; po 13 mesiacoch ich nahradia iba anonymné mesačné súčty.",
-              "Účelom je uľahčiť zadávanie položiek a úloh; právnym základom je plnenie zmluvy o používaní Rodinky pri funkcii, ktorú sami spustíte. Mistral AI bude text spracúvať ako náš sprostredkovateľ podľa zmluvy o spracúvaní osobných údajov, s hostovaním v EÚ, a používanie týchto údajov na trénovanie modelov uňho pred spustením vypneme. Podľa svojich podmienok môže poskytovateľ vstupy a výstupy po obmedzený čas uchovávať, napríklad na ochranu pred zneužitím, a časť jeho infraštruktúry (napríklad sieť na doručovanie obsahu a bezpečnostné služby) môže pôsobiť aj mimo EHP na základe zmluvných záruk, ako sú štandardné zmluvné doložky. Presné podmienky uchovávania overíme a opíšeme pred spustením. Platia práva opísané v časti Vaše práva a kontakt."
+              "Účelom je uľahčiť zadávanie položiek a úloh; právnym základom je plnenie zmluvy o používaní Rodinky pri funkcii, ktorú sami spustíte. Mistral AI spracúva text ako náš sprostredkovateľ na základe zmluvy o spracúvaní osobných údajov. Na spracovanie požiadaviek používame európske rozhranie Mistral AI. Niektoré podporné služby môžu spracúvať údaje mimo EHP; uplatňujú sa záruky uvedené v časti o medzinárodnom spracúvaní. Viac informácií o uchovávaní u sprostredkovateľa a o zárukách si môžete vyžiadať na uvedenom kontakte. Platia práva opísané v časti Vaše práva a kontakt."
+            ],
+            "items": [],
+            "links": []
+          },
+          {
+            "id": "google-work-calendar-privacy",
+            "heading": "Pracovný kalendár Google",
+            "paragraphs": [
+              "Ak máte v Rodinke Pro a aktívnu rolu rodiča alebo správcu, môžete si po udelení oprávnenia v službe Google voliteľne pripojiť svoj hlavný kalendár Google. Ide o samostatné prepojenie, nie o prihlásenie do Rodinky. Oprávnenie calendar.freebusy umožňuje Rodinke čítať iba dostupnosť. Rodinka z hlavného kalendára načítava začiatky a konce obsadených termínov v plánovacom období 14 dní. Nežiada o názvy, opisy, miesta, účastníkov ani odkazy na udalosti a do kalendára Google nič nezapisuje.",
+              "Obsadenosť pomáha oprávneným dospelým tej istej rodiny overiť, kto môže zabezpečiť sprievod. Platí to aj pri voľbe Len ja v nastaveniach rodinného kalendára: táto voľba riadi zobrazenie časových blokov v rodinnom kalendári, nie overovanie dostupnosti pri plánovaní sprievodu. V rodinnom kalendári sú vaše bloky predvolene dostupné iba vám. Ďalší oprávnení dospelí tej istej rodiny ich v kalendári uvidia iba vtedy, ak zvolíte Všetci dospelí. Zdieľaný blok obsahuje iba vaše zobrazované meno a čas obsadenosti.",
+              "Rodinka v databáze uchováva prepojenie s vaším účtom a rodinou, nastavenie viditeľnosti, technický stav pripojenia, šifrovaný obnovovací token a posledný výsledok načítania obsadenosti, nie históriu. Prístupový token používa server iba počas požiadavky. Údaje z posledného úspešného načítania prestane Rodinka používať najneskôr po 10 minútach, ak sa neobnovia. Pravidelné čistenie je naplánované každých 5 minút a odstraňuje neaktuálne bloky aj údaje nedokončeného prepojenia po uplynutí ich platnosti.",
+              "V časti Viac → Účet a rodina → Pracovný kalendár môžete kalendár Google odpojiť. Rodinka tým okamžite odstráni prepojenie, uložený token a bloky z prevádzkovej databázy a prestane kalendár čítať. Oprávnenie môžete odobrať aj v účte Google.",
+              "Údaje získané cez Google Calendar API používame iba na opísané funkcie dostupnosti. Nepoužívame ich na reklamu ani trénovanie AI a nepredávame ich. Ich používanie sa riadi zásadami Google API Services User Data Policy vrátane požiadaviek Limited Use."
+            ],
+            "items": [],
+            "links": [
+              {
+                "label": "Google API Services User Data Policy (vrátane požiadaviek Limited Use)",
+                "href": "https://developers.google.com/terms/api-services-user-data-policy"
+              },
+              {
+                "label": "Správa pripojení v účte Google",
+                "href": "https://myaccount.google.com/connections"
+              }
+            ]
+          },
+          {
+            "id": "microsoft-work-calendar-privacy",
+            "heading": "Pracovný kalendár Microsoft 365",
+            "paragraphs": [
+              "Dospelý s rolou rodiča alebo správcu v Rodinke Pro si môže voliteľne pripojiť predvolený Outlook kalendár pracovného alebo školského účtu. Organizácia môže vyžadovať súhlas správcu. Na čítanie používame oprávnenie Calendars.ReadBasic; oprávnenie offline_access umožňuje obnovovať dostupnosť bez ďalšieho prihlásenia. Adresu schránky používame len pri dopyte na dostupnosť vlastného predvoleného kalendára. Z odpovede Microsoftu používame len obsadenosť na 14 dní. Podrobnosti schôdzok neukladáme ani nezdieľame a do Outlooku nič nezapisujeme.",
+              "Pre viditeľnosť v rodine, sprievod, šifrovaný obnovovací token a lehoty uchovávania platia rovnaké pravidlá ako pri pracovnom kalendári Google vyššie. Outlook môžete odpojiť v časti Viac → Účet a rodina → Pracovný kalendár; tým sa pripojenie, token aj bloky odstránia z prevádzkovej databázy. Údaje z Outlooku nepoužívame na reklamu ani na trénovanie AI a nepredávame ich."
             ],
             "items": [],
             "links": []
@@ -822,10 +968,10 @@
               "PostHog — analytika, iba ak ju zapnete.",
               "Sentry — technické záznamy neočakávaných chýb, ak je prevádzková diagnostika zapnutá pri nasadení.",
               "LocationIQ — napovedanie adries pri hľadaní miesta a prevod súradníc načítaných na jednorazové zdieľanie polohy v Bezpečnom príchode na čitateľný popis miesta či adresy (reverse geocoding); súradnice sa odovzdávajú cez náš server.",
-              "Google — iba ak si zvolíte prihlásenie cez Google.",
+              "Google — prihlásenie cez Google alebo čítanie obsadenosti, ak si pripojíte pracovný kalendár Google.",
               "Mapy.com, OpenStreetMap, Apple Maps, Google Maps — otvárajú sa ako externý odkaz, keď si necháte zobraziť trasu.",
-              "Push služby prehliadačov a zariadení — doručenie oznámení; ich obsah je šifrovaný.",
-              "Mistral AI SAS (Francúzsko) — pripravovaná voliteľná funkcia Inteligentné pridávanie; kým nie je sprístupnená, žiadne údaje rodín sa mu neposielajú."
+              "Push služby prehliadačov a zariadení — doručenie oznámení.",
+              "Mistral AI SAS (Francúzsko) — príprava návrhov pre voliteľné Inteligentné pridávanie."
             ],
             "links": []
           },
@@ -888,7 +1034,7 @@
           {
             "heading": "Uloženie a zabezpečenie",
             "paragraphs": [
-              "Komunikácia prebieha cez HTTPS. Obsah push oznámení je šifrovaný.",
+              "Komunikácia prebieha cez HTTPS. Obsah oznámení Web Push je šifrovaný. Natívne oznámenia spracúvajú Apple (APNs) a Google (FCM); tieto služby majú k ich obsahu technický prístup.",
               "Na offline prevádzku si aplikácia ukladá kópiu kalendára, úloh a nákupného zoznamu priamo vo vašom zariadení. Prílohy dokumentov sa do zariadenia neukladajú.",
               "Pri odhlásení sa lokálna kópia aj uložené fotografie z tohto zariadenia odstránia."
             ],
@@ -916,7 +1062,7 @@
       "businessRegisterLabel": "Czech sole trader registered in the Trade Register; registering authority",
       "phoneLabel": "Telephone",
       "notVatRegistered": "The operator is not registered for VAT.",
-      "lastUpdated": "Last updated: 11 November 2026",
+      "lastUpdated": "Last updated: 7 December 2026",
       "terms": {
         "title": "Terms of use and content guidelines",
         "intro": "These terms describe how to use Rodinka, what does not belong in it and how the Rodinka Pro subscription works.",
@@ -1101,6 +1247,17 @@
             "links": []
           },
           {
+            "id": "mcp-ai-integrations-terms",
+            "heading": "Connections to external AI assistants",
+            "paragraphs": [
+              "Connecting an AI assistant (ChatGPT, Claude or Codex) is optional. An active adult family member with a parent or admin role must explicitly approve the connection for one selected family. You can revoke access at any time in Rodinka under More → Account and family → Connected apps. The AI provider’s terms also apply.",
+              "The current MCP pilot provides read-only access to basic family context, calendar events, tasks and the shopping list with permitted recent history. It has no tools to create, change, complete, purchase or delete records and does not allow access to another family. The assistant can receive only data returned by a tool it requested.",
+              "Connecting authorizes the chosen provider to read the data described above, including titles and display names of participants and assignees. Use the connection only when you have the right to share that data. Approving access in Rodinka does not grant that right by itself."
+            ],
+            "items": [],
+            "links": []
+          },
+          {
             "heading": "What does not belong in Rodinka",
             "paragraphs": [
               "Content you put into the app — messages, photos, documents and record titles — must not:"
@@ -1162,7 +1319,7 @@
               "Places: family places including addresses and coordinates.",
               "Safe arrival: which saved family place you confirmed arriving at, and when — or, only if you choose it, a one-time snapshot of your device’s precise location (latitude, longitude, an accuracy estimate and an optional readable place label); and, if you set one, the family place and time by which you mean to confirm your arrival.",
               "Meal plans and the shopping list.",
-              "Messages: message text, reactions and attachments within your family.",
+              "Messages: message text, reactions and attachments within your family, and private note text between the sender and the selected recipient.",
               "Notes about family members: text, an optional title and optional details (a name and a value) that an adult member writes about themselves or another family member, and whether the note is private or shared with the adults in the family.",
               "Notifications: your browser or device push endpoint and your reminder settings."
             ],
@@ -1247,14 +1404,76 @@
             "links": []
           },
           {
-            "id": "smart-quick-add",
-            "heading": "Smart Quick Add with AI (upcoming feature)",
+            "id": "cross-family-access-privacy",
+            "heading": "Invitations between families and protection of child accounts",
             "paragraphs": [
-              "We are preparing an optional feature, Smart Quick Add: from a short text an adult family member types or dictates, it suggests shopping list items and tasks. The feature is not publicly available yet, and Rodinka does not process any family data for it so far. We will update this section before we make the feature available.",
-              "Once available, the text you enter into the feature is sent through our server to Mistral AI SAS (France), which prepares a suggestion from it. The text may contain names of family members, including children, and anything else you write in it. We do not send your family member list or profiles to Mistral AI; names in a suggestion are matched to members only by our server. Before the first use, the app will ask for your explicit permission.",
+              "If your account was created as a child account in a family, you can ask that family (the \"original family\"), once you are 18, to confirm that you are an adult. You can then receive event invitations from other families.",
+              "What we process: your account's invitation status; your request (its status and the dates it was made, decided, withdrawn or expired); which adult of the original family decided; the version of the confirmation they saw; a record of these steps.",
+              "We calculate age from the date of birth in the profile your family keeps. We do not ask for or store documents. The adult gives no reason for declining.",
+              "Why and on what basis. To provide the feature performance of the contract under Article 6(1)(b) GDPR, and to protect child accounts from misuse and show who allowed access and when (legitimate interest). The family's approval is not consent to the processing of personal data.",
+              "Who sees it: you; the adults of your original family, only for their own family's requests; the operator of Rodinka, for support and safety; processors: database hosting and, for notifications, Apple and Google.",
+              "Notifications contain a generic sentence without names or the outcome, and pseudonymous identifiers used to open the request. Other families never see your request.",
+              "How long: a pending request expires after 30 days; a valid approval is kept while it applies; closed requests are kept for 400 days after they end; the decision record for 3 years; technical notification records for 30 days.",
+              "In exceptional cases we may suspend a period, in a limited way, for a security incident, a dispute or to handle your request, always with a reason and a review date.",
+              "Deletion and your rights. Deleting your account removes the data about your request. Only for an open serious safety incident or an anticipated legal claim may we retain a minimum pseudonymised record, for no longer than three years after the incident closes. You have the right to access, rectification, erasure, restriction, to object to processing based on legitimate interest, and to complain to a supervisory authority."
+            ],
+            "items": [],
+            "links": []
+          },
+          {
+            "id": "mcp-ai-integrations-privacy",
+            "heading": "Connections to external AI assistants",
+            "paragraphs": [
+              "If the MCP integration is available, an adult family member with an active parent or admin role may explicitly connect one AI assistant (ChatGPT, Claude or Codex) to one selected family. The connection can be revoked at any time in Rodinka under More → Account and family → Connected apps.",
+              "The assistant can receive the selected family’s name, the adult caller’s display name and role, time zone, titles and dates of shared events and tasks, shopping item names, quantities and status, and display names of participants or assignees, including children. Responses exclude private events and tasks, notes, descriptions, places, addresses and health records.",
+              "Record titles and prompts are free text. Keep health and other sensitive information out of them, along with any data you do not have permission to share. Disconnecting stops further access. The provider handles data it has already received.",
+              "Rodinka keeps OAuth grant records, session bindings and rate-limit counters to manage and revoke connections and protect the service from misuse. Disconnecting removes the relevant grant and OAuth sessions; a permission change marks a grant as revoked. Rodinka runs an hourly cleanup that deletes rate-limit windows older than 24 hours. Additional technical records may be generated through database, hosting and diagnostics services; their scope and retention depend on those services’ configurations. Rodinka does not claim that no technical logging occurs.",
+              "Data sent through ChatGPT or Codex is processed by OpenAI; data sent through Claude is processed by Anthropic, under the terms, privacy notices and settings for the relevant product or account. The AI provider’s handling of data, including any retention or use for model training, is separate from Rodinka’s retention and is not guaranteed by Rodinka."
+            ],
+            "items": [],
+            "links": []
+          },
+          {
+            "id": "smart-quick-add",
+            "heading": "Smart Quick Add with AI",
+            "paragraphs": [
+              "Smart Quick Add is optional for adult members of families with Rodinka Pro. It makes suggestions from short text you type or dictate. Before your first use, we ask for your explicit permission to send that text. You can withdraw permission at any time in Settings → Privacy and data.",
+              "With your permission, the text you enter into the feature is sent through our server to Mistral AI SAS (France), which prepares a suggestion from it. The text may contain names of family members, including children, and anything else you write in it. We do not send your family member list or profiles to Mistral AI; names in a suggestion are matched to members only by our server.",
               "The AI only suggests: nothing is written to the calendar, tasks or shopping list until you confirm the suggestion yourself. Child accounts cannot use the feature.",
               "Rodinka does not store the text you enter or the suggestion in its usage database. It keeps only technical usage records linked to your account and family (for example the time, number of suggested items, outcome and consumption) to enforce limits and costs; after 13 months they are replaced by anonymous monthly totals only.",
-              "The purpose is to make adding items and tasks easier; the legal basis is performance of the contract for using Rodinka, for a feature you start yourself. Mistral AI will process the text as our processor under a data processing agreement, with hosting in the EU, and before launch we will switch off the use of this data for model training. Under its terms the provider may keep inputs and outputs for a limited time, for example to protect against abuse, and parts of its infrastructure (for example a content delivery network and security services) may operate outside the EEA under contractual safeguards such as standard contractual clauses. We will verify and describe the exact retention terms before launch. The rights described in Your rights and contact apply."
+              "The purpose is to make adding items and tasks easier; the legal basis is performance of the contract for using Rodinka, for a feature you start yourself. Mistral AI processes the text as our processor under a data processing agreement. We use Mistral AI’s European API endpoint to process requests. Some supporting services may process data outside the EEA; the safeguards described in our section on international processing apply. You can request more information about retention by the processor and applicable safeguards using our listed contact details. The rights in Your rights and contact apply."
+            ],
+            "items": [],
+            "links": []
+          },
+          {
+            "id": "google-work-calendar-privacy",
+            "heading": "Google work calendar",
+            "paragraphs": [
+              "If you have Rodinka Pro and an active parent or administrator role, you can optionally connect your primary Google Calendar after granting permission in Google. This connection is separate from signing in to Rodinka. The calendar.freebusy permission lets Rodinka read availability only. Rodinka retrieves busy start and end times from your primary calendar in a 14-day planning window. It does not request event titles, descriptions, locations, attendees or links, and does not write to Google Calendar.",
+              "Busy times help authorized adults in the same family check who can accompany someone to an activity. This still applies if you choose Only me in family calendar settings: that choice controls who can see your time blocks in the family calendar, not availability checks when arranging accompaniment. In the family calendar your time blocks are visible only to you by default. Other authorized adults in the same family can see them there only if you choose All adults. A shared block contains only your display name and the busy time.",
+              "Rodinka stores the connection to your account and family, visibility settings, technical connection status, an encrypted refresh token and the latest busy-time snapshot in its database, not a history. The server uses the access token only for the duration of a request. Rodinka stops using the last successfully retrieved data after no more than 10 minutes unless refreshed. Scheduled cleanup runs every 5 minutes to remove stale blocks and expired data from unfinished connection attempts.",
+              "You can disconnect Google Calendar in More → Account and family → Work calendar. Rodinka immediately removes its connection, stored token and busy blocks from the live database and stops reading the calendar. You can also revoke access in your Google Account.",
+              "We use information received from the Google Calendar API only for the availability features described here. We do not sell it or use it for advertising or AI training. Our use of this information follows the Google API Services User Data Policy, including its Limited Use requirements."
+            ],
+            "items": [],
+            "links": [
+              {
+                "label": "Google API Services User Data Policy (including Limited Use)",
+                "href": "https://developers.google.com/terms/api-services-user-data-policy"
+              },
+              {
+                "label": "Manage connections in your Google Account",
+                "href": "https://myaccount.google.com/connections"
+              }
+            ]
+          },
+          {
+            "id": "microsoft-work-calendar-privacy",
+            "heading": "Microsoft 365 work calendar",
+            "paragraphs": [
+              "An adult parent or administrator in Rodinka Pro can optionally connect the default Outlook calendar of a work or school account. The organization may require administrator approval. We use Calendars.ReadBasic for read access and offline_access to refresh availability without another sign-in. We use the mailbox address only to look up availability for the account’s own default calendar. We use only 14 days of free/busy information from Microsoft's response. We do not store or share meeting details or write anything to Outlook.",
+              "The same rules for visibility within the family, escort planning, the encrypted refresh token and retention described above for Google work calendars apply. You can disconnect Outlook in More → Account and family → Work calendar. This removes the connection, token and blocks from the operational database. We do not use Outlook data for advertising or AI training, or sell it."
             ],
             "items": [],
             "links": []
@@ -1272,10 +1491,10 @@
               "PostHog — analytics, only if you enable it.",
               "Sentry — technical records of unexpected errors when operational diagnostics are enabled for the deployment.",
               "LocationIQ — address suggestions when searching for a place, and turning the coordinates read for a one-time Safe arrival location share into a readable place or address label (reverse geocoding); the coordinates are passed through our server.",
-              "Google — only if you choose Google sign-in.",
+              "Google — Google sign-in or availability lookup if you connect a Google work calendar.",
               "Mapy.com, OpenStreetMap, Apple Maps, Google Maps — opened as an external link when you ask for directions.",
-              "Browser and device push services — notification delivery; the payload is encrypted.",
-              "Mistral AI SAS (France) — the upcoming optional Smart Quick Add feature; no family data is sent to it until the feature is available."
+              "Browser and device push services — notification delivery.",
+              "Mistral AI SAS (France) — provides suggestions for optional Smart Quick Add."
             ],
             "links": []
           },
@@ -1338,7 +1557,7 @@
           {
             "heading": "Storage and security",
             "paragraphs": [
-              "All communication uses HTTPS. Push notification payloads are encrypted.",
+              "All communication uses HTTPS. Web Push notification payloads are encrypted. Native notifications are processed by Apple (APNs) and Google (FCM), which can technically access their contents.",
               "For offline use the app keeps a copy of your calendar, tasks and shopping list on your device. Document attachments are never stored on the device.",
               "Signing out removes the local copy and any cached photos from that device."
             ],
@@ -1366,7 +1585,7 @@
       "businessRegisterLabel": "Einzelunternehmer, eingetragen im Gewerberegister; Registerbehörde",
       "phoneLabel": "Telefon",
       "notVatRegistered": "Der Anbieter ist nicht umsatzsteuerpflichtig.",
-      "lastUpdated": "Zuletzt aktualisiert: 11. November 2026",
+      "lastUpdated": "Zuletzt aktualisiert: 7. Dezember 2026",
       "terms": {
         "title": "Nutzungsbedingungen und Inhaltsregeln",
         "intro": "Diese Bedingungen erklären die Nutzung von Rodinka, welche Inhalte nicht hineingehören und wie das Rodinka-Pro-Abonnement funktioniert.",
@@ -1551,6 +1770,17 @@
             "links": []
           },
           {
+            "id": "mcp-ai-integrations-terms",
+            "heading": "Verbindungen zu externen KI-Assistenten",
+            "paragraphs": [
+              "Die Verbindung mit einem KI-Assistenten (ChatGPT, Claude oder Codex) ist freiwillig. Ein aktives erwachsenes Familienmitglied mit Eltern- oder Adminrolle muss die Verbindung ausdrücklich für eine ausgewählte Familie freigeben. Du kannst den Zugriff jederzeit in Rodinka unter Mehr → Konto und Familie → Verbundene Apps widerrufen. Zusätzlich gelten die Bedingungen des jeweiligen KI-Anbieters.",
+              "Der aktuelle MCP-Pilot ermöglicht ausschließlich das Lesen des grundlegenden Familienkontexts, von Kalenderereignissen, Aufgaben und der Einkaufsliste mit zulässiger aktueller Historie. Er enthält keine Tools zum Erstellen, Ändern, Abschließen, Kaufen oder Löschen von Einträgen und erlaubt keinen Zugriff auf eine andere Familie. Der Assistent kann nur Daten erhalten, die ein von ihm angefordertes Tool zurückgibt.",
+              "Mit der Verbindung erlaubst du dem gewählten Anbieter, die oben beschriebenen Daten einschließlich Titeln und Anzeigenamen von Teilnehmenden und zugewiesenen Personen zu lesen. Nutze die Verbindung nur, wenn du diese Daten teilen darfst. Die Freigabe in Rodinka allein gibt dir dieses Recht nicht."
+            ],
+            "items": [],
+            "links": []
+          },
+          {
             "heading": "Was nicht in Rodinka gehört",
             "paragraphs": [
               "Inhalte, die du in die App einfügst – Nachrichten, Fotos, Dokumente und Eintragstitel – dürfen nicht:"
@@ -1612,7 +1842,7 @@
               "Orte: Familienorte einschließlich Adressen und Koordinaten.",
               "Sichere Ankunft: An welchem gespeicherten Familienort du deine Ankunft bestätigt hast und wann – oder, nur wenn du es ausdrücklich auswählst, eine einmalige Momentaufnahme deines genauen Gerätestandorts (Breiten- und Längengrad, geschätzte Genauigkeit und optional eine lesbare Ortsangabe); außerdem gegebenenfalls den Familienort und die Uhrzeit, bis zu der du deine Ankunft bestätigen möchtest.",
               "Essenspläne und Einkaufsliste.",
-              "Nachrichten: Nachrichtentext, Reaktionen und Anhänge innerhalb deiner Familie.",
+              "Nachrichten: Nachrichtentext, Reaktionen und Anhänge innerhalb deiner Familie sowie der Text privater Kurzmitteilungen zwischen Absender und ausgewähltem Empfänger.",
               "Notizen über Familienmitglieder: Text, optionaler Titel und optionale Details (Name und Wert), die ein erwachsenes Familienmitglied über sich selbst oder ein anderes Mitglied schreibt, sowie die Information, ob die Notiz privat oder mit den Erwachsenen der Familie geteilt ist.",
               "Benachrichtigungen: Push-Adresse deines Browsers oder Geräts und deine Erinnerungseinstellungen."
             ],
@@ -1697,14 +1927,76 @@
             "links": []
           },
           {
-            "id": "smart-quick-add",
-            "heading": "Intelligentes Hinzufügen mit KI (geplante Funktion)",
+            "id": "cross-family-access-privacy",
+            "heading": "Einladungen zwischen Familien und Schutz von Kinderkonten",
             "paragraphs": [
-              "Wir bereiten eine optionale Funktion vor, Intelligentes Hinzufügen: Aus einem kurzen Text, den ein erwachsenes Familienmitglied eingibt oder diktiert, schlägt sie Einträge für die Einkaufsliste und Aufgaben vor. Die Funktion ist noch nicht öffentlich verfügbar, und Rodinka verarbeitet dafür bisher keine Familiendaten. Bevor wir die Funktion bereitstellen, aktualisieren wir diesen Abschnitt.",
-              "Nach der Bereitstellung wird der Text, den du in die Funktion eingibst, über unseren Server an Mistral AI SAS (Frankreich) gesendet, das daraus einen Vorschlag erstellt. Der Text kann Namen von Familienmitgliedern enthalten, auch von Kindern, sowie alles Weitere, was du hineinschreibst. Die Mitgliederliste und Profile deiner Familie senden wir nicht an Mistral AI; Namen im Vorschlag ordnet erst unser Server den Mitgliedern zu. Vor der ersten Nutzung bittet dich die App um deine ausdrückliche Erlaubnis.",
+              "Wenn dein Konto als Kinderkonto in einer Familie erstellt wurde, kannst du diese Familie („ursprüngliche Familie“) nach deinem 18. Geburtstag bitten zu bestätigen, dass du volljährig bist. Danach kannst du Einladungen zu Veranstaltungen anderer Familien erhalten.",
+              "Welche Daten wir verarbeiten: den Einladungsstatus deines Kontos; deine Anfrage (Status sowie Datum der Anfrage, Entscheidung, Rücknahme oder des Ablaufs); welcher Erwachsene der ursprünglichen Familie entschieden hat; die Version der Bestätigung, die er gesehen hat; ein Protokoll dieser Schritte.",
+              "Das Alter berechnen wir aus dem Geburtsdatum im Profil, das deine Familie führt. Wir verlangen und speichern keine Dokumente. Für eine Ablehnung gibt der Erwachsene keinen Grund an.",
+              "Warum und auf welcher Grundlage. Um die Funktion bereitzustellen Vertragserfüllung nach Art. 6 Abs. 1 Buchst. b DSGVO, und um Kinderkonten vor Missbrauch zu schützen und nachzuweisen, wer wann den Zugang erlaubt hat (berechtigtes Interesse). Die Bestätigung der Familie ist keine Einwilligung in die Verarbeitung personenbezogener Daten.",
+              "Wer die Daten sieht: du; die Erwachsenen deiner ursprünglichen Familie, nur bei Anfragen ihrer Familie; der Betreiber von Rodinka für Support und Sicherheit; Auftragsverarbeiter: Datenbank-Hosting und für Benachrichtigungen Apple und Google.",
+              "Benachrichtigungen enthalten einen allgemeinen Satz ohne Namen oder Ergebnis sowie pseudonyme Kennungen zum Öffnen der Anfrage. Andere Familien sehen deine Anfrage nie.",
+              "Wie lange: eine offene Anfrage läuft nach 30 Tagen ab; eine gültige Bestätigung bewahren wir auf, solange sie gilt; abgeschlossene Anfragen 400 Tage nach ihrem Ende; das Entscheidungsprotokoll 3 Jahre; technische Benachrichtigungsdaten 30 Tage.",
+              "Ausnahmsweise können wir eine Frist begrenzt aussetzen, etwa wegen eines Sicherheitsvorfalls, eines Rechtsstreits oder zur Bearbeitung deines Antrags, immer mit Begründung und Prüfdatum.",
+              "Löschung und deine Rechte. Wenn du dein Konto löschst, entfernen wir die Daten zu deiner Anfrage. Nur bei einem offenen schwerwiegenden Sicherheitsvorfall oder einem drohenden Rechtsanspruch können wir einen minimalen pseudonymisierten Datensatz behalten, höchstens drei Jahre nach Abschluss des Vorfalls. Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch gegen eine Verarbeitung aufgrund berechtigten Interesses und Beschwerde bei einer Aufsichtsbehörde."
+            ],
+            "items": [],
+            "links": []
+          },
+          {
+            "id": "mcp-ai-integrations-privacy",
+            "heading": "Verbindungen zu externen KI-Assistenten",
+            "paragraphs": [
+              "Wenn die MCP-Integration verfügbar ist, kann ein erwachsenes Familienmitglied mit aktiver Eltern- oder Adminrolle einen KI-Assistenten (ChatGPT, Claude oder Codex) ausdrücklich mit einer ausgewählten Familie verbinden. Du kannst die Verbindung jederzeit in Rodinka unter Mehr → Konto und Familie → Verbundene Apps widerrufen.",
+              "Der Assistent kann den Namen der ausgewählten Familie, Anzeigenamen und Rolle des erwachsenen Nutzers, die Zeitzone, Titel und Termine geteilter Ereignisse und Aufgaben, Namen, Mengen und Status von Einkaufsartikeln und Anzeigenamen von Teilnehmenden oder zugewiesenen Personen erhalten, auch von Kindern. Antworten enthalten keine privaten Ereignisse oder Aufgaben, Notizen, Beschreibungen, Orte, Adressen oder Gesundheitsakten.",
+              "Eintragstitel und Anfragen sind Freitext. Gib dort keine Gesundheitsdaten, sonstigen sensiblen Daten oder Daten ein, die du nicht teilen darfst. Das Trennen beendet den weiteren Zugriff. Bereits übermittelte Daten verwaltet der Anbieter.",
+              "Rodinka speichert OAuth-Freigaben, Sitzungszuordnungen und Ratenlimit-Zähler, um Verbindungen zu verwalten und zu widerrufen sowie den Dienst vor Missbrauch zu schützen. Beim Trennen werden die entsprechende Freigabe und OAuth-Sitzungen entfernt; bei einer Änderung der Berechtigung wird die Freigabe als widerrufen markiert. Rodinka löscht bei einer stündlichen Bereinigung Ratenlimit-Fenster, die älter als 24 Stunden sind. Weitere technische Aufzeichnungen können beim Betrieb von Datenbank, Hosting und Diagnose entstehen; ihr Umfang und ihre Speicherdauer hängen von der jeweiligen Konfiguration ab. Rodinka behauptet nicht, dass keine technische Protokollierung stattfindet.",
+              "Über ChatGPT oder Codex übermittelte Daten verarbeitet OpenAI; über Claude übermittelte Daten verarbeitet Anthropic. Es gelten die Bedingungen, Datenschutzhinweise und Einstellungen des jeweiligen Produkts oder Kontos. Die Verarbeitung durch den KI-Anbieter, einschließlich einer möglichen Speicherung oder Verwendung zum Modelltraining, ist von Rodinkas Speicherung getrennt und wird von Rodinka nicht garantiert."
+            ],
+            "items": [],
+            "links": []
+          },
+          {
+            "id": "smart-quick-add",
+            "heading": "Intelligentes Hinzufügen mit KI",
+            "paragraphs": [
+              "Intelligentes Hinzufügen ist freiwillig und für erwachsene Mitglieder von Familien mit Rodinka Pro verfügbar. Die Funktion erstellt Vorschläge aus kurzen Texten, die du eingibst oder diktierst. Vor der ersten Nutzung bitten wir dich ausdrücklich um Erlaubnis, diesen Text zu übermitteln. Du kannst die Erlaubnis jederzeit unter Einstellungen → Datenschutz und Daten widerrufen.",
+              "Mit deiner Erlaubnis wird der Text, den du in die Funktion eingibst, über unseren Server an Mistral AI SAS (Frankreich) gesendet, das daraus einen Vorschlag erstellt. Der Text kann Namen von Familienmitgliedern enthalten, auch von Kindern, sowie alles Weitere, was du hineinschreibst. Die Mitgliederliste und Profile deiner Familie senden wir nicht an Mistral AI; Namen im Vorschlag ordnet erst unser Server den Mitgliedern zu.",
               "Die KI macht nur Vorschläge: In Kalender, Aufgaben oder Einkaufsliste wird nichts eingetragen, bevor du den Vorschlag selbst bestätigst. Kinderkonten können die Funktion nicht nutzen.",
               "Rodinka speichert den eingegebenen Text und den Vorschlag nicht in ihrer Nutzungsdatenbank. Gespeichert werden nur technische, mit deinem Konto und deiner Familie verknüpfte Nutzungsdatensätze (zum Beispiel Zeitpunkt, Anzahl vorgeschlagener Einträge, Ergebnis und Verbrauch), um Limits und Kosten zu überwachen; nach 13 Monaten werden sie durch anonyme Monatssummen ersetzt.",
-              "Zweck ist ein einfacheres Erfassen von Einträgen und Aufgaben; Rechtsgrundlage ist die Erfüllung des Vertrags über die Nutzung von Rodinka bei einer Funktion, die du selbst startest. Mistral AI wird den Text als unser Auftragsverarbeiter auf Grundlage eines Auftragsverarbeitungsvertrags mit Hosting in der EU verarbeiten, und vor dem Start schalten wir dort die Nutzung dieser Daten zum Modelltraining ab. Nach seinen Bedingungen kann der Anbieter Ein- und Ausgaben für begrenzte Zeit speichern, etwa zum Schutz vor Missbrauch, und Teile seiner Infrastruktur (etwa ein Content-Delivery-Netzwerk und Sicherheitsdienste) können auf Grundlage vertraglicher Garantien wie Standardvertragsklauseln auch außerhalb des EWR tätig sein. Die genauen Speicherbedingungen prüfen und beschreiben wir vor dem Start. Es gelten die im Abschnitt Deine Rechte und Kontakt beschriebenen Rechte."
+              "Zweck ist ein einfacheres Erfassen von Einträgen und Aufgaben; Rechtsgrundlage ist die Erfüllung des Vertrags über die Nutzung von Rodinka bei einer Funktion, die du selbst startest. Mistral AI verarbeitet den Text als unser Auftragsverarbeiter auf Grundlage eines Auftragsverarbeitungsvertrags. Für die Verarbeitung von Anfragen verwenden wir die europäische API-Schnittstelle von Mistral AI. Einige unterstützende Dienste können Daten außerhalb des EWR verarbeiten; es gelten die Garantien im Abschnitt zur internationalen Verarbeitung. Weitere Informationen zur Speicherdauer beim Auftragsverarbeiter und zu den Garantien kannst du über die angegebenen Kontaktdaten anfordern. Es gelten die Rechte im Abschnitt Deine Rechte und Kontakt."
+            ],
+            "items": [],
+            "links": []
+          },
+          {
+            "id": "google-work-calendar-privacy",
+            "heading": "Arbeitskalender von Google",
+            "paragraphs": [
+              "Mit Rodinka Pro und einer aktiven Eltern- oder Adminrolle kannst du nach Freigabe bei Google optional deinen Hauptkalender von Google verbinden. Diese Verbindung ist von der Anmeldung bei Rodinka getrennt. Mit der Berechtigung calendar.freebusy kann Rodinka nur die Verfügbarkeit lesen. Rodinka ruft Beginn und Ende belegter Zeiten aus deinem Hauptkalender für einen Planungszeitraum von 14 Tagen ab. Rodinka fragt keine Titel, Beschreibungen, Orte, Teilnehmenden oder Links zu Terminen ab und schreibt nichts in Google Kalender.",
+              "Belegte Zeiten helfen berechtigten Erwachsenen derselben Familie zu prüfen, wer jemanden zu einer Aktivität begleiten kann. Das gilt auch bei der Einstellung Nur ich: Sie regelt, wer deine Zeitblöcke im Familienkalender sehen kann, nicht die Verfügbarkeitsprüfung bei der Planung der Begleitung. Im Familienkalender siehst standardmäßig nur du deine Zeitblöcke. Andere berechtigte Erwachsene derselben Familie können sie dort nur sehen, wenn du Alle Erwachsenen auswählst. Ein geteilter Block enthält nur deinen Anzeigenamen und den belegten Zeitraum.",
+              "Rodinka speichert in ihrer Datenbank die Verbindung zu deinem Konto und deiner Familie, die Sichtbarkeitseinstellung, den technischen Verbindungsstatus, ein verschlüsseltes Aktualisierungstoken und den letzten Stand belegter Zeiten, keinen Verlauf. Der Server verwendet das Zugriffstoken nur für die Dauer einer Anfrage. Rodinka verwendet die zuletzt erfolgreich abgerufenen Daten höchstens 10 Minuten lang, sofern sie nicht aktualisiert werden. Eine alle 5 Minuten geplante Bereinigung entfernt veraltete Zeitblöcke und abgelaufene Daten aus nicht abgeschlossenen Verbindungsversuchen.",
+              "Unter Mehr → Konto und Familie → Arbeitskalender kannst du Google Kalender trennen. Rodinka entfernt die Verbindung, das gespeicherte Token und die Zeitblöcke sofort aus der produktiven Datenbank und liest den Kalender nicht mehr. Du kannst den Zugriff auch in deinem Google-Konto widerrufen.",
+              "Informationen aus der Google Calendar API verwenden wir nur für die hier beschriebenen Verfügbarkeitsfunktionen. Wir verkaufen diese Informationen nicht und verwenden sie weder für Werbung noch zum KI-Training. Ihre Verwendung richtet sich nach der Google API Services User Data Policy einschließlich der Limited Use-Anforderungen."
+            ],
+            "items": [],
+            "links": [
+              {
+                "label": "Google API Services User Data Policy (einschließlich Limited Use)",
+                "href": "https://developers.google.com/terms/api-services-user-data-policy"
+              },
+              {
+                "label": "Verbindungen im Google-Konto verwalten",
+                "href": "https://myaccount.google.com/connections"
+              }
+            ]
+          },
+          {
+            "id": "microsoft-work-calendar-privacy",
+            "heading": "Microsoft 365-Arbeitskalender",
+            "paragraphs": [
+              "Erwachsene mit Eltern- oder Adminrolle in Rodinka Pro können den Standardkalender ihres Microsoft-Geschäfts-, Schul- oder Unikontos in Outlook verbinden. Die Organisation kann eine Administratorgenehmigung verlangen. Wir verwenden Calendars.ReadBasic für den Lesezugriff und offline_access zur Aktualisierung der Verfügbarkeit ohne erneute Anmeldung. Die Postfachadresse nutzen wir nur, um die Verfügbarkeit für den eigenen Standardkalender abzufragen. Aus der Microsoft-Antwort verwenden wir nur Frei/Gebucht-Informationen für 14 Tage. Wir speichern oder teilen keine Besprechungsdetails und schreiben nichts in den Outlook-Kalender.",
+              "Für die Sichtbarkeit in der Familie, die Begleitplanung, das verschlüsselte Aktualisierungstoken und die Aufbewahrungsfristen gelten dieselben Regeln wie oben beim Google-Arbeitskalender. Outlook lässt sich unter Mehr → Konto und Familie → Arbeitskalender trennen. Dabei werden Verbindung, Token und Zeitblöcke aus der Betriebsdatenbank entfernt. Outlook-Daten werden weder für Werbung noch zum KI-Training verwendet oder verkauft."
             ],
             "items": [],
             "links": []
@@ -1722,10 +2014,10 @@
               "PostHog – Analytik, nur wenn du sie aktivierst.",
               "Sentry – technische Datensätze unerwarteter Fehler, wenn die Betriebsdiagnostik für die Bereitstellung aktiviert ist.",
               "LocationIQ – Adressvorschläge bei der Ortssuche und Umwandlung der für eine einmalige Standortfreigabe zur sicheren Ankunft ausgelesenen Koordinaten in einen lesbaren Orts- oder Adressnamen (Reverse Geocoding); die Koordinaten werden über unseren Server übermittelt.",
-              "Google – nur wenn du die Google-Anmeldung auswählst.",
+              "Google – Google-Anmeldung oder Verfügbarkeitsabfrage, wenn du deinen Arbeitskalender von Google verbindest.",
               "Mapy.com, OpenStreetMap, Apple Karten und Google Maps – werden als externer Link geöffnet, wenn du eine Wegbeschreibung anforderst.",
-              "Browser- und Geräte-Pushdienste – Zustellung von Benachrichtigungen; die Nutzlast ist verschlüsselt.",
-              "Mistral AI SAS (Frankreich) – geplante optionale Funktion Intelligentes Hinzufügen; solange sie nicht bereitgestellt ist, werden keine Familiendaten übermittelt."
+              "Browser- und Geräte-Pushdienste – Zustellung von Benachrichtigungen.",
+              "Mistral AI SAS (Frankreich) – erstellt Vorschläge für das freiwillige Intelligente Hinzufügen."
             ],
             "links": []
           },
@@ -1788,7 +2080,7 @@
           {
             "heading": "Speicherung und Sicherheit",
             "paragraphs": [
-              "Die gesamte Kommunikation erfolgt über HTTPS. Nutzlasten von Push-Benachrichtigungen sind verschlüsselt.",
+              "Die gesamte Kommunikation erfolgt über HTTPS. Die Inhalte von Web-Push-Benachrichtigungen sind verschlüsselt. Native Benachrichtigungen werden von Apple (APNs) und Google (FCM) verarbeitet; diese Dienste können technisch auf deren Inhalte zugreifen.",
               "Für die Offline-Nutzung speichert die App eine Kopie deines Kalenders, deiner Aufgaben und deiner Einkaufsliste auf dem Gerät. Dokumentanhänge werden niemals auf dem Gerät gespeichert.",
               "Beim Abmelden werden die lokale Kopie und zwischengespeicherte Fotos von diesem Gerät entfernt."
             ],
@@ -1816,7 +2108,7 @@
       "businessRegisterLabel": "Jednoosobowa działalność gospodarcza wpisana do rejestru działalności; organ prowadzący rejestr",
       "phoneLabel": "Telefon",
       "notVatRegistered": "Usługodawca nie jest płatnikiem VAT.",
-      "lastUpdated": "Ostatnia aktualizacja: 11 listopada 2026 r.",
+      "lastUpdated": "Ostatnia aktualizacja: 7 grudnia 2026 r.",
       "terms": {
         "title": "Warunki korzystania i zasady dotyczące treści",
         "intro": "Warunki opisują korzystanie z Rodinki, treści, których nie należy w niej umieszczać, oraz działanie subskrypcji Rodinka Pro.",
@@ -2001,6 +2293,17 @@
             "links": []
           },
           {
+            "id": "mcp-ai-integrations-terms",
+            "heading": "Połączenia z zewnętrznymi asystentami AI",
+            "paragraphs": [
+              "Połączenie z asystentem AI (ChatGPT, Claude lub Codex) jest dobrowolne. Aktywny dorosły członek rodziny z rolą rodzica lub administratora musi wyraźnie zatwierdzić połączenie dla jednej wybranej rodziny. Dostęp można w każdej chwili odwołać w Rodince w sekcji Więcej → Konto i rodzina → Połączone aplikacje. Obowiązują także warunki wybranego dostawcy AI.",
+              "Obecny pilotaż MCP umożliwia wyłącznie odczyt podstawowego kontekstu rodziny, wydarzeń z kalendarza, zadań i listy zakupów z dozwoloną niedawną historią. Nie zawiera narzędzi do tworzenia, zmieniania, kończenia, kupowania ani usuwania wpisów i nie umożliwia dostępu do innej rodziny. Asystent otrzymuje wyłącznie dane zwrócone przez żądane narzędzie.",
+              "Połączenie pozwala wybranemu dostawcy odczytywać opisane wyżej dane, w tym tytuły i nazwy wyświetlane uczestników i przypisanych osób. Korzystaj z połączenia tylko wtedy, gdy masz prawo udostępniać te dane. Zatwierdzenie dostępu w Rodince samo w sobie nie nadaje tego prawa."
+            ],
+            "items": [],
+            "links": []
+          },
+          {
             "heading": "Czego nie należy umieszczać w Rodince",
             "paragraphs": [
               "Treści dodawane do aplikacji — wiadomości, zdjęcia, dokumenty i tytuły wpisów — nie mogą:"
@@ -2062,7 +2365,7 @@
               "Miejsca: miejsca rodzinne, w tym adresy i współrzędne.",
               "Bezpieczne dotarcie: informacja, w którym zapisanym miejscu rodzinnym potwierdzono dotarcie i kiedy — albo, tylko jeśli wybierzesz tę opcję, jednorazowy odczyt dokładnej lokalizacji urządzenia (szerokość i długość geograficzna, szacowana dokładność oraz opcjonalna czytelna nazwa miejsca); a także, jeśli ją ustawisz, miejsce rodzinne i godzinę, do której chcesz potwierdzić dotarcie.",
               "Plany posiłków i lista zakupów.",
-              "Wiadomości: treść wiadomości, reakcje i załączniki w rodzinie.",
+              "Wiadomości: treść wiadomości, reakcje i załączniki w rodzinie oraz treść prywatnych wiadomości między nadawcą a wybranym odbiorcą.",
               "Notatki o członkach rodziny: treść, opcjonalny tytuł i opcjonalne szczegóły (nazwa i wartość), które dorosły członek zapisuje o sobie lub innej osobie z rodziny, oraz informacja, czy notatka jest prywatna, czy udostępniona dorosłym członkom rodziny.",
               "Powiadomienia: adres push przeglądarki lub urządzenia oraz ustawienia przypomnień."
             ],
@@ -2147,14 +2450,76 @@
             "links": []
           },
           {
-            "id": "smart-quick-add",
-            "heading": "Inteligentne dodawanie z AI (planowana funkcja)",
+            "id": "cross-family-access-privacy",
+            "heading": "Zaproszenia między rodzinami i ochrona kont dzieci",
             "paragraphs": [
-              "Przygotowujemy opcjonalną funkcję Inteligentne dodawanie: na podstawie krótkiego tekstu, który dorosły członek rodziny wpisze lub podyktuje, proponuje pozycje listy zakupów i zadania. Funkcja nie jest jeszcze publicznie dostępna, a Rodinka nie przetwarza w jej ramach żadnych danych rodzin. Zanim udostępnimy funkcję, zaktualizujemy tę sekcję.",
-              "Po udostępnieniu tekst wpisany przez Ciebie w funkcji zostanie wysłany przez nasz serwer do Mistral AI SAS (Francja), który przygotuje na jego podstawie propozycję. Tekst może zawierać imiona członków rodziny, także dzieci, oraz wszystko inne, co w nim napiszesz. Nie wysyłamy do Mistral AI listy członków rodziny ani ich profili; imiona w propozycji przypisuje do członków dopiero nasz serwer. Przed pierwszym użyciem aplikacja poprosi Cię o wyraźne pozwolenie.",
+              "Jeśli Twoje konto zostało utworzone jako konto dziecka w rodzinie, po ukończeniu 18 lat możesz poprosić tę rodzinę („rodzinę pierwotną”) o potwierdzenie Twojej pełnoletności. Potem możesz otrzymywać zaproszenia na wydarzenia od innych rodzin.",
+              "Jakie dane przetwarzamy: status Twojego konta dla zaproszeń; Twoją prośbę (status oraz daty złożenia, decyzji, wycofania lub wygaśnięcia); który dorosły z rodziny pierwotnej podjął decyzję; wersję potwierdzenia, którą widział; zapis tych kroków.",
+              "Wiek obliczamy na podstawie daty urodzenia w profilu prowadzonym przez Twoją rodzinę. Nie wymagamy ani nie przechowujemy dokumentów. Dorosły nie podaje powodu odmowy.",
+              "Dlaczego i na jakiej podstawie. Aby udostępnić funkcję wykonanie umowy na podstawie art. 6 ust. 1 lit. b RODO, chronić konta dzieci przed nadużyciami i wykazać, kto i kiedy zezwolił na dostęp (prawnie uzasadniony interes). Zatwierdzenie przez rodzinę nie jest zgodą na przetwarzanie danych osobowych.",
+              "Kto widzi dane: Ty; dorośli z Twojej rodziny pierwotnej, tylko przy prośbach własnej rodziny; operator Rodinki w celu wsparcia i bezpieczeństwa; podmioty przetwarzające: hosting bazy danych oraz, dla powiadomień, Apple i Google.",
+              "Powiadomienia zawierają ogólne zdanie bez imion i wyniku oraz pseudonimowe identyfikatory służące do otwarcia prośby. Inne rodziny nigdy nie widzą Twojej prośby.",
+              "Jak długo: nierozpatrzona prośba wygasa po 30 dniach; ważne zatwierdzenie przechowujemy, dopóki obowiązuje; zakończone prośby 400 dni od zakończenia; zapis decyzji 3 lata; techniczne zapisy powiadomień 30 dni.",
+              "Wyjątkowo możemy w ograniczonym zakresie wstrzymać bieg okresu z powodu incydentu bezpieczeństwa, sporu lub rozpatrzenia Twojego żądania, zawsze z uzasadnieniem i datą przeglądu.",
+              "Usunięcie i Twoje prawa. Usunięcie konta usuwa dane dotyczące Twojej prośby. Tylko przy otwartym poważnym incydencie bezpieczeństwa lub przewidywanym roszczeniu prawnym możemy zachować minimalny pseudonimizowany zapis, nie dłużej niż trzy lata od zamknięcia incydentu. Masz prawo do dostępu, sprostowania, usunięcia, ograniczenia, sprzeciwu wobec przetwarzania opartego na prawnie uzasadnionym interesie oraz do skargi do organu nadzorczego."
+            ],
+            "items": [],
+            "links": []
+          },
+          {
+            "id": "mcp-ai-integrations-privacy",
+            "heading": "Połączenia z zewnętrznymi asystentami AI",
+            "paragraphs": [
+              "Jeśli integracja MCP jest dostępna, dorosły członek rodziny z aktywną rolą rodzica lub administratora może wyraźnie połączyć jednego asystenta AI (ChatGPT, Claude lub Codex) z jedną wybraną rodziną. Dostęp można w każdej chwili odwołać w Rodince w sekcji Więcej → Konto i rodzina → Połączone aplikacje.",
+              "Asystent może otrzymywać nazwę wybranej rodziny, nazwę wyświetlaną i rolę osoby dorosłej, strefę czasową, tytuły i terminy udostępnionych wydarzeń i zadań, nazwy, ilości i stan zakupów oraz nazwy wyświetlane uczestników lub przypisanych osób, w tym dzieci. Odpowiedzi pomijają prywatne wydarzenia i zadania, notatki, opisy, miejsca, adresy i dokumentację zdrowotną.",
+              "Tytuły wpisów i pytania zawierają dowolny tekst. Nie podawaj w nich danych o zdrowiu, innych danych wrażliwych ani danych, których nie wolno Ci udostępniać. Rozłączenie zatrzymuje dalszy dostęp. Dane już przekazane pozostają u dostawcy.",
+              "Rodinka przechowuje zapisy uprawnień OAuth, powiązania sesji i liczniki limitów, aby zarządzać połączeniami i je odwoływać oraz chronić usługę przed nadużyciami. Rozłączenie usuwa odpowiednie uprawnienie i sesje OAuth; zmiana uprawnień oznacza uprawnienie jako odwołane. Rodinka co godzinę usuwa okna limitów starsze niż 24 godziny. Dodatkowe zapisy techniczne mogą powstawać podczas obsługi bazy danych, hostingu i diagnostyki; ich zakres i okres przechowywania zależą od konfiguracji tych usług. Rodinka nie twierdzi, że logowanie techniczne nie występuje.",
+              "Dane przekazane przez ChatGPT lub Codex przetwarza OpenAI, a dane przekazane przez Claude przetwarza Anthropic, zgodnie z warunkami, informacjami o prywatności i ustawieniami danego produktu lub konta. Postępowanie dostawcy AI z danymi, w tym ich ewentualne przechowywanie lub użycie do trenowania modeli, jest odrębne od przechowywania przez Rodinkę i nie jest przez nią gwarantowane."
+            ],
+            "items": [],
+            "links": []
+          },
+          {
+            "id": "smart-quick-add",
+            "heading": "Inteligentne dodawanie z AI",
+            "paragraphs": [
+              "Inteligentne dodawanie jest opcjonalne i dostępne dla dorosłych członków rodzin z Rodinką Pro. Funkcja tworzy propozycje na podstawie krótkiego tekstu, który wpiszesz lub podyktujesz. Przed pierwszym użyciem prosimy o wyraźną zgodę na przesłanie tego tekstu. Zgodę możesz w każdej chwili wycofać w sekcji Ustawienia → Prywatność i dane.",
+              "Za Twoją zgodą tekst wpisany przez Ciebie w funkcji zostanie wysłany przez nasz serwer do Mistral AI SAS (Francja), który przygotuje na jego podstawie propozycję. Tekst może zawierać imiona członków rodziny, także dzieci, oraz wszystko inne, co w nim napiszesz. Nie wysyłamy do Mistral AI listy członków rodziny ani ich profili; imiona w propozycji przypisuje do członków dopiero nasz serwer.",
               "AI tylko proponuje: nic nie zostanie zapisane w kalendarzu, zadaniach ani na liście zakupów, dopóki sam nie potwierdzisz propozycji. Konta dzieci nie mogą korzystać z tej funkcji.",
               "Rodinka nie zapisuje wpisanego tekstu ani propozycji w swojej bazie danych użycia. Przechowuje tylko techniczne zapisy użycia powiązane z Twoim kontem i rodziną (na przykład czas, liczbę proponowanych pozycji, wynik i zużycie), aby pilnować limitów i kosztów; po 13 miesiącach zastępują je wyłącznie anonimowe sumy miesięczne.",
-              "Celem jest ułatwienie dodawania pozycji i zadań; podstawą prawną jest wykonanie umowy o korzystanie z Rodinki w przypadku funkcji, którą sam uruchomisz. Mistral AI będzie przetwarzać tekst jako nasz podmiot przetwarzający na podstawie umowy powierzenia, z hostingiem w UE, a przed uruchomieniem wyłączymy u niego wykorzystywanie tych danych do trenowania modeli. Zgodnie ze swoimi warunkami dostawca może przechowywać dane wejściowe i wyjściowe przez ograniczony czas, na przykład w celu ochrony przed nadużyciami, a część jego infrastruktury (na przykład sieć dostarczania treści i usługi bezpieczeństwa) może działać także poza EOG na podstawie zabezpieczeń umownych, takich jak standardowe klauzule umowne. Dokładne warunki przechowywania sprawdzimy i opiszemy przed uruchomieniem. Obowiązują prawa opisane w sekcji Twoje prawa i kontakt."
+              "Celem jest ułatwienie dodawania pozycji i zadań; podstawą prawną jest wykonanie umowy o korzystanie z Rodinki w przypadku funkcji, którą sam uruchomisz. Mistral AI przetwarza tekst jako nasz podmiot przetwarzający na podstawie umowy powierzenia przetwarzania danych. Do obsługi zapytań używamy europejskiego interfejsu API Mistral AI. Niektóre usługi wspierające mogą przetwarzać dane poza EOG; obowiązują zabezpieczenia opisane w sekcji o przetwarzaniu międzynarodowym. Więcej informacji o okresie przechowywania danych przez podmiot przetwarzający i o zabezpieczeniach uzyskasz pod wskazanymi danymi kontaktowymi. Obowiązują prawa wskazane w sekcji Twoje prawa i kontakt."
+            ],
+            "items": [],
+            "links": []
+          },
+          {
+            "id": "google-work-calendar-privacy",
+            "heading": "Kalendarz służbowy Google",
+            "paragraphs": [
+              "Jeśli masz Rodinkę Pro i aktywną rolę rodzica lub administratora, możesz opcjonalnie połączyć swój główny kalendarz Google po udzieleniu uprawnienia w Google. To połączenie jest niezależne od logowania do Rodinki. Uprawnienie calendar.freebusy pozwala Rodince odczytywać tylko dostępność. Rodinka pobiera z Twojego głównego kalendarza godziny rozpoczęcia i zakończenia zajętych terminów w 14-dniowym okresie planowania. Nie pobiera tytułów, opisów, miejsc, uczestników ani linków do wydarzeń i niczego nie zapisuje w Kalendarzu Google.",
+              "Zajęte terminy pomagają uprawnionym dorosłym z tej samej rodziny sprawdzić, kto może towarzyszyć komuś na zajęciach. Dotyczy to również ustawienia Tylko ja: decyduje ono, kto może widzieć Twoje bloki czasu w kalendarzu rodzinnym, a nie o sprawdzaniu dostępności przy planowaniu towarzyszenia. W kalendarzu rodzinnym domyślnie tylko Ty widzisz swoje bloki. Inni uprawnieni dorośli z tej samej rodziny zobaczą je tam tylko wtedy, gdy wybierzesz Wszyscy dorośli. Udostępniony blok zawiera tylko Twoją nazwę wyświetlaną i przedział zajętości.",
+              "Rodinka przechowuje w bazie powiązanie z Twoim kontem i rodziną, ustawienia widoczności, techniczny stan połączenia, zaszyfrowany token odświeżania i ostatni odczyt zajętych terminów, bez historii. Serwer używa tokenu dostępu tylko przez czas obsługi żądania. Rodinka przestaje używać danych z ostatniego udanego odczytu po najwyżej 10 minutach, chyba że zostaną odświeżone. Czyszczenie zaplanowane co 5 minut usuwa nieaktualne bloki i dane z niedokończonych prób połączenia, których ważność wygasła.",
+              "Kalendarz Google możesz odłączyć w sekcji Więcej → Konto i rodzina → Kalendarz służbowy. Rodinka natychmiast usuwa połączenie, zapisany token i zajęte bloki z aktywnej bazy danych i przestaje odczytywać kalendarz. Dostęp możesz też cofnąć na swoim koncie Google.",
+              "Danych uzyskanych przez Google Calendar API używamy wyłącznie do opisanych tu funkcji dostępności. Nie sprzedajemy ich ani nie używamy do reklam lub trenowania AI. Korzystamy z tych danych zgodnie z Google API Services User Data Policy, w tym z wymaganiami Limited Use."
+            ],
+            "items": [],
+            "links": [
+              {
+                "label": "Google API Services User Data Policy (w tym wymagania Limited Use)",
+                "href": "https://developers.google.com/terms/api-services-user-data-policy"
+              },
+              {
+                "label": "Zarządzaj połączeniami na koncie Google",
+                "href": "https://myaccount.google.com/connections"
+              }
+            ]
+          },
+          {
+            "id": "microsoft-work-calendar-privacy",
+            "heading": "Kalendarz służbowy Microsoft 365",
+            "paragraphs": [
+              "Osoba dorosła z rolą rodzica lub administratora w Rodince Pro może dobrowolnie połączyć domyślny kalendarz Outlooka z konta służbowego lub szkolnego. Organizacja może wymagać zgody administratora. Uprawnienie Calendars.ReadBasic pozwala odczytywać dane, a offline_access umożliwia odświeżanie dostępności bez ponownego logowania. Adresu skrzynki używamy wyłącznie do sprawdzenia dostępności we własnym domyślnym kalendarzu. Z odpowiedzi Microsoftu wykorzystujemy jedynie informacje o dostępności na 14 dni. Nie zapisujemy ani nie udostępniamy szczegółów spotkań i niczego nie wpisujemy do Outlooka.",
+              "Widoczność w rodzinie, planowanie odprowadzania i odbierania, szyfrowany token odświeżania i przechowywanie danych podlegają tym samym zasadom co wyżej dla kalendarza Google. Outlook można odłączyć w sekcji Więcej → Konto i rodzina → Kalendarz służbowy. Połączenie, token i bloki zostaną wtedy usunięte z bieżącej bazy danych. Nie wykorzystujemy danych Outlooka do reklam ani trenowania AI i nie sprzedajemy ich."
             ],
             "items": [],
             "links": []
@@ -2172,10 +2537,10 @@
               "PostHog — analityka, tylko jeśli ją włączysz.",
               "Sentry — techniczne zapisy nieoczekiwanych błędów, gdy diagnostyka operacyjna jest włączona dla wdrożenia.",
               "LocationIQ — podpowiedzi adresów podczas wyszukiwania miejsca oraz zamiana współrzędnych odczytanych przy jednorazowym udostępnianiu lokalizacji na czytelną nazwę miejsca lub adres (geokodowanie odwrotne); współrzędne przechodzą przez nasz serwer.",
-              "Google — tylko jeśli wybierzesz logowanie przez Google.",
+              "Google — logowanie przez Google lub sprawdzanie zajętości, jeśli połączysz służbowy kalendarz Google.",
               "Mapy.com, OpenStreetMap, Apple Maps i Google Maps — otwierane jako link zewnętrzny na Twoje żądanie wyznaczenia trasy.",
-              "Usługi push przeglądarki i urządzenia — dostarczanie powiadomień; ich ładunek jest szyfrowany.",
-              "Mistral AI SAS (Francja) — planowana opcjonalna funkcja Inteligentne dodawanie; dopóki nie zostanie udostępniona, nie są do niego wysyłane żadne dane rodzin."
+              "Usługi push przeglądarki i urządzenia — dostarczanie powiadomień.",
+              "Mistral AI SAS (Francja) — przygotowywanie propozycji dla opcjonalnej funkcji Inteligentne dodawanie."
             ],
             "links": []
           },
@@ -2238,7 +2603,7 @@
           {
             "heading": "Przechowywanie i bezpieczeństwo",
             "paragraphs": [
-              "Cała komunikacja odbywa się przez HTTPS. Ładunki powiadomień push są szyfrowane.",
+              "Cała komunikacja odbywa się przez HTTPS. Treść powiadomień Web Push jest szyfrowana. Powiadomienia natywne przetwarzają Apple (APNs) i Google (FCM); usługi te mają techniczny dostęp do ich treści.",
               "Do działania offline aplikacja przechowuje na urządzeniu kopię kalendarza, zadań i listy zakupów. Załączniki do dokumentów nigdy nie są zapisywane na urządzeniu.",
               "Wylogowanie usuwa z urządzenia lokalną kopię i zapisane w pamięci podręcznej zdjęcia."
             ],
