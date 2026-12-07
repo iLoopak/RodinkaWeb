@@ -16,6 +16,7 @@ import founder
 import free_family_tools as ft
 import locale_de
 import locale_pl
+from pro_planning_copy import PHOTO_SHARE_COPY, PHOTO_SHARE_MARKETING_ENABLED, PRO_PLANNING_COPY
 
 
 ROOT = Path(__file__).resolve().parent
@@ -2902,7 +2903,8 @@ def render_more_shorts(page_key: str, locale: str) -> str:
 
 def render_home_pro(locale: str) -> str:
     data = HOME_PRO[locale]
-    benefits = "".join(f'<li>{esc(benefit)}</li>' for benefit in data["benefits"])
+    planning_benefits = tuple(item[0] for item in PRO_PLANNING_COPY[locale])
+    benefits = "".join(f'<li>{esc(benefit)}</li>' for benefit in (*planning_benefits, *data["benefits"]))
     return f'''      <section class="pro-section" id="rodinka-pro" aria-labelledby="pro-title">
         <div class="pro-card surface">
           <div class="pro-copy"><p class="section-kicker">Rodinka Pro</p><h2 id="pro-title">{esc(data["title"])}</h2><p>{esc(data["text"])}</p></div>
@@ -3947,7 +3949,9 @@ def render_plans(locale: str) -> str:
     cfg = LOCALES[locale]
     free, pro = data["free"], data["pro"]
     free_features = "".join(f"<li>{esc(item)}</li>" for item in free["features"])
-    pro_features = "".join(f"<li>{esc(item)}</li>" for item in pro["features"])
+    planning_features = tuple(item[0] for item in PRO_PLANNING_COPY[locale])
+    features = (pro["features"][0], *planning_features, *pro["features"][1:])
+    pro_features = "".join(f"<li>{esc(item)}</li>" for item in features)
     return f'''        <section class="content-section plans-section" id="plany" aria-labelledby="plans-title">
           <div class="section-copy"><h2 id="plans-title">{esc(data["plans_title"])}</h2></div>
           <div class="plan-grid">
@@ -3962,9 +3966,16 @@ def render_info(page_key: str, locale: str) -> str:
     data = INFO_PAGES[locale][page_key]
     cfg = LOCALES[locale]
     question, answer = data["answer"]
+    section_copy = data["sections"]
+    if page_key == "pricing":
+        planning_sections = tuple((heading, (paragraph,)) for _, heading, paragraph in PRO_PLANNING_COPY[locale])
+        if PHOTO_SHARE_MARKETING_ENABLED:
+            heading, manual, ai = PHOTO_SHARE_COPY[locale]
+            planning_sections += ((heading, (manual + ai,)),)
+        section_copy = (section_copy[0], *planning_sections, *section_copy[1:])
     sections = "".join(
         f'<article class="answer"><h3>{esc(heading)}</h3><div class="answer-body">{"".join(f"<p>{esc(paragraph)}</p>" for paragraph in paragraphs)}</div></article>'
-        for heading, paragraphs in data["sections"]
+        for heading, paragraphs in section_copy
     )
     if page_key == "pricing":
         actions = f'{store_buttons(locale, "pricing")} <a class="text-link" href="#plany">{esc(data["plans_title"])} <span aria-hidden="true">↓</span></a>'
