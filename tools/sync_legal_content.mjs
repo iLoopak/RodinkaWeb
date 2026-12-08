@@ -22,14 +22,20 @@ const out = resolve(import.meta.dirname, '../data/legal-content.json')
 const work = mkdtempSync(join(tmpdir(), 'rodinka-legal-'))
 
 try {
-  const operator = stripTypeScriptTypes(readFileSync(join(legalDir, 'operator.ts'), 'utf8'))
-  const content = stripTypeScriptTypes(readFileSync(join(legalDir, 'legalContent.ts'), 'utf8'))
-    .replace("from './operator'", "from './operator.mjs'")
-  if (/^\s*import\s+(?!type)[^\n]*from\s+'(?!\.\/operator\.mjs')/m.test(content)) {
+  const strip = (name) => stripTypeScriptTypes(readFileSync(join(legalDir, `${name}.ts`), 'utf8'))
+  const runtimeImport = /^\s*import\s+(?!type\b)/m
+  // Only these two pure legal modules may be imported by the snapshot source.
+  const allowedImports = /^import \{ (?:OPERATOR|CROSS_FAMILY_PRIVACY_SECTION) \} from '\.\/(?:operator|legalRoutes)'$/gm
+  const content = strip('legalContent')
+  if (runtimeImport.test(content.replace(allowedImports, ''))) {
     throw new Error('legalContent.ts gained a runtime import; extend this script before syncing.')
   }
-  writeFileSync(join(work, 'operator.mjs'), operator)
-  writeFileSync(join(work, 'legalContent.mjs'), content)
+  for (const name of ['operator', 'legalRoutes']) {
+    const source = strip(name)
+    if (runtimeImport.test(source)) throw new Error(`${name}.ts gained a runtime import; extend this script before syncing.`)
+    writeFileSync(join(work, `${name}.mjs`), source)
+  }
+  writeFileSync(join(work, 'legalContent.mjs'), content.replace(allowedImports, (line) => line.replace(/'$/, ".mjs'")))
   const { OPERATOR } = await import(pathToFileURL(join(work, 'operator.mjs')).href)
   const { LEGAL_CONTENT } = await import(pathToFileURL(join(work, 'legalContent.mjs')).href)
 
