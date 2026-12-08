@@ -95,10 +95,6 @@ PRO_PLANNING_COPY = {
 }
 
 
-# Keep off until the corresponding public mobile builds and store declarations
-# are verified. These topics are independent of the two live Pro helpers above.
-PHOTO_SHARE_MARKETING_ENABLED = False
-
 PHOTO_SHARE_COPY = {
     "cs": (
         "Ze snímku do rodinného plánu",

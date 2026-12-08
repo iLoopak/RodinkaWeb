@@ -9,6 +9,7 @@ from __future__ import annotations
 import html
 import json
 import math
+from datetime import date
 from pathlib import Path
 
 import comparisons as cmp
@@ -16,7 +17,8 @@ import founder
 import free_family_tools as ft
 import locale_de
 import locale_pl
-from pro_planning_copy import PHOTO_SHARE_COPY, PHOTO_SHARE_MARKETING_ENABLED, PRO_PLANNING_COPY
+import release_news_copy as news
+from pro_planning_copy import PHOTO_SHARE_COPY, PRO_PLANNING_COPY
 
 
 ROOT = Path(__file__).resolve().parent
@@ -2904,6 +2906,8 @@ def render_more_shorts(page_key: str, locale: str) -> str:
 def render_home_pro(locale: str) -> str:
     data = HOME_PRO[locale]
     planning_benefits = tuple(item[0] for item in PRO_PLANNING_COPY[locale])
+    if news.RELEASE_NEWS_PUBLISHED and news.OUTBOUND_CALENDAR_PUBLISHED:
+        planning_benefits += (news.COPY[locale]["feed_benefit"],)
     benefits = "".join(f'<li>{esc(benefit)}</li>' for benefit in (*planning_benefits, *data["benefits"]))
     return f'''      <section class="pro-section" id="rodinka-pro" aria-labelledby="pro-title">
         <div class="pro-card surface">
@@ -3173,6 +3177,89 @@ def render_novak_finale(locale: str) -> str:
       </div>'''
 
 
+def render_news_teaser(locale: str) -> str:
+    if not news.RELEASE_NEWS_PUBLISHED:
+        return ""
+    data = news.COPY[locale]
+    return f'''
+      <aside class="founder-teaser section-inner" aria-labelledby="release-news-teaser">
+        <h2 id="release-news-teaser">{esc(data["short"])}</h2>
+        <p>{esc(data["teaser"])}</p>
+        <a class="text-link" href="{PATHS["news"][locale]}">{esc(data["heading"])} <span aria-hidden="true">→</span></a>
+      </aside>'''
+
+
+def format_news_date(day: str, locale: str) -> str:
+    value = date.fromisoformat(day)
+    if locale == "en":
+        months = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+        return f"{value.day} {months[value.month - 1]} {value.year}"
+    if locale in ("de", "pl"):
+        return value.strftime("%d.%m.%Y")
+    return f"{value.day}. {value.month}. {value.year}"
+
+
+def render_release_news(locale: str) -> str:
+    data, cfg = news.COPY[locale], LOCALES[locale]
+    heading, manual, ai = PHOTO_SHARE_COPY[locale]
+    smart_add, work_calendar = PRO_PLANNING_COPY[locale]
+    entries = [
+        ("photo-share", data["photo_badge"], heading, (data["photo_step"], manual.strip(), ai)),
+        ("smart-quick-add", "Pro", smart_add[1], (smart_add[2],)),
+        ("work-availability", data["work_badge"], work_calendar[1], (work_calendar[2],)),
+    ]
+    if news.OUTBOUND_CALENDAR_PUBLISHED:
+        entries.append(("calendar-feed", data["feed_badge"], data["feed_heading"], (data["feed_step"], data["feed_text"], data["feed_safety"])))
+    cards = []
+    for key, badge, title, paragraphs in entries:
+        body = "".join(f'<p>{esc(paragraph)}</p>' for paragraph in paragraphs)
+        if key == "calendar-feed":
+            privacy = canonical(PATHS["privacy"][locale]) + "#outbound-calendar-feed-privacy"
+            body += f'<p><a class="text-link" href="{privacy}">{esc(data["feed_privacy"])}</a></p>'
+        cards.append(f'''          <article class="answer" id="{key}">
+            <div><p class="section-kicker">{esc(badge)}</p><h3>{esc(title)}</h3></div>
+            <div class="answer-body">{body}</div>
+          </article>''')
+    archive = json.loads((ROOT / "data" / "whats-new-archive.json").read_text(encoding="utf-8"))
+    history = []
+    for entry in archive["items"]:
+        title, summary = entry["copy"][locale]["title"], entry["copy"][locale]["shortDescription"]
+        day = entry["date"]
+        history.append(f'''          <article class="answer" id="{esc(entry["id"])}">
+            <div><p class="section-kicker"><time datetime="{esc(day)}">{esc(format_news_date(day, locale))}</time></p><h3>{esc(title)}</h3></div>
+            <p>{esc(summary)}</p>
+          </article>''')
+    meta = {
+        "title": f'{data["heading"]} | Rodinka',
+        "description": data["summary"],
+        "og_title": data["heading"],
+        "og_description": data["lead"],
+        "og_alt": HOME[locale]["og_alt"],
+    }
+    main = f'''      <article class="topic-page info-page">
+        <div class="topic-hero-wrap">
+          <header class="topic-hero">
+            <nav class="breadcrumbs" aria-label="{esc(cfg["breadcrumb"])}"><a href="{cfg["home_path"]}">{esc(cfg["home"])}</a><span aria-hidden="true">/</span><span aria-current="page">{esc(data["short"])}</span></nav>
+            <h1>{esc(data["heading"])}</h1>
+            <p class="topic-lead">{esc(data["lead"])}</p>
+            <div class="hero-actions cta-actions">{store_buttons(locale, "hero")} <a class="text-link" href="{PATHS["pricing"][locale]}">{esc(data["pricing_link"])}</a></div>
+          </header>
+        </div>
+        <section class="proof-section direct-answer proof-section--text" aria-labelledby="direct-answer-news">
+          <div class="proof-copy"><p class="section-kicker">{DIRECT_ANSWER_LABELS[locale]}</p><h2 id="direct-answer-news">{esc(data["summary_heading"])}</h2><p>{esc(data["summary"])}</p></div>
+        </section>
+        <section class="content-section answers-section" aria-labelledby="release-news-title">
+          <div class="section-copy"><h2 id="release-news-title">{esc(data["edition"])}</h2></div>
+          <div class="answers-list">{"".join(cards)}</div>
+        </section>
+        <section class="content-section answers-section" aria-labelledby="release-archive-title">
+          <div class="section-copy"><h2 id="release-archive-title">{esc(data["archive"])}</h2><p>{esc(data["archive_intro"])}</p></div>
+          <div class="answers-list">{"".join(history)}</div>
+        </section>
+      </article>'''
+    return page_shell("news", locale, meta, main)
+
+
 def render_home(locale: str) -> str:
     data = HOME[locale]
     story_title, teaser_title, teaser_text = founder.COPY[locale][:3]
@@ -3185,7 +3272,7 @@ def render_home(locale: str) -> str:
     journey = "".join(f"<li><b>{esc(title)}</b><small>{esc(text)}</small></li>" for title, text in data["journey"])
     baby = render_story("baby-story-title", HOME_BABY_STORY[locale], story_figure(HOME_BABY_STORY["src"], HOME_BABY_STORY[locale], locale), "baby", locale, reverse=True)
     main = f'''{render_novak_hero(locale)}
-{render_direct_answer("home", locale)}
+{render_direct_answer("home", locale)}{render_news_teaser(locale)}
 {render_novak_cast(locale)}
 {render_novak_day(locale)}
 {render_home_spot(locale)}
@@ -3220,13 +3307,18 @@ def render_topic(page_key: str, locale: str) -> str:
     # The circle page shows the account-free invitation next to the options;
     # its direct answer already shows the helper's own calendar.
     help_figure = f'<div class="help-figure">{invite_mock(locale)}</div>' if page_key == "circle" else ""
+    whats_new = ""
+    if page_key == "calendar" and news.RELEASE_NEWS_PUBLISHED:
+        news_path = PATHS["news"][locale]
+        label = news.COPY[locale]["calendar_link"]
+        whats_new = f'<p><a class="text-link" href="{news_path}#work-availability">{esc(label)}</a></p>'
     main = f'''      <article class="topic-page">
         <div class="topic-hero-wrap">
           <header class="topic-hero"><nav class="breadcrumbs" aria-label="{esc(cfg["breadcrumb"])}"><a href="{cfg["home_path"]}">{esc(cfg["home"])}</a><span aria-hidden="true">/</span><span aria-current="page">{esc(LLMS_LABELS[locale][page_key])}</span></nav><p class="section-kicker">{tone_icon(tone, glyph)}{esc(data["eyebrow"])}</p><h1>{esc(data["h1"])}</h1><p class="topic-lead">{esc(data["lead"])}</p><div class="hero-actions">{store_buttons(locale, "hero")} <a class="text-link" href="#jak-pomaha">{esc(data["help_title"])} <span aria-hidden="true">↓</span></a></div></header>
         </div>
 {render_direct_answer(page_key, locale)}
         <section class="{problem_class}"><div class="section-copy"><p class="section-kicker">{esc(data["eyebrow"])}</p><h2>{esc(data["problem_title"])}</h2>{"".join(f"<p>{esc(paragraph)}</p>" for paragraph in data["problem"])}</div>{short}<div class="scenario-grid">{scenarios}</div></section>
-        <section class="help-section" id="jak-pomaha"><div class="section-copy"><p class="section-kicker">Rodinka</p><h2>{esc(data["help_title"])}</h2><p>{esc(data["help_intro"])}</p>{help_figure}</div><ol class="help-steps">{steps}</ol></section>{render_more_shorts(page_key, locale)}
+        <section class="help-section" id="jak-pomaha"><div class="section-copy"><p class="section-kicker">Rodinka</p><h2>{esc(data["help_title"])}</h2><p>{esc(data["help_intro"])}</p>{whats_new}{help_figure}</div><ol class="help-steps">{steps}</ol></section>{render_more_shorts(page_key, locale)}
         <section class="content-section answers-section"><div class="section-copy"><h2>{esc(data["answers_title"])}</h2></div><div class="answers-list">{answers}</div></section>
         <aside class="related-section" aria-labelledby="related-title"><p class="section-kicker">{esc(cfg["related_kicker"])}</p><h2 id="related-title">{esc(cfg["related"])}</h2><ul class="related-grid">{related}</ul></aside>
       </article>
@@ -3561,6 +3653,8 @@ def render_founder(locale: str) -> str:
 
 def render_sitemap() -> str:
     page_order = ("home", *TOPIC_KEYS, *COMPARE_KEYS, *INFO_KEYS, "founder")
+    if news.RELEASE_NEWS_PUBLISHED:
+        page_order += ("news",)
     urls = "\n".join(
         f"  <url><loc>{canonical(PATHS[page_key][locale])}</loc></url>"
         for locale in LOCALE_CODES
@@ -3592,6 +3686,8 @@ def render_llms_txt() -> str:
             for key in ("home", *TOPIC_KEYS, *COMPARE_KEYS, *INFO_KEYS, *LEGAL_KEYS)
         )
         links += f'\n- [{founder.COPY[locale][0]}]({canonical(PATHS["founder"][locale])})'
+        if news.RELEASE_NEWS_PUBLISHED:
+            links += f'\n- [{news.COPY[locale]["short"]}]({canonical(PATHS["news"][locale])})'
         if locale in FREE_TOOL_PATHS.get(ft.CATALOG_KEY, {}):
             links += f'\n- [{ft.CATALOG[locale]["title"]}]({canonical(PATHS[ft.CATALOG_KEY][locale])})'
             links += "".join(
@@ -3948,8 +4044,13 @@ def render_plans(locale: str) -> str:
     data = INFO_PAGES[locale]["pricing"]
     cfg = LOCALES[locale]
     free, pro = data["free"], data["pro"]
-    free_features = "".join(f"<li>{esc(item)}</li>" for item in free["features"])
+    free_benefits = tuple(free["features"])
+    if news.RELEASE_NEWS_PUBLISHED:
+        free_benefits += (news.COPY[locale]["free_benefit"],)
+    free_features = "".join(f"<li>{esc(item)}</li>" for item in free_benefits)
     planning_features = tuple(item[0] for item in PRO_PLANNING_COPY[locale])
+    if news.RELEASE_NEWS_PUBLISHED and news.OUTBOUND_CALENDAR_PUBLISHED:
+        planning_features += (news.COPY[locale]["feed_benefit"],)
     features = (pro["features"][0], *planning_features, *pro["features"][1:])
     pro_features = "".join(f"<li>{esc(item)}</li>" for item in features)
     return f'''        <section class="content-section plans-section" id="plany" aria-labelledby="plans-title">
@@ -3969,9 +4070,12 @@ def render_info(page_key: str, locale: str) -> str:
     section_copy = data["sections"]
     if page_key == "pricing":
         planning_sections = tuple((heading, (paragraph,)) for _, heading, paragraph in PRO_PLANNING_COPY[locale])
-        if PHOTO_SHARE_MARKETING_ENABLED:
+        if news.RELEASE_NEWS_PUBLISHED:
             heading, manual, ai = PHOTO_SHARE_COPY[locale]
             planning_sections += ((heading, (manual + ai,)),)
+            if news.OUTBOUND_CALENDAR_PUBLISHED:
+                release = news.COPY[locale]
+                planning_sections += ((release["feed_heading"], (release["feed_text"], release["feed_safety"])),)
         section_copy = (section_copy[0], *planning_sections, *section_copy[1:])
     sections = "".join(
         f'<article class="answer"><h3>{esc(heading)}</h3><div class="answer-body">{"".join(f"<p>{esc(paragraph)}</p>" for paragraph in paragraphs)}</div></article>'
@@ -3979,6 +4083,8 @@ def render_info(page_key: str, locale: str) -> str:
     )
     if page_key == "pricing":
         actions = f'{store_buttons(locale, "pricing")} <a class="text-link" href="#plany">{esc(data["plans_title"])} <span aria-hidden="true">↓</span></a>'
+        if news.RELEASE_NEWS_PUBLISHED:
+            actions += f' <a class="text-link" href="{PATHS["news"][locale]}">{esc(news.COPY[locale]["short"])}</a>'
         plans = render_plans(locale)
     else:
         terms_url, _ = info_link("terms", locale)
@@ -4171,6 +4277,7 @@ install_locale("pl", locale_pl)
 
 FREE_TOOL_PATHS = ft.tool_paths()
 PATHS.update(FREE_TOOL_PATHS)
+PATHS["news"] = news.PATHS
 
 
 def write_free_tool_pages(locale: str) -> None:
@@ -4194,6 +4301,11 @@ def main() -> None:
     for locale in LOCALE_CODES:
         write_page(output_path(PATHS["home"][locale]), render_home(locale))
         write_page(output_path(PATHS["founder"][locale]), render_founder(locale))
+        news_path = output_path(PATHS["news"][locale])
+        if news.RELEASE_NEWS_PUBLISHED:
+            write_page(news_path, render_release_news(locale))
+        else:
+            news_path.unlink(missing_ok=True)  # Only the five generated news outputs.
         for page_key in TOPIC_KEYS:
             write_page(output_path(PATHS[page_key][locale]), render_topic(page_key, locale))
         write_page(output_path(PATHS["compare"][locale]), render_compare_hub(locale))
@@ -4207,7 +4319,7 @@ def main() -> None:
         write_free_tool_pages(locale)
     write_page(ROOT / "sitemap.xml", render_sitemap())
     write_page(ROOT / "llms.txt", render_llms_txt())
-    print(f"Generated {sum(len(locales) for locales in PATHS.values())} HTML pages, sitemap.xml and llms.txt.")
+    print(f"Generated {sum(len(locales) for key, locales in PATHS.items() if key != "news" or news.RELEASE_NEWS_PUBLISHED)} HTML pages, sitemap.xml and llms.txt.")
 
 
 if __name__ == "__main__":

@@ -41,11 +41,11 @@ class ProPlanningCopyTest(unittest.TestCase):
         self.assertEqual(set(PHOTO_SHARE_COPY), set(site.LOCALES))
         for locale, (title, manual, ai) in PHOTO_SHARE_COPY.items():
             for key in ("home", "pricing"):
-                if key == "pricing" and site.PHOTO_SHARE_MARKETING_ENABLED:
+                if key == "pricing" and site.news.RELEASE_NEWS_PUBLISHED:
                     self.assertIn(title, page(key, locale))
                 else:
                     self.assertNotIn(title, page(key, locale))
-            with patch.object(site, "PHOTO_SHARE_MARKETING_ENABLED", True):
+            with patch.object(site.news, "RELEASE_NEWS_PUBLISHED", True):
                 rendered = site.render_info("pricing", locale)
                 self.assertIn(f"<h3>{site.esc(title)}</h3>", rendered)
                 self.assertIn(f"<p>{site.esc(manual + ai)}</p>", rendered)
