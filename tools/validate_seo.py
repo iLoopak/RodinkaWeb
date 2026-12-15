@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT))
 
 import founder  # noqa: E402
 import free_family_tools as ft  # noqa: E402
+import release_news_copy as news  # noqa: E402
 import locale_de  # noqa: E402
 import locale_pl  # noqa: E402
 
@@ -75,6 +76,8 @@ for _code, _module in (("de", locale_de), ("pl", locale_pl)):
         FAMILIES[_family][_code] = _path
 
 FAMILIES.update(ft.tool_paths())
+if news.RELEASE_NEWS_PUBLISHED:
+    FAMILIES["news"] = news.PATHS
 
 EXPECTED = {
     path: (family, locale)

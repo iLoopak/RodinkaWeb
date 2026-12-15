@@ -1,0 +1,135 @@
+{
+  "source": "iLoopak/Rodinka@ddbad6902e9c897b6b7b948059ca735024ae9255:supabase/migrations/20261114200000_feature_news_db_catalog.sql plus read-only production feature_news verification on 2026-12-08 (family-vouchers published on 2026-11-18 Europe/Prague)",
+  "items": [
+    {
+      "id": "family-vouchers",
+      "date": "2026-11-18",
+      "copy": {
+        "cs": {
+          "title": "Rodinné poukázky",
+          "shortDescription": "Darujte si drobné zážitky a laskavosti — třeba „Snídaně do postele“."
+        },
+        "sk": {
+          "title": "Rodinné poukážky",
+          "shortDescription": "Darujte si drobné zážitky a láskavosti — napríklad „Raňajky do postele“."
+        },
+        "en": {
+          "title": "Family vouchers",
+          "shortDescription": "Give each other small treats and favours — like “Breakfast in bed”."
+        },
+        "de": {
+          "title": "Familiengutscheine",
+          "shortDescription": "Schenkt euch kleine Erlebnisse und Gefälligkeiten – zum Beispiel „Frühstück im Bett“."
+        },
+        "pl": {
+          "title": "Rodzinne bony",
+          "shortDescription": "Dawajcie sobie drobne przyjemności i przysługi — na przykład „Śniadanie do łóżka“."
+        }
+      }
+    },
+    {
+      "id": "family-wishes",
+      "date": "2026-10-29",
+      "copy": {
+        "cs": {
+          "title": "Rodinná přání",
+          "shortDescription": "Seznam přání pro každého z rodiny — a tajné „Tohle zařídím“."
+        },
+        "sk": {
+          "title": "Rodinné priania",
+          "shortDescription": "Zoznam prianí pre každého z rodiny — a tajné „Toto zariadim“."
+        },
+        "en": {
+          "title": "Family wishes",
+          "shortDescription": "A wish list for everyone in the family — with a secret “I’ll get this”."
+        },
+        "de": {
+          "title": "Familienwünsche",
+          "shortDescription": "Eine Wunschliste für alle in der Familie – mit dem geheimen „Darum kümmere ich mich“."
+        },
+        "pl": {
+          "title": "Rodzinne marzenia",
+          "shortDescription": "Lista marzeń dla całej rodziny i sekretne „Ja się tym zajmę”."
+        }
+      }
+    },
+    {
+      "id": "activity-occurrence-cancel",
+      "date": "2026-10-28",
+      "copy": {
+        "cs": {
+          "title": "Zrušení jednoho termínu",
+          "shortDescription": "Odpadlý trénink zrušíte jen pro ten jeden den."
+        },
+        "sk": {
+          "title": "Zrušenie jedného termínu",
+          "shortDescription": "Odpadnutý tréning zrušíte len pre ten jeden deň."
+        },
+        "en": {
+          "title": "Cancel a single date",
+          "shortDescription": "Practice called off? Cancel just that one day."
+        },
+        "de": {
+          "title": "Einen einzelnen Termin absagen",
+          "shortDescription": "Das Training fällt aus? Sag nur diesen Termin ab."
+        },
+        "pl": {
+          "title": "Odwołaj pojedynczy termin",
+          "shortDescription": "Trening odwołany? Anuluj tylko ten jeden dzień."
+        }
+      }
+    },
+    {
+      "id": "allowance-savings-goals",
+      "date": "2026-10-27",
+      "copy": {
+        "cs": {
+          "title": "Šetřím si na…",
+          "shortDescription": "Dětské přání dostává konkrétní cíl a viditelný pokrok."
+        },
+        "sk": {
+          "title": "Šetrím si na…",
+          "shortDescription": "Detské prianie dostáva konkrétny cieľ a viditeľný pokrok."
+        },
+        "en": {
+          "title": "I’m saving for…",
+          "shortDescription": "Turn a wish into a goal with visible progress."
+        },
+        "de": {
+          "title": "Ich spare für …",
+          "shortDescription": "Mach aus einem Wunsch ein Ziel mit sichtbarem Fortschritt."
+        },
+        "pl": {
+          "title": "Oszczędzam na…",
+          "shortDescription": "Zamień marzenie w cel z widocznym postępem."
+        }
+      }
+    },
+    {
+      "id": "child-quotes",
+      "date": "2026-10-25",
+      "copy": {
+        "cs": {
+          "title": "Dětské hlášky",
+          "shortDescription": "Zachyťte věty, které nechcete zapomenout."
+        },
+        "sk": {
+          "title": "Detské hlášky",
+          "shortDescription": "Uchovajte vety, na ktoré nechcete zabudnúť."
+        },
+        "en": {
+          "title": "Things kids say",
+          "shortDescription": "Keep the little sentences you never want to forget."
+        },
+        "de": {
+          "title": "Kindersprüche",
+          "shortDescription": "Halte Sätze fest, die du nicht vergessen möchtest."
+        },
+        "pl": {
+          "title": "Złote myśli dzieci",
+          "shortDescription": "Zapisuj słowa, których nie chcesz zapomnieć."
+        }
+      }
+    }
+  ]
+}
