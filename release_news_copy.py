@@ -4,11 +4,11 @@ from __future__ import annotations
 
 # Flip only after both reviewed native builds are public and respective
 # capabilities are verified with real Free and Pro accounts.
-RELEASE_NEWS_PUBLISHED = False
+RELEASE_NEWS_PUBLISHED = True
 
 # The first store submission expressly excludes the outbound subscription.
 # Keep off until its own review, privacy and verified global Pro rollout.
-OUTBOUND_CALENDAR_PUBLISHED = False
+OUTBOUND_CALENDAR_PUBLISHED = True
 
 PATHS = {
     "cs": "/co-je-noveho/",
