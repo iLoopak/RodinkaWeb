@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/free-tools/detective.css">
+  <title>Připravit vlastní detektivku | Rodinka</title>
+</head>
+<body class="det-frame">
+  <main>
+    <noscript><p>Pro vytvoření PDF je potřeba zapnout JavaScript.</p></noscript>
+    <form class="det-form" id="case-form" autocomplete="off" novalidate hidden>
+      <fieldset>
+        <legend><span class="det-step" aria-hidden="true">1</span> Kdo bude pátrat?</legend>
+        <div class="det-field-grid">
+          <div class="det-field">
+            <label for="child-count">Počet dětí</label>
+            <select id="child-count">
+              <option value="1">1 dítě</option><option value="2">2 děti</option><option value="3">3 děti</option><option value="4">4 děti</option>
+            </select>
+          </div>
+          <div class="det-field-grid det-children" id="children"></div>
+        </div>
+        <p class="det-help">Stačí křestní jméno nebo přezdívka. Každé dítě dostane vlastní značku.</p>
+        <div class="det-field-grid det-extras">
+          <div class="det-field">
+            <label for="adult">Kdo zadává případ? <span>Volitelné</span></label>
+            <input id="adult" type="text" maxlength="36" placeholder="např. babi Jitka" autocapitalize="words" spellcheck="false">
+            <p class="det-help">Když nevyplníte, případu se ujme inspektorka Tlapka.</p>
+          </div>
+          <div class="det-field">
+            <label for="location">Město nebo čtvrť <span>Volitelné</span></label>
+            <input id="location" type="text" maxlength="36" placeholder="např. Malenovice" autocapitalize="words" spellcheck="false">
+            <p class="det-help">Jen jako název okrsku, bez ulice nebo adresy.</p>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend><span class="det-step" aria-hidden="true">2</span> Kde doma schováte karty?</legend>
+        <p class="det-help det-fieldset-help">Vyberte tři různé předměty, na které děti bezpečně dosáhnou. Hádanky v PDF se podle nich změní.</p>
+        <div class="det-field-grid det-route">
+          <div class="det-field"><label for="hide-1">První schovka</label><select id="hide-1"></select></div>
+          <div class="det-field"><label for="hide-2">Druhá schovka</label><select id="hide-2"></select></div>
+          <div class="det-field"><label for="hide-3">Třetí schovka</label><select id="hide-3"></select></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend><span class="det-step" aria-hidden="true">3</span> Jak chcete hrát a tisknout?</legend>
+        <div class="det-field-grid">
+          <div class="det-field">
+            <label for="puzzle-mode">Typ hádanek</label>
+            <select id="puzzle-mode" aria-describedby="puzzle-help"><option value="picture">Obrázkové (i bez čtení)</option><option value="reader">Obrázky a slovní hádanky</option></select>
+            <p class="det-help" id="puzzle-help">Obě verze mají stejné obrázkové úlohy.</p>
+          </div>
+          <div class="det-field">
+            <label for="print-mode">Tisková verze</label>
+            <select id="print-mode"><option value="color">Barevná</option><option value="ink">Černobílá (úsporná)</option></select>
+            <p class="det-help">I barevná verze funguje při černobílém tisku.</p>
+          </div>
+        </div>
+      </fieldset>
+      <div class="det-form-end">
+        <p id="case-error" class="det-error" role="alert" hidden></p>
+        <div class="det-form-actions" id="case-actions">
+          <button type="button" class="det-button" id="prepare-pdf">Připravit PDF</button>
+          <a class="det-button" id="download-pdf" download="detektivka-perina-v-sesti-backorach.pdf" hidden>Stáhnout PDF</a>
+        </div>
+        <p class="det-help" id="export-status" role="status" aria-live="polite">5 listů A4 v jednom souboru. Údaje zůstávají v tomto prohlížeči.</p>
+      </div>
+    </form>
+  </main>
+  <script type="module" src="/assets/free-tools/editors/detective.mjs"></script>
+</body>
+</html>
