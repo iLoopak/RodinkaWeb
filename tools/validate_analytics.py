@@ -18,6 +18,12 @@ ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_PAGES = sum(len(variants) for variants in FAMILIES.values())
 GTM_ID = "GTM-5FM9NJHK"
 GA4_ID = "G-LMZQ91Y9NP"
+# The draft timeline and its opaque iframe are hand-authored and deliberately
+# tracker-free. These exact paths are not generated marketing pages.
+TRACKER_FREE_PREVIEWS = frozenset({
+    "/nastroje/rodinna-casova-osa/index.html",
+    "/assets/free-tools/editors/timeline/cs/index.html",
+})
 APP_ORIGIN = "https://app.mojerodinka.cz"
 ALLOWED_LOCATIONS = {"header", "hero", "content", "video", "footer", "pricing"}
 # The app's public legal pages are linked as documents, not as app CTAs, so
@@ -62,12 +68,29 @@ class AnalyticsParser(HTMLParser):
 
 
 def main() -> int:
-    editor_paths = ft.editor_paths()
+    editor_paths = set(ft.editor_paths()) | TRACKER_FREE_PREVIEWS
     html_files = sorted(
         path for path in ROOT.rglob("*.html")
         if f"/{path.relative_to(ROOT).as_posix()}" not in editor_paths
     )
     errors: list[str] = []
+
+    sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    for route in sorted(TRACKER_FREE_PREVIEWS):
+        relative = route.lstrip("/")
+        path = ROOT / relative
+        if not path.is_file():
+            errors.append(f"{relative}: missing tracker-free preview")
+            continue
+        source = path.read_text(encoding="utf-8")
+        if not re.search(r'<meta\s+name="robots"\s+content="noindex,\s*nofollow"\s*/?>', source):
+            errors.append(f"{relative}: tracker-free preview must stay out of indexing")
+        if route.removesuffix("index.html") in sitemap:
+            errors.append(f"{relative}: tracker-free preview unexpectedly appears in sitemap")
+        for marker in (GTM_ID, GA4_ID, "googletagmanager.com", "google-analytics.com", "/script.js",
+                       "window.gtag", "data-analytics-location"):
+            if marker in source:
+                errors.append(f"{relative}: tracker-free preview contains {marker!r}")
 
     if len(html_files) != EXPECTED_PAGES:
         errors.append(f"Expected {EXPECTED_PAGES} generated HTML pages, found {len(html_files)}")
