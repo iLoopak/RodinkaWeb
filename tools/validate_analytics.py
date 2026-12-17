@@ -16,6 +16,11 @@ ROOT = Path(__file__).resolve().parents[1]
 # One page per language per family, taken from the SEO validator so adding a
 # topic family cannot silently shrink what this check covers.
 EXPECTED_PAGES = sum(len(variants) for variants in FAMILIES.values())
+# This unpublished Czech preview is deliberately tracker-free, including the landing.
+DETECTIVE_PREVIEW_PAGES = {
+    "/nastroje/detska-detektivka/index.html",
+    "/assets/free-tools/editors/detective/cs/index.html",
+}
 GTM_ID = "GTM-5FM9NJHK"
 GA4_ID = "G-LMZQ91Y9NP"
 APP_ORIGIN = "https://app.mojerodinka.cz"
@@ -62,12 +67,24 @@ class AnalyticsParser(HTMLParser):
 
 
 def main() -> int:
-    editor_paths = ft.editor_paths()
+    untracked_paths = ft.editor_paths() | DETECTIVE_PREVIEW_PAGES
     html_files = sorted(
         path for path in ROOT.rglob("*.html")
-        if f"/{path.relative_to(ROOT).as_posix()}" not in editor_paths
+        if f"/{path.relative_to(ROOT).as_posix()}" not in untracked_paths
     )
     errors: list[str] = []
+
+    for preview in sorted(DETECTIVE_PREVIEW_PAGES):
+        page = ROOT / preview.lstrip("/")
+        if not page.is_file():
+            errors.append(f"{preview}: missing preview")
+            continue
+        source = page.read_text(encoding="utf-8")
+        for marker in ('noindex, nofollow', "connect-src 'none'", "form-action 'none'"):
+            if marker not in source:
+                errors.append(f"{preview}: missing privacy guard {marker}")
+        if re.search(r"googletagmanager|analytics|https?://", source, re.I):
+            errors.append(f"{preview}: external or analytics content is not allowed")
 
     if len(html_files) != EXPECTED_PAGES:
         errors.append(f"Expected {EXPECTED_PAGES} generated HTML pages, found {len(html_files)}")

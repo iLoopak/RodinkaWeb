@@ -129,7 +129,7 @@ async function loadPdfLibrary() {
   return pdfLibrary;
 }
 
-export async function exportPdf(pages, {signal, onProgress = () => {}} = {}) {
+export async function exportPdf(pages, {signal, onProgress = () => {}, eagerImages = false} = {}) {
   if (!pages.length) throw new RangeError('pages');
   pages.forEach(validatePage);
   signal?.throwIfAborted();
@@ -181,6 +181,14 @@ export async function exportPdf(pages, {signal, onProgress = () => {}} = {}) {
       pdf.setTextColor(color).text(value, x, y, {align});
     },
     async image(photo, x, y, width, height) {
+      // Small, bounded illustrations in an embedded editor can be encoded directly:
+      // deferred canvas callbacks may be paused in a mobile/hidden frame.
+      if (eagerImages) {
+        const jpeg = photo.toDataURL('image/jpeg', 0.9);
+        if (!jpeg.startsWith('data:image/jpeg;base64,')) throw new Error('export_failed');
+        pdf.addImage(jpeg, 'JPEG', x, y, width, height);
+        return;
+      }
       const blob = await canvasBlob(photo, 'image/jpeg', 0.9);
       pdf.addImage(new Uint8Array(await blob.arrayBuffer()), 'JPEG', x, y, width, height);
     },

@@ -529,8 +529,10 @@ async function reviewInvitationMotifs(editor, frame, preview) {
 async function verifyInvitation(page, url) {
   const editor = await openTool(page, url, 'narozeninove-pozvanky');
   const preview = editor.getByRole('img', {name: 'Narozeninová pozvánka k tisku'});
-  const frame = page.frames().find((candidate) => candidate.url().includes('/editors/invitation/'));
+  // In a lazy iframe the preview must load before resolving its real document.
   await preview.waitFor();
+  const frame = page.frames().find((candidate) => candidate.url().includes('/editors/invitation/'));
+  assert.ok(frame, 'Invitation editor document did not load');
   if (writeExamples) {
     const before = await preview.evaluate((canvas) => canvas.toDataURL());
     await editor.getByLabel('Jméno oslavence').fill('Ema');
