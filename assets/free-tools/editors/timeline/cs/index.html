@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; worker-src 'none'">
+  <title>Editor rodinné časové osy</title>
+  <link rel="stylesheet" href="/assets/free-tools/timeline.css">
+  <script type="module" src="/assets/free-tools/editors/timeline.mjs" crossorigin="anonymous"></script>
+</head>
+<body class="tl-editor">
+  <main class="tl-app" id="timeline-app">
+    <p class="tl-initial" id="timeline-loading" role="status">Načítám místní editor…</p>
+    <form class="tl-form" id="timeline-form" autocomplete="off" novalidate hidden>
+      <section class="tl-heading-fields" aria-label="Text plakátu">
+        <label>Nadpis plakátu
+          <input id="poster-title" type="text" maxlength="58" autocomplete="off" spellcheck="false">
+        </label>
+        <label>Podnadpis <small>volitelný</small>
+          <input id="poster-subtitle" type="text" maxlength="46" autocomplete="off" spellcheck="false">
+        </label>
+      </section>
+      <div class="tl-workbench">
+        <section class="tl-preview-panel" aria-labelledby="poster-preview-title">
+          <div class="tl-preview-head">
+            <div><p class="tl-kicker">ŽIVÝ NÁHLED</p><h2 id="poster-preview-title">Plakát</h2></div>
+            <div class="tl-print-options">
+              <label>Formát papíru<select id="paper-size"><option value="a4">A4</option><option value="a3">A3</option></select></label>
+              <label>Orientace<select id="poster-orientation"><option value="portrait">Na výšku</option><option value="landscape">Na šířku</option></select></label>
+            </div>
+          </div>
+          <p class="tl-poster-instructions" id="poster-help">Uzel můžete chytit a posunout. Na klávesnici použijte Tab a šipky, se Shift po větších krocích.</p>
+          <div class="tl-poster-wrap">
+            <svg id="timeline-poster" xmlns="http://www.w3.org/2000/svg" aria-label="Interaktivní náhled rodinné časové osy" aria-describedby="poster-help" data-orientation="portrait"></svg>
+          </div>
+          <div class="tl-layout-buttons">
+            <button type="button" class="tl-secondary" id="reset-node" disabled>Vrátit vybraný uzel</button>
+            <button type="button" class="tl-secondary" id="reset-layout" disabled>Vrátit celé rozložení</button>
+          </div>
+          <p class="tl-small" id="layout-status" role="status" aria-live="polite">Pro výšku a šířku se polohy drží zvlášť.</p>
+        </section>
+        <div class="tl-edit-panel">
+          <section aria-labelledby="edit-people-title" class="tl-field-panel">
+            <div class="tl-field-head">
+              <div><p class="tl-kicker">BAREVNÁ VLÁKNA</p><h2 id="edit-people-title">Kdo do příběhu patří</h2></div>
+              <button type="button" class="tl-secondary" id="add-person">＋ Přidat člena</button>
+            </div>
+            <div id="timeline-people"></div>
+          </section>
+          <section aria-labelledby="edit-milestones-title" class="tl-field-panel">
+            <div class="tl-field-head">
+              <div><p class="tl-kicker">BODY NA OSE</p><h2 id="edit-milestones-title">Rodinné milníky</h2></div>
+              <button type="button" class="tl-secondary" id="add-milestone">＋ Přidat milník</button>
+            </div>
+            <p class="tl-small">Můžete zadat rok nebo datum. Milníky se řadí podle data, i když je na plakátu posunete.</p>
+            <div id="timeline-milestones"></div>
+          </section>
+        </div>
+      </div>
+      <section class="tl-export" aria-label="Stažení PDF">
+        <div><h2>Váš příběh na papíře</h2><p>Jména, data ani vzpomínky se nikam neodesílají. PDF vzniká přímo v tomto prohlížeči.</p></div>
+        <button type="button" class="tl-button" id="prepare-timeline-pdf">Připravit PDF</button>
+        <a class="tl-button" id="download-timeline-pdf" download="rodinna-casova-osa.pdf" hidden>Stáhnout PDF</a>
+        <p class="tl-small tl-export-note" id="timeline-export-status" role="status" aria-live="polite"></p>
+        <p class="tl-alert" id="timeline-alert" role="alert" hidden></p>
+      </section>
+    </form>
+  </main>
+</body>
+</html>

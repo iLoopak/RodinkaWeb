@@ -17,7 +17,7 @@ class SiteHandler(SimpleHTTPRequestHandler):
 
     def end_headers(self):
         path = urlsplit(self.path).path
-        if path.startswith("/assets/free-tools/") or path == "/assets/fonts/manrope-latin-ext-500-800.woff2":
+        if path.startswith("/assets/free-tools/") or path in {"/assets/fonts/manrope-latin-ext-500-800.woff2", "/assets/fonts/sacramento-regular.woff"}:
             self.send_header("Access-Control-Allow-Origin", "*")
         super().end_headers()
 

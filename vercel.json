@@ -36,6 +36,10 @@
       "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }]
     },
     {
+      "source": "/assets/fonts/sacramento-regular.woff",
+      "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }]
+    },
+    {
       "source": "/assets/free-tools/editors/:tool/:locale",
       "headers": [
         { "key": "Content-Security-Policy", "value": "frame-ancestors 'self'" },
