@@ -85,9 +85,18 @@ async function go(browser,base,name,contextOptions){
   assert.equal(await editor.getByLabel('Třetí schovka').locator(`option[value="${route[0]}"]`).isDisabled(),true);
   if(name==='ink')await editor.getByLabel('Tisková verze').selectOption('ink');
 
-  await ready.click();
+  assert.equal(await editor.getByLabel('Počet dětí').inputValue(),String(party.length));
+  for (const [i,value] of party.entries())
+    assert.equal(await editor.getByLabel(`Jméno dítěte ${i+1}`,{exact:true}).inputValue(),value);
+  // Focus the button after the iframe changes height. Exercise both keyboard and touch.
+  if(name==='color')await ready.press('Enter');
+  else await ready.tap();
   const link=editor.getByRole('link',{name:'Stáhnout PDF'});
-  await link.waitFor({timeout:15000});
+  const exportResult=await Promise.race([
+    link.waitFor({timeout:15000}).then(()=>({ready:true})),
+    editor.getByRole('alert').waitFor({timeout:15000}).then(async()=>({ready:false,error:await editor.getByRole('alert').innerText()})),
+  ]).catch(async(e)=>({ready:false,error:await editor.locator('#export-status').innerText(),cause:e.message}));
+  assert.equal(exportResult.ready,true,JSON.stringify(exportResult));
   const [delivery]=await Promise.all([page.waitForEvent('download'),link.press('Enter')]);
   assert.equal(delivery.suggestedFilename(),'detektivka-perina-v-sesti-backorach.pdf');
   const bytes=await readFile(await delivery.path());

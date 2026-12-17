@@ -1,4 +1,5 @@
 /* A little storybook inside the existing Rodinka token system. */
+.det-html{scroll-behavior:auto}
 .det-site{background:var(--app-background);overflow-x:clip}
 .det-width{width:min(1112px,calc(100% - 48px));margin-inline:auto}
 .det-top{border-bottom:1px solid var(--border-subtle);background:var(--surface-paper)}
@@ -92,4 +93,3 @@
   .det-frame .det-field-grid{grid-template-columns:1fr;gap:10px}
   .det-children[data-count="1"] .det-field{grid-column:auto}
 }
-@media (prefers-reduced-motion:reduce){.det-site{scroll-behavior:auto}}

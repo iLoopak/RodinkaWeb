@@ -159,7 +159,7 @@ updateRoute();
 form.hidden=false;
 if(window.parent!==window){
   const report=()=>{
-    window.parent.postMessage({type:'rodinka-detective-height',height:Math.ceil(form.getBoundingClientRect().bottom+2)},'*');
+    window.parent.postMessage({type:'rodinka-detective-height',height:Math.ceil(form.offsetTop+form.offsetHeight+2)},'*');
   };
   new ResizeObserver(report).observe(form);
   document.fonts?.ready.then(report);
