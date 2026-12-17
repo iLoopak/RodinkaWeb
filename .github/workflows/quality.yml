@@ -50,6 +50,7 @@ jobs:
           node tools/test_free_tools_browser.cjs
           node tools/test_family_tools_pages.cjs
           node tools/test_detective_browser.cjs
+          node tools/test_detective_portraits_browser.cjs
       - name: Verify localized previews, painting, downloads and sharing
         timeout-minutes: 3
         run: node tools/test_tool_locales_browser.cjs

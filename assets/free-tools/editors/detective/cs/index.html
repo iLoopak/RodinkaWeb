@@ -25,16 +25,16 @@
           </div>
           <div class="det-field-grid det-children" id="children"></div>
         </div>
-        <p class="det-help">Stačí křestní jméno nebo přezdívka. Každé dítě dostane vlastní značku.</p>
+        <p class="det-help">Stačí křestní jméno nebo přezdívka. Každé dítě dostane vlastní značku. Fotky jsou volitelné a objeví se jen na úvodním listu pro děti.</p>
         <div class="det-field-grid det-extras">
           <div class="det-field">
             <label for="adult">Kdo zadává případ? <span>Volitelné</span></label>
-            <input id="adult" type="text" maxlength="36" placeholder="např. babi Jitka" autocapitalize="words" spellcheck="false">
+            <input id="adult" type="text" maxlength="36" placeholder="např. babi Jitka" autocapitalize="words" spellcheck="false" autocomplete="off">
             <p class="det-help">Když nevyplníte, případu se ujme inspektorka Tlapka.</p>
           </div>
           <div class="det-field">
             <label for="location">Město nebo čtvrť <span>Volitelné</span></label>
-            <input id="location" type="text" maxlength="36" placeholder="např. Malenovice" autocapitalize="words" spellcheck="false">
+            <input id="location" type="text" maxlength="36" placeholder="např. Malenovice" autocapitalize="words" spellcheck="false" autocomplete="off">
             <p class="det-help">Jen jako název okrsku, bez ulice nebo adresy.</p>
           </div>
         </div>
@@ -75,7 +75,8 @@
           <button type="button" class="det-button" id="prepare-pdf">Připravit PDF</button>
           <a class="det-button" id="download-pdf" download="detektivka-perina-v-sesti-backorach.pdf" hidden>Stáhnout PDF</a>
         </div>
-        <p class="det-help" id="export-status" role="status" aria-live="polite">5 listů A4 v jednom souboru. Údaje zůstávají v tomto prohlížeči.</p>
+        <p class="det-help">Jména, fotky a schovky se nikam neodesílají. PDF vzniká přímo v tomto prohlížeči.</p>
+        <p class="det-help" id="export-status" role="status" aria-live="polite">5 listů A4 v jednom souboru.</p>
       </div>
     </form>
   </main>

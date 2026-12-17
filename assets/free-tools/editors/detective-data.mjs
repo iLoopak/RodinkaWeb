@@ -6,7 +6,7 @@ export const HIDING_SPOTS = Object.freeze(Object.fromEntries([
     'Nejsem postel, ale na pohádku se na mě vejde celá rodina.'],
   ['toy', 'Plyšový medvídek', 'Vedle plyšového medvídka na zemi nebo jiné nízké ploše.',
     'Mám tlapky, kulaté uši a vždycky čas na obejmutí.'],
-  ['chair', 'Židle', 'Na volný sedák. Děti nemají na židli lézt ani ji posouvat.',
+  ['chair', 'Židle', 'Na nízký sedák. Dílky přikryjte listem. Bez lezení a posouvání židle.',
     'Mám opěradlo, a přesto mě záda nikdy nebolí.'],
   ['pillow', 'Polštář', 'Pod růžek viditelného polštáře v dosahu, ne do povlaku.',
     'Večer na mě položíš hlavu. Ráno mi po ní zůstane důlek.'],
@@ -27,7 +27,7 @@ export const HIDING_SPOTS = Object.freeze(Object.fromEntries([
 export const DEFAULT_ROUTE = Object.freeze(['sofa', 'chair', 'pillow', 'towel', 'shoe', 'book']);
 export const TEAM_MARKS = Object.freeze(['star', 'moon', 'diamond', 'drop']);
 export const MARK_NAMES = Object.freeze(['hvězda', 'měsíc', 'kosočtverec', 'kapka']);
-export const CLUE_KINDS = Object.freeze(['evidence', 'shadow', 'maze', 'coloring', 'key', 'seal']);
+export const CLUE_KINDS = Object.freeze(['evidence', 'shadow', 'maze', 'coloring', 'key', 'fold']);
 export const PIECE_STOPS = Object.freeze([0, 2, 4, 5]);
 /** A, B, C, D are labels outside the cut line, not answers on the pieces. */
 export const TILE_ORDER = Object.freeze([2, 0, 3, 1]);
@@ -83,6 +83,6 @@ export function prepareDetectiveCase(input) {
 }
 
 export const SCRIPT = Object.freeze({
-  intro: 'Přes chodbu přecupitala peřina! Koukal z ní roh obálky a šest pruhovaných bačkor. Pak něco cinklo a z okna vypadly čtyři papírové dílky. Kdo se pod peřinou schoval? Vydejte se po stopách, najděte všechny čtyři dílky a přineste je sem.',
+  intro: 'Přes chodbu přecupitala peřina! Koukal z ní roh obálky a šest pruhovaných bačkor. Zůstaly po ní inkoustové šlápoty. Pak cink! Z okna vypadly čtyři papírové dílky. Kdo se pod peřinou schoval? Vydejte se po stopách, najděte všechny čtyři dílky a přineste je sem.',
   ending: 'Tři myší pošťačky! Schovaly se, aby nezvedly rámus, a přišly doručit zásilku právě pro váš tým. Předejte dětem doručenku. Dobírka je jedno obří zívnutí.',
 });

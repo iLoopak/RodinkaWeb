@@ -1,67 +1,72 @@
 import {contour, ellipse, scaled, shape, softRect, stroke, twinkle} from './detective-art.mjs';
 
 export const SCENE = Object.freeze({width:184, height:92});
-export const MAZE_PASSAGE_MM = 10.4;
+export const MAZE_PASSAGE_MM = 9.2;
 const room = (g,p) => softRect(g,0,0,184,92,5,p.cream,null);
+const EVIDENCE_SLOTS=Object.freeze([[45,43,39],[90,41,40],[136,40,41]]);
 
-function patch(g,x,y,w,p){
-  const d=scaled(g,x,y,w/30);
-  contour(d,[[0,1],[27,0],[30,4],[25,7],[29,11],[24,14],[27,17],[0,19]],p.rose,p.outline,1.3);
-  for(const a of [5,12,19])d.line(a,2,a+1.5,16,p.ink,1.55);
-  d.circle(2.4,15,1.05,p.ink);
+// Wet slipper marks. The paired prints stay together and curve into a single hiding spot.
+export function nightTrail(correct){
+  const [x,,side]=EVIDENCE_SLOTS[correct], end=[x+side*.42,75];
+  const a=[13,77], b=[end[0]*.37,90], c=[end[0]-15,93];
+  const count=Math.ceil((end[0]-a[0])/7.8)+2;
+  const point=(t)=>a.map((v,i)=>(1-t)**3*v+3*(1-t)**2*t*b[i]+3*(1-t)*t*t*c[i]+t*t*t*end[i]);
+  return Array.from({length:count},(_,i)=>{
+    const t=i/(count-1), [u,v]=point(t);
+    const [left,below]=point(Math.max(0,t-.005));
+    const [right,above]=point(Math.min(1,t+.005));
+    const angle=Math.atan2(above-below,right-left);
+    const shift=i%2?2:-2;
+    return [u-shift*Math.sin(angle),v+shift*Math.cos(angle),angle];
+  });
+}
+function bootPrint(g,x,y,angle,p){
+  const c=Math.cos(angle),s=Math.sin(angle), at=(u,v)=>[x+u*c-v*s,y+u*s+v*c];
+  contour(g,[[-3.4,-1.7],[-2.4,-2.05],[-.8,-1.8],[-.8,1.77],[-2.6,1.8],[-3.4,1.25]].map(q=>at(...q)),p.ink,null);
+  contour(g,[[.02,-1.8],[1.55,-2.12],[3.26,-1.62],[3.82,-.6],[3.66,1.1],[2.46,2],[0.44,1.73]].map(q=>at(...q)),p.ink,null);
+  g.line(...at(1.3,-1.5),...at(1.65,1.48),p.paper,.44);
+  g.line(...at(2.42,-1.4),...at(2.78,1.23),p.paper,.44);
 }
 
 function evidence(g,{choices,correct},p){
   room(g,p);
-  // One continuous room: painted hallway detail, a lit floor, and three everyday objects.
   softRect(g,1,1,182,89.8,5,p.lilac,null);
   g.atmosphere(2.5,2.5,179,87);
-  g.line(3,62,181,62,p.outline,.42);
-  // The loose strip is magnified, and its twin is tied to one object in the room.
-  g.line(25,41,38,53,p.outline,4.8);g.line(25,41,38,53,p.coral,3.1);
-  ellipse(g,17.7,30,13.4,13.4,p.paper,p.outline,1.25);
-  patch(g,9.3,25.5,17,p);
-  // The tag is fastened to exactly one physical object, never an isolated answer column.
-  for(const [i,[x,y,size]] of [[46,48,39],[92,47,39],[137,44,43]].entries()){
-    g.object(choices[i],x,y,size);
-    if(i===correct){
-      const px=x+size*.66, py=y+size*.55;
-      stroke(g,[[x+size*.63,y+size*.57],[px+.8,py+1]],p.ink,.75);
-      patch(g,px,py,15,p);
-    }
-  }
+  for(const [x,y,angle] of nightTrail(correct))bootPrint(g,x,y,angle,p);
+  for(const [i,[x,y,size]] of EVIDENCE_SLOTS.entries())g.object(choices[i],x,y,size);
 }
 
-function torch(g,p){
-  const o=p.outline;
-  shape(g,[9,38],[[12,33],[29,26],[34,24],[42,27],[47,34],[45,39],[36,42],[30,42],[15,47],[10,45],[9,38]],p.teal,o,1.1);
-  contour(g,[[28,26],[37,22],[49,23],[53,37],[45,41],[36,42]],p.coral,o,1.1);
-  ellipse(g,50,30,3.2,7.3,p.sand,o,1.05);
-  g.line(49,25,51,34,p.paper,.8);
-  softRect(g,19,35,9,3.6,1.2,p.cream,o,.55);
-  g.line(13,40,16,44,p.pine,.65);
-  g.line(16,39,19,43,p.pine,.65);
-}
-
+export const FLASHLIGHT_POSE=Object.freeze({x:4,y:34,w:49,h:22,lens:[51.5,42.4]});
 function shadow(g,{choices,target},p){
   softRect(g,0,0,184,92,5,p.night,null);
-  contour(g,[[49,23],[174,6],[181,59],[52,37]],p.sand,null);
-  contour(g,[[53,24],[171,9],[176,54],[55,35]],p.cream,null);
-  g.line(10,79,174,79,p.outline,.85);
-  softRect(g,7,82,170,7,2.4,p.dusk,null);
-  for(const x of [19,164])g.line(x,82,x-1,90,p.outline,1);
-  g.object(target,117,6,45,true);
-  torch(g,p);
-  for(const [i,x] of [47,99,145].entries())g.object(choices[i],x,48,38);
+  // A wall starts beyond the paw. The cone has its point exactly at the glass;
+  // the silhouette and the soft bright pool are on the vertical surface.
+  softRect(g,54,4.5,125,55,2.8,p.dusk,p.outline,.63);
+  g.line(59,55,175,55,p.outline,.6);
+  g.line(61,56.6,171,56.6,p.muted,.55);
+  const lens=FLASHLIGHT_POSE.lens;
+  contour(g,[lens,[120,11],[153,6.6],[172,12],[176,42],[156,54],[114,50]],p.sand,null);
+  ellipse(g,147,30.5,27.8,21.5,p.cream,null);
+  g.object(target,123,7.5,45,true);
+  g.flashlight(FLASHLIGHT_POSE.x,FLASHLIGHT_POSE.y,FLASHLIGHT_POSE.w,FLASHLIGHT_POSE.h);
+  for(const [i,x] of [48,97,145].entries())g.object(choices[i],x,51,36);
+  g.line(11,83,175,83,p.outline,.85);
+  softRect(g,8,84,169,5,1.9,p.dusk,null);
 }
 
 export const MAZE_TRUNK = Object.freeze([[0,2],[1,2],[2,2]]);
 export const MAZE_BRANCHES = Object.freeze([
-  [[2,2],[2,1],[3,1],[3,0],[4,0],[5,0],[5,1],[6,1],[7,1],[7,0],[8,0]],
-  [[2,2],[3,2],[4,2],[4,3],[5,3],[6,3],[6,2],[7,2],[8,2]],
-  [[2,2],[2,3],[2,4],[3,4],[4,4],[5,4],[6,4],[7,4],[7,3],[8,3],[8,4]],
+  [[2,2],[2,1],[3,1],[3,0],[4,0],[5,0],[5,1],[6,1],[6,2],[7,2],[7,1],[8,1],[8,0],[9,0]],
+  [[2,2],[3,2],[3,3],[4,3],[4,2],[5,2],[5,3],[6,3],[7,3],[8,3],[8,2],[9,2]],
+  [[2,2],[2,3],[2,4],[1,4],[1,5],[2,5],[3,5],[3,4],[4,4],[4,5],[5,5],[6,5],[6,4],[7,4],[7,5],[8,5],[9,5]],
 ]);
-const mazePosition=([a,b])=>[30+13*a,16+15*b];
+export const MAZE_SPURS = Object.freeze([
+  [[1,2],[1,1],[1,0],[2,0]],
+  [[6,1],[6,0],[7,0]],
+  [[8,3],[8,4],[9,4]],
+  [[1,4],[0,4],[0,3]],
+]);
+const mazePosition=([a,b])=>[25+13*a,13+13*b];
 
 function guideMouse(g,x,y,p){
   const d=scaled(g,x,y,.26), o=p.outline;
@@ -79,27 +84,28 @@ function guideMouse(g,x,y,p){
 }
 
 export function mazePaths(correct){
-  const entry=[[21,46],...MAZE_TRUNK.map(mazePosition)];
+  const entry=[[16.2,39],...MAZE_TRUNK.map(mazePosition)];
   const forks=MAZE_BRANCHES.map((branch,i)=>{
     const line=branch.map(mazePosition);
     if(i===correct)line.push([152,line.at(-1)[1]]);
     return line;
   });
-  return {entry,forks,exit:forks[correct].at(-1)};
+  const spurs=MAZE_SPURS.map((branch)=>branch.map(mazePosition));
+  return {entry,forks,spurs,exit:forks[correct].at(-1)};
 }
 
 function maze(g,card,p){
   room(g,p);
-  softRect(g,23,4,126,84,5,p.mint,null);
-  for(const [a,b,r] of [[10,17,3],[161,14,2],[169,71,2.7],[10,75,2]])twinkle(g,a,b,r,p);
-  const {entry,forks,exit}=mazePaths(card.correct);
-  // Draw all walls, then all paths. The only overlap is the real junction.
-  for(const points of [entry,...forks])stroke(g,points,p.outline,MAZE_PASSAGE_MM+1.8);
-  for(const points of [entry,...forks])stroke(g,points,p.paper,MAZE_PASSAGE_MM);
-  guideMouse(g,3,36,p);
-  stroke(g,[[23,46],[31,46]],p.outline,.75);
-  stroke(g,[[27.5,43.5],[31,46],[27.5,48.5]],p.outline,.75);
-  g.object(card.target,151,exit[1]-18,31);
+  softRect(g,16,4,135,84,5,p.mint,null);
+  for(const [a,b,r] of [[8,15,2.5],[163,14,2],[171,68,2.6],[8,74,2]])twinkle(g,a,b,r,p);
+  const {entry,forks,spurs,exit}=mazePaths(card.correct);
+  // Render one maze. Adjacent walls are separated by an intentional >2 mm gutter.
+  for(const points of [entry,...forks,...spurs])stroke(g,points,p.outline,MAZE_PASSAGE_MM+1.6);
+  for(const points of [entry,...forks,...spurs])stroke(g,points,p.paper,MAZE_PASSAGE_MM);
+  guideMouse(g,2,29,p);
+  stroke(g,[[20,39],[26,39]],p.outline,.66);
+  stroke(g,[[23,36.8],[26,39],[23,41.2]],p.outline,.66);
+  g.object(card.target,151,exit[1]-14.5,29.5);
 }
 
 // Nine squares across and down. Light guidance dots are not part of the silhouette.
@@ -197,45 +203,55 @@ function key(g,card,p){
   }
 }
 
-function stamp(g,x,y,r,id,p){
-  const base=[p.coral,p.plum,p.teal][id];
-  const a=Array.from({length:16},(_,i)=>[x+r*(i%2?.94:1.04)*Math.cos(i*Math.PI/8),y+r*(i%2?.94:1.04)*Math.sin(i*Math.PI/8)]);
-  contour(g,a,base,p.outline,.62);
-  g.circle(x,y,r*.79,p.cream);
-  if(id===0)paw(g,x-r*.62,y-r*.64,r*1.25,p);
-  else if(id===1){
-    const pts=Array.from({length:10},(_,i)=>[x+(i%2?.24:.58)*r*Math.cos(i*Math.PI/5-Math.PI/2),y+(i%2?.24:.58)*r*Math.sin(i*Math.PI/5-Math.PI/2)]);
-    contour(g,pts,p.ink,null);
-  }else{
-    g.circle(x,y,r*.54,p.ink);g.circle(x+r*.16,y-r*.13,r*.47,p.cream);
-  }
+export const ADDRESS_FOLD=Object.freeze({top:32.5,crease:47.5,bottom:62.5,spriteX:110,spriteSide:57});
+function arrow(g,x,y,ex,ey,p,w=.9){
+  const a=Math.atan2(ey-y,ex-x), h=3, c=Math.cos(a), s=Math.sin(a);
+  stroke(g,[[x,y],[ex,ey]],p.outline,w);
+  stroke(g,[[ex-h*c+2*s,ey-h*s-2*c],[ex,ey],[ex-h*c-2*s,ey-h*s+2*c]],p.outline,w);
 }
 
-function envelope(g,x,y,w,r,i,id,p){
-  const color=[p.rose,p.mint,p.lilac][i], h=27;
-  softRect(g,x,y,w,h,2.5,color,p.outline,.62);
-  stroke(g,[[x+1,y+2],[x+w/2,y+15],[x+w-1,y+2]],p.outline,.66);
-  stamp(g,x+w/2,y+15,r,i,p);
-  g.object(id,x+w-24,y+3,23);
-  g.line(x+3,y+22,x+13,y+22,p.outline,.42);
+function foldedExample(g,p){
+  softRect(g,5,13,72,65,4,p.paper,p.outline,.48);
+  const cx=25, top=30, bottom=57, radius=8;
+  const half=(c,y,sign)=>Array.from({length:15},(_,j)=>[c+radius*Math.cos(j*Math.PI/14),y+sign*radius*Math.sin(j*Math.PI/14)]);
+  contour(g,half(cx,top,-1),p.coral,p.outline,.57);
+  contour(g,half(cx,bottom,1),p.coral,p.outline,.57);
+  for(const y of [top,bottom])g.line(12,y,36,y,p.outline,.55);
+  arrow(g,39,33,39,41,p);
+  arrow(g,39,54,39,46,p);
+  arrow(g,46,43.5,54,43.5,p);
+  g.circle(65,43.5,radius,p.outline);
+  g.circle(65,43.5,radius-.6,p.coral);
+  g.line(61.5,43.5,68.5,43.5,p.paper,.7);
 }
 
-function seal(g,card,p){
+function fold(g,card,p){
+  const {top,crease,bottom,spriteX,spriteSide}=ADDRESS_FOLD;
   room(g,p);
-  softRect(g,2,3,179,84,5,p.rose,null);
-  g.rect(3,76,177,6,p.cream);
-  for(const [a,b,r] of [[13,17,1.4],[139,11,1.7],[171,26,1.2],[88,73,1.5]])twinkle(g,a,b,r,p);
-  // Close-up impression from the torn envelope. Only one delivered envelope matches.
-  contour(g,[[9,34],[42,28],[49,35],[46,41],[52,47],[49,56],[8,62]],p.paper,p.outline,.67);
-  stamp(g,28,44,13,card.correct,p);
-  for(const [i,[x,y]] of [[60,13],[121,34],[64,56]].entries()){
-    envelope(g,x,y,54,6.65,i,card.choices[i],p);
+  softRect(g,2.5,2.5,179,87,5,p.sky,null);
+  foldedExample(g,p);
+
+  // The actual address is the same painted object split at its horizontal midpoint.
+  // Hide this 30 mm paper belt with a 15 mm reverse pleat to reunite the picture.
+  softRect(g,86,3.8,93,85,3.5,p.paper,p.outline,.65);
+  for(const [x,y] of [[91,8],[96,8],[167,84],[172,84]])g.circle(x,y,.8,p.berry);
+  g.rect(87,top,91,bottom-top,p.lilac);
+  for(let x=91;x<177;x+=5.8)g.line(x,top+.5,Math.min(x+10.5,177),bottom-.5,p.plum,.36);
+  for(let x=85;x<180;x+=3.2)g.line(x,crease,Math.min(180,x+1.05),crease,p.outline,.65);
+  for(const y of [top,bottom]){
+    g.line(85,y,180.5,y,p.outline,.56);
+    g.line(3.5,y,7.2,y,p.outline,.56);
+    for(const x of [88.9,175.6])g.rect(x-1.6,y-1.35,3.2,2.7,p.outline);
   }
-  stroke(g,[[117,23],[126,20],[129,21]],p.berry,.65);
-  stroke(g,[[112,77],[124,74],[131,77]],p.berry,.65);
+  g.objectPart(card.target,spriteX,top-spriteSide/2,spriteSide,0);
+  g.objectPart(card.target,spriteX,bottom,spriteSide,1);
+  arrow(g,102.8,top+3,102.8,crease-3,p);
+  arrow(g,102.8,bottom-3,102.8,crease+3,p);
+  arrow(g,164,top+3,164,crease-3,p);
+  arrow(g,164,bottom-3,164,crease+3,p);
 }
 
-const mechanics={evidence,shadow,maze,coloring,key,seal};
+const mechanics={evidence,shadow,maze,coloring,key,fold};
 
 /** Same illustrated surface in the playable PDF and the spoiler-free demo. */
 export function drawClue(native,card,p,x=0,y=0,s=1){
@@ -244,5 +260,7 @@ export function drawClue(native,card,p,x=0,y=0,s=1){
   const g=scaled(native,x,y,s);
   g.object=(id,a,b,side,shadow=false)=>native.object(id,x+a*s,y+b*s,side*s,shadow);
   g.atmosphere=(a,b,w,h)=>native.atmosphere(x+a*s,y+b*s,w*s,h*s);
+  g.flashlight=(a,b,w,h)=>native.flashlight(x+a*s,y+b*s,w*s,h*s);
+  g.objectPart=(id,a,b,side,half)=>native.objectPart(id,x+a*s,y+b*s,side*s,half);
   draw(g,card,p);
 }

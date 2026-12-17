@@ -7,7 +7,7 @@ import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 
 const folder=new URL('../assets/free-tools/detective-art/',import.meta.url);
-const assets=['hero','mosaic','objects','room','sample'];
+const assets=['hero','mosaic','objects','room','sample','flashlight'];
 
 if(process.argv.includes('--check')){
   for(const name of assets){
@@ -16,7 +16,7 @@ if(process.argv.includes('--check')){
       throw new Error(`Invalid art asset: ${name}.webp`);
     }
   }
-  console.log('Verified five local detective art assets.');
+  console.log('Verified six local detective art assets.');
 }else if(process.argv.includes('--write-sample')){
   const {chromium}=createRequire(import.meta.url)('playwright');
   const root=fileURLToPath(new URL('../',import.meta.url));

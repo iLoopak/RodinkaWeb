@@ -1,6 +1,7 @@
 import {DEFAULT_ROUTE, HIDING_SPOTS, LIMITS, MARK_NAMES, prepareDetectiveCase} from './detective-data.mjs';
 import {detectivePages} from './detective-layout.mjs';
 import {makeArtwork} from './detective-artwork.mjs';
+import {makePortrait, printPortrait, releasePortrait} from './detective-portraits.mjs';
 import {exportPdf} from '../document.mjs';
 
 const $=(id)=>document.getElementById(id);
@@ -23,6 +24,97 @@ const initialStatus=status.textContent;
 let outputUrl;
 let job;
 
+const portraitControls=[];
+let pendingPortraits=0;
+
+function makePortraitControl(i){
+  const block=document.createElement('div');
+  block.className='det-portrait';
+  const actions=document.createElement('div');
+  actions.className='det-portrait-actions';
+  const picker=document.createElement('input');
+  picker.type='file';
+  picker.accept='image/jpeg,image/png,image/webp';
+  picker.id=`child-portrait-${i+1}`;
+  picker.hidden=true;
+  const choose=document.createElement('button');
+  const remove=document.createElement('button');
+  for(const button of [choose,remove])button.type='button';
+  remove.hidden=true;
+  remove.textContent='Odebrat';
+  remove.setAttribute('aria-label',`Odebrat fotku dítěte ${i+1}`);
+  const info=document.createElement('span');
+  info.className='det-portrait-info';
+  info.setAttribute('role','status');
+  info.id=`child-portrait-status-${i+1}`;
+  choose.setAttribute('aria-describedby',info.id);
+  const state={block,picker,choose,remove,info,canvas:null,version:0};
+  const labelChoose=()=>{
+    choose.textContent=state.canvas?'Vyměnit fotku':state.loading?'Načítám fotku…':'Přidat fotku';
+    choose.setAttribute('aria-label',`${choose.textContent} dítěte ${i+1}`);
+  };
+  state.clear=()=>{
+    state.version++;
+    state.loading=false;
+    state.canvas?.remove();
+    releasePortrait(state.canvas);
+    state.canvas=null;
+    picker.value='';
+    remove.hidden=true;
+    info.textContent='';
+    labelChoose();
+  };
+  choose.addEventListener('click',()=>picker.click());
+  remove.addEventListener('click',()=>{
+    state.clear();
+    reset();
+    info.textContent='Fotka byla odebrána.';
+    choose.focus();
+  });
+  picker.addEventListener('change',async()=>{
+    const file=picker.files?.[0];
+    picker.value='';
+    if(!file)return;
+    const version=++state.version;
+    pendingPortraits++;
+    state.loading=true;
+    info.textContent='Načítám fotku…';
+    labelChoose();
+    reset();
+    try{
+      const canvas=await makePortrait(file);
+      if(version!==state.version){releasePortrait(canvas);return;}
+      state.canvas?.remove();
+      releasePortrait(state.canvas);
+      state.canvas=canvas;
+      canvas.setAttribute('aria-hidden','true');
+      block.prepend(canvas);
+      remove.hidden=false;
+      info.textContent='Fotka připravena.';
+    }catch(error){
+      if(version!==state.version)return;
+      const messages={
+        portrait_type:'Vyberte fotku JPG, PNG nebo WebP. HEIC nejdřív převeďte na JPG.',
+        portrait_size:'Fotka musí mít nejvýš 15 MB a nesmí být prázdná.',
+        portrait_dimensions:'Fotka je příliš velká. Zkuste ji zmenšit a přidat znovu.',
+        portrait_decode:'Fotku se nepodařilo otevřít. Zkuste jiný soubor.',
+      };
+      info.textContent=(messages[error.message]||messages.portrait_decode)+(state.canvas?' Původní fotka zůstala.':'');
+    }finally{
+      pendingPortraits--;
+      if(version===state.version){
+        state.loading=false;
+        labelChoose();
+      }
+      prepare.disabled=Boolean(job||pendingPortraits);
+    }
+  });
+  labelChoose();
+  actions.append(picker,choose,remove,info);
+  block.append(actions);
+  return state;
+}
+
 const nameInputs=Array.from({length:LIMITS.children},(_,i)=>{
   const field=document.createElement('div');
   const label=document.createElement('label');
@@ -42,7 +134,9 @@ const nameInputs=Array.from({length:LIMITS.children},(_,i)=>{
   hint.id=`child-mark-${i+1}`;
   hint.className='det-help';
   hint.textContent=`Značka: ${MARK_NAMES[i]}`;
-  field.append(label,input,hint); children.append(field);
+  const portrait=makePortraitControl(i);
+  portraitControls.push(portrait);
+  field.append(label,input,hint,portrait.block); children.append(field);
   return input;
 });
 
@@ -57,6 +151,7 @@ function updateChildren(){
     input.disabled=i>=Number(count.value);
     input.parentElement.hidden=input.disabled;
     input.required=!input.disabled;
+    if(input.disabled)portraitControls[i].clear();
   }
 }
 function updateRoute(index){
@@ -81,7 +176,7 @@ function reset(){
   job?.abort();
   job=undefined;
   discardOutput();
-  prepare.disabled=false;
+  prepare.disabled=Boolean(pendingPortraits);
   error.hidden=true;
   error.textContent='';
   for(const input of [...nameInputs,adult,locationField,...route])input.removeAttribute('aria-invalid');
@@ -112,13 +207,13 @@ for(const [i,select] of route.entries())select.addEventListener('change',()=>upd
 // The iframe deliberately has no allow-forms capability. Do not rely on submit events.
 form.addEventListener('submit',(event)=>event.preventDefault());
 form.addEventListener('keydown',(event)=>{
-  if(event.key==='Enter' && !event.isComposing && event.target instanceof HTMLInputElement){
+  if(event.key==='Enter' && !event.isComposing && event.target instanceof HTMLInputElement && event.target.type==='text'){
     event.preventDefault();
     if(!prepare.hidden)prepare.click();
   }
 });
 prepare.addEventListener('click',async()=>{
-  if(job)return;
+  if(job||pendingPortraits)return;
   reset();
   const active=nameInputs.slice(0,Number(count.value));
   const empty=active.find((input)=>!input.value.trim());
@@ -139,10 +234,12 @@ prepare.addEventListener('click',async()=>{
   prepare.disabled=true;
   status.textContent='Připravuji obrázky a detektivní spis…';
   let art;
+  const portraits=[];
   try {
+    for(const state of portraitControls.slice(0,active.length))portraits.push(printPortrait(state.canvas,story.print==='ink'));
     art=await makeArtwork(story.print);
     controller.signal.throwIfAborted();
-    const blob=await exportPdf(detectivePages(story,art),{
+    const blob=await exportPdf(detectivePages(story,art,{portraits}),{
       signal:controller.signal,eagerImages:true,
       onProgress:(done,total)=>{if(job===controller)status.textContent=`Připravuji listy: ${done} / ${total}`;},
     });
@@ -159,11 +256,12 @@ prepare.addEventListener('click',async()=>{
     showError(fieldError(e.message));
   } finally{
     art?.dispose();
-    if(job===controller){job=undefined;prepare.disabled=false;}
+    portraits.forEach(releasePortrait);
+    if(job===controller){job=undefined;prepare.disabled=Boolean(pendingPortraits);}
   }
 });
 window.addEventListener('pagehide',(event)=>{
-  if(!event.persisted){job?.abort();discardOutput();}
+  if(!event.persisted){job?.abort();discardOutput();portraitControls.forEach((state)=>state.clear());}
 });
 
 updateChildren();

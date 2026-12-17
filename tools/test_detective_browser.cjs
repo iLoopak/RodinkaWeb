@@ -129,8 +129,11 @@ async function go(browser,base,name,contextOptions){
   const objectLabels=name==='color'?['Pohovka','Židle','Polštář','Ručník','Teniska','Kniha']:['Kniha','Plyšový medvídek','Batoh','Křeslo','Krabice na hračky','Polštář'];
   for(const [i,item] of objectLabels.entries()) assert.ok(textPages[4].includes(`${i+1}. ${item}`),item);
   assert.match(textPages[0],/Poskládejte okno/);
+  assert.match(textPages[0],/Ouška ohněte za obrázek/);
+  assert.match(textPages[3],/plné čáry k sobě/);
+  assert.match(textPages[4],/vykukuje jen ouško/);
   assert.doesNotMatch(textPages[0],/Tři myší pošťačky|Kam schovat důkazy|Jen dílek D/);
-  for(const [i,title] of ['Záhada v nočním pokoji','Stín v kuželu světla','Bludiště za zdí','Stopy pod tužkou','Klíč k tajné schránce','Poštovní pečeť'].entries()){
+  for(const [i,title] of ['Noční šlápoty','Baterka na chodbě','Bludiště za zdí','Stopy pod tužkou','Klíč k tajné schránce','Pomačkaná adresa'].entries()){
     assert.ok(textPages[1+Math.floor(i/2)].includes(title),title);
   }
   assert.match(textPages[4],/Stopa 2 \+ dílek A/);

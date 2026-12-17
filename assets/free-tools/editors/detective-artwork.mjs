@@ -46,8 +46,8 @@ function copy(source,{ink=false,silhouette=false,paper=false}={}){
 
 export async function makeArtwork(print, {sample=false}={}){
   const ink=print==='ink';
-  const [spritesOriginal,roomOriginal,heroOriginal,mosaicOriginal]=await Promise.all([
-    source('objects'),source('room'),sample?null:source('hero'),sample?null:source('mosaic'),
+  const [spritesOriginal,roomOriginal,heroOriginal,mosaicOriginal,flashlightOriginal]=await Promise.all([
+    source('objects'),source('room'),sample?null:source('hero'),sample?null:source('mosaic'),sample?null:source('flashlight'),
   ]);
   if(spritesOriginal.width!==1800||spritesOriginal.height!==720)throw new Error('export_failed');
   const sprites=copy(spritesOriginal,{ink});
@@ -55,6 +55,7 @@ export async function makeArtwork(print, {sample=false}={}){
   const atmosphere=copy(roomOriginal,{ink,paper:true});
   const cover=heroOriginal?copy(heroOriginal,{ink,paper:true}):null;
   const assembled=mosaicOriginal?copy(mosaicOriginal,{ink}):null;
+  const flashlight=flashlightOriginal?copy(flashlightOriginal,{ink}):null;
   if(assembled&&(assembled.width!==assembled.height||assembled.width%2))throw new Error('export_failed');
 
   function scene(card){
@@ -73,6 +74,12 @@ export async function makeArtwork(print, {sample=false}={}){
         if(index<0)throw new Error('export_failed');
         ctx.drawImage(shadow?black:sprites,index%5*360,Math.floor(index/5)*360,360,360,x,y,side,side);
       },
+      objectPart(id,x,y,side,half){
+        const index=ATLAS_SPOTS.indexOf(id);
+        if(index<0||![0,1].includes(half))throw new Error('export_failed');
+        ctx.drawImage(sprites,index%5*360,Math.floor(index/5)*360+half*180,360,180,x,y,side,side/2);
+      },
+      flashlight(x,y,w,h){if(flashlight)ctx.drawImage(flashlight,x,y,w,h);},
       atmosphere(x,y,w,h){ctx.drawImage(atmosphere,x,y,w,h);},
     };
     drawClue(graphics,card,PALETTES[print]);
@@ -85,6 +92,6 @@ export async function makeArtwork(print, {sample=false}={}){
     return c;
   }
   return {scene,tile,cover,dispose(){
-    for(const c of [sprites,black,atmosphere,cover,assembled].filter(Boolean))c.width=c.height=1;
+    for(const c of [sprites,black,atmosphere,cover,assembled,flashlight].filter(Boolean))c.width=c.height=1;
   }};
 }

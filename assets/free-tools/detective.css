@@ -93,3 +93,11 @@
   .det-frame .det-field-grid{grid-template-columns:1fr;gap:10px}
   .det-children[data-count="1"] .det-field{grid-column:auto}
 }
+
+.det-frame .det-portrait{display:flex;align-items:flex-start;gap:8px;margin-top:8px;min-width:0}
+.det-frame .det-portrait canvas{width:44px;height:44px;flex:none;border-radius:8px}
+.det-frame .det-portrait-actions{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;min-width:0}
+.det-frame .det-portrait button{font:inherit;font-size:.81rem;font-weight:700;min-height:44px;border:1px solid var(--border-default);border-radius:8px;padding:4px 8px;background:var(--surface-base,#fff);color:inherit;cursor:pointer}
+.det-frame .det-portrait [hidden]{display:none}
+.det-frame .det-portrait-info{width:100%;font-size:.77rem;line-height:1.35;color:var(--text-muted)}
+.det-frame .det-portrait-info:empty{display:none}
