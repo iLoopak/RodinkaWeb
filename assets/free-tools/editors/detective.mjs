@@ -143,7 +143,7 @@ prepare.addEventListener('click',async()=>{
     art=await makeArtwork(story.print);
     controller.signal.throwIfAborted();
     const blob=await exportPdf(detectivePages(story,art),{
-      signal:controller.signal,
+      signal:controller.signal,eagerImages:true,
       onProgress:(done,total)=>{if(job===controller)status.textContent=`Připravuji listy: ${done} / ${total}`;},
     });
     if(job!==controller || controller.signal.aborted)return;

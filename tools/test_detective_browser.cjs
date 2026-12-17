@@ -42,6 +42,19 @@ function pdfFacts(bytes,expectColor){
 
 async function go(browser,base,name,contextOptions){
   const context=await browser.newContext({...contextOptions,acceptDownloads:true});
+  if(name==='ink'){
+    // Reproduce a throttled mobile frame where deferred JPEG encoding never completes.
+    // The detective has small, bounded canvases and must not wait on those callbacks.
+    await context.addInitScript(()=>{
+      if(!location.pathname.endsWith('/editors/detective/cs/'))return;
+      const toBlob=HTMLCanvasElement.prototype.toBlob;
+      HTMLCanvasElement.prototype.toBlob=function(callback,type,quality){
+        if(type==='image/jpeg')return;
+        return toBlob.call(this,callback,type,quality);
+      };
+      window.__detectiveDeferredEncodingPaused=true;
+    });
+  }
   const page=await context.newPage();
   const requests=[],pageErrors=[];
   page.on('pageerror',(error)=>pageErrors.push(error.message));
@@ -63,6 +76,7 @@ async function go(browser,base,name,contextOptions){
 
   const editor=page.frameLocator('[data-detective-builder]');
   const frame=page.frames().find((frame)=>frame.url().includes('/editors/detective/cs/'));
+  if(name==='ink')assert.equal(await frame.evaluate(()=>window.__detectiveDeferredEncodingPaused),true);
   const ready=editor.getByRole('button',{name:'Připravit PDF'});
   await ready.waitFor();
   if(name==='color'){
