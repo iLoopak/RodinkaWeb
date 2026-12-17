@@ -1,32 +1,48 @@
 # Dětská detektivka — český náhled
 
 Cesta: `/nastroje/detska-detektivka/`. První případ „Peřina v šesti bačkorách“.
-Náhled se nezobrazuje v katalogu, sitemapě ani místních odkazech; má
-`noindex, nofollow`. To není ochrana přístupem, náhled není určen k šíření před
-přejímkou. Neobsahuje účet, platbu ani tlačítko nákupu.
+Náhled se nezobrazuje v katalogu ani sitemapě; má `noindex, nofollow`. To není
+ochrana přístupem. Neobsahuje účet, platbu ani tlačítko nákupu.
 
-## Materiály
+## Pět listů, šest odlišných stop
 
-- PDF má pět jednostranných A4 listů na výšku. První je pro dospělého, s úvodem,
-  mapou umístění a vystřihovací doručenkou. První dětskou kartu dospělý předá,
-  další tři schová na zvolená odlišná místa. Děti sbírají všechny čtyři listy.
-- Obrázkové úlohy používají tvar a kontrast, ne barvu nebo čtení. Volitelná
-  čtenářská varianta přidá krátké slovní hádanky na stejné trase. Nejméně jeden
-  dospělý přečte úvod a nakonec pomůže vystřihnout čtyři dílky.
-- Úsporná varianta přímo používá šedou paletu. Barevnou lze také tisknout
-  černobíle. Nastavení: A4, jednostranně, měřítko 100 %, bez vlastního záhlaví.
-- Před uveřejněním doporučujeme ověřit tisk na domácí tiskárně, složení se
-  skutečným nečtenářem a stažení na skutečném iPhonu; emulace viewportu není
-  Safari. Současný preview neměří délku hry ani dobu instalace fyzických stop.
+1. **Start pro děti**: úvod k přečtení, tým a celé prázdné okno pro čtyři nalezené dílky.
+2. **Stopy 1 a 2**: najít útržek peřiny v malované místnosti a podle baterky poznat stín.
+3. **Stopy 3 a 4**: projít jediné průchozí bludiště a vybarvováním tlapek odhalit tvar.
+4. **Stopy 5 a 6**: vystřihnout papírový klíč a vyzkoušet zámek, potom porovnat pečeti.
+5. **Tajný rodičovský list**: šest skutečných schovek v pořadí, čtyři samostatné dílky,
+   krátké rozuzlení a odtrhávací doručenka.
 
-## Architektura a ověření
+Dospělý rozstřihne tři páry karet napůl, pak vystřihne čtyři čtverce z poslední
+strany. Děti dostanou první kartu, schovají se karty 2–6. Dílky A/B/C/D se přidají
+k nálezům 1/3/5/6. Poslední schovka obsahuje jen poslední dílek; děti se s ním
+vrátí k listu s oknem. Nůžky má na starosti dospělý. U páté úlohy vystřihne klíč.
 
-Ručně udržovaná podstránka má stávající Rodinka tokeny a písmo, ale je
-záměrně bez integračních skriptů marketingu. Editor je neprůhledný iframe
-s `allow-scripts allow-downloads` a zákazem spojení i odesílání formuláře.
-Výšku hlásí jako samotné číslo. Osobní text se nepřenáší do URL, storage,
-telemetrie ani rodičovské stránky. Výstup je lokální Blob z existujícího
-vektorového PDF modulu; objektová URL se ruší při editaci nebo opuštění stránky.
+Šest míst má okamžitě hratelné předvolby. Když už zvolený předmět znovu
+vyberete, vzájemně se prohodí. Hádanky používají stejný výběr předmětů jako
+klíč dospělého. Význam nesmí záviset na barvě ani čtení; volitelný text
+doplňuje stejnou trasu. Nastavení tisku: A4, jednostranně, měřítko 100 %,
+bez vlastního záhlaví. Papírové dílky obkreslují rámeček 2 × 43,5 mm na
+každou stranu v okně; barevný obraz má přesně čtyři čtvrtiny.
+
+Před vydáním ověřte fyzický tisk, skládání a skutečnou hru s dítětem.
+Emulovaný telefon v Chromium není skutečný iOS Safari.
+
+## Ilustrace, soukromí a ověření
+
+Originální ImageGen ilustrace noční chodby, deseti běžných předmětů a
+rozuzlení jsou oříznuté a optimalizované jako WebP. Shodný průhledný výřez
+předmětu se používá pro plnou malbu i pro přesný stín. Bludiště, střihové
+tvary, mřížka a sestavení zůstávají deterministické. V exportu se malby
+zpracují po kartách při 254 DPI, text a střihové značky zůstávají vektory.
+Černobílá varianta dynamicky odbarví a zesvětlí ilustrace. Úplný obraz
+rozuzlení se stáhne až při výrobě vlastního PDF, ne v úvodu či ukázce.
+
+Podstránka má Rodinka tokeny a písmo, bez marketingových integračních
+skriptů. Editor je neprůhledný iframe s `allow-scripts allow-downloads`
+a zákazem spojení i odesílání formuláře. Načítá pouze lokální statické
+asset URL. Výšku hlásí jako samotné číslo. Osobní text nejde do URL,
+storage, telemetrie ani rodičovské stránky. Výstup je lokální Blob.
 
 ```sh
 python tools/serve_site.py
@@ -34,8 +50,9 @@ node tools/build_detective_art.mjs --check
 node --test tools/test_detective.mjs
 # Playwright v NODE_PATH, Chromium volitelně přes RODINKA_BROWSER
 node tools/test_detective_browser.cjs
+# Pouze po změně kresby první stopy:
+node tools/build_detective_art.mjs --write-sample
 ```
 
 `RODINKA_DETECTIVE_REVIEW` může při browser testu uložit zkušební PDF a snímky
-s fiktivními daty mimo checkout. Ilustrace jsou vektorové a verzované:
-`node tools/build_detective_art.mjs` obnoví náhled a spoiler-free ukázku.
+s fiktivními daty mimo checkout.

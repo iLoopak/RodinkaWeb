@@ -50,12 +50,14 @@ async function go(browser,base,name,contextOptions){
   await page.getByRole('heading',{name:'Kdo prošel vaším bytem v šesti bačkorách?'}).waitFor();
   assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'noindex, nofollow');
   assert.match(await page.locator('main').innerText(),/PDF s pěti listy A4/);
+  assert.match(await page.locator('main').innerText(),/šest karet/);
+  assert.ok(requests.every(([url])=>!url.includes('mosaic.webp')));
   assert.doesNotMatch(await page.locator('main').innerText(),/myší pošťačky|dobírka/i);
   await page.getByRole('link',{name:'Zkusit jednu stopu'}).click();
   await page.getByText('Zkontrolovat odpověď').click();
-  await page.getByText(/První schovka je u pohovky/).waitFor();
+  await page.getByText(/první schovka u pohovky/).waitFor();
   await page.getByText('Zkontrolovat odpověď').click();
-  assert.ok(await page.locator('.det-sample img').evaluate((img)=>img.complete && img.naturalWidth===720));
+  assert.ok(await page.locator('.det-sample img').evaluate((img)=>img.complete && img.naturalWidth===920));
   await page.getByRole('link',{name:'Vytvořit detektivku'}).click();
   assert.equal(new URL(page.url()).hash,'#pripravit');
 
@@ -78,11 +80,19 @@ async function go(browser,base,name,contextOptions){
     await editor.getByLabel('Město nebo čtvrť Volitelné').fill('České Budějovice');
     await editor.getByLabel('Typ hádanek').selectOption('reader');
   }
-  const route=name==='color'?['book','towel','shoe']:['bag','hat','chair'];
-  for(const [idx,label] of ['První schovka','Druhá schovka','Třetí schovka'].entries()){
-    await editor.getByLabel(label).selectOption(route[idx]);
+  const routeNames=['První schovka','Druhá schovka','Třetí schovka','Čtvrtá schovka','Pátá schovka','Poslední schovka'];
+  const route=name==='color'?['sofa','chair','pillow','towel','shoe','book']:['book','toy','bag','armchair','box','pillow'];
+  if(name==='ink'){
+    // Reordering a used object automatically swaps it out of its former slot.
+    await editor.getByLabel('První schovka').selectOption('book');
+    assert.equal(await editor.getByLabel('Poslední schovka').inputValue(),'sofa');
+    assert.match(await editor.locator('#route-status').innerText(),/prohodily/);
+    for(const [idx,label] of routeNames.entries())await editor.getByLabel(label).selectOption(route[idx]);
   }
-  assert.equal(await editor.getByLabel('Třetí schovka').locator(`option[value="${route[0]}"]`).isDisabled(),true);
+  for(const [idx,label] of routeNames.entries()){
+    assert.equal(await editor.getByLabel(label).inputValue(),route[idx]);
+    assert.equal(await editor.getByLabel(label).locator('option[value="hat"]').count(),0);
+  }
   if(name==='ink')await editor.getByLabel('Tisková verze').selectOption('ink');
 
   assert.equal(await editor.getByLabel('Počet dětí').inputValue(),String(party.length));
@@ -102,16 +112,24 @@ async function go(browser,base,name,contextOptions){
   const bytes=await readFile(await delivery.path());
   const textPages=pdfFacts(bytes,name==='color');
   for(const id of party)assert.ok(textPages[0].includes(id),id);
-  for(const [i,item] of (name==='color'?['Kniha','Ručník','Teniska']:['Batoh','Čepice','Židle']).entries())
-    assert.ok(textPages[0].includes(`Karta ${i+2}: ${item}`),item);
+  const objectLabels=name==='color'?['Pohovka','Židle','Polštář','Ručník','Teniska','Kniha']:['Kniha','Plyšový medvídek','Batoh','Křeslo','Krabice na hračky','Polštář'];
+  for(const [i,item] of objectLabels.entries()) assert.ok(textPages[4].includes(`${i+1}. ${item}`),item);
+  assert.match(textPages[0],/Poskládejte okno/);
+  assert.doesNotMatch(textPages[0],/Tři myší pošťačky|Kam schovat důkazy|Jen dílek D/);
+  for(const [i,title] of ['Záhada v nočním pokoji','Stín v kuželu světla','Bludiště za zdí','Stopy pod tužkou','Klíč k tajné schránce','Poštovní pečeť'].entries()){
+    assert.ok(textPages[1+Math.floor(i/2)].includes(title),title);
+  }
+  assert.match(textPages[4],/Stopa 2 \+ dílek A/);
+  assert.match(textPages[4],/Stopa 4 \+ dílek B/);
+  assert.match(textPages[4],/Stopa 6 \+ dílek C/);
+  assert.match(textPages[4],/Jen dílek D/);
   if(name==='color'){
     for(const id of secretData)assert.ok(textPages[0].includes(id),id);
-    assert.match(textPages[1],/Záhada pro čtenáře.*listů/);
+    assert.match(textPages[1],/Navíc pro čtenáře.*pohádku/);
   }else{
     assert.match(textPages[0],/Inspektorka Tlapka/);
-    assert.doesNotMatch(textPages[1],/Záhada pro čtenáře/);
+    assert.doesNotMatch(textPages[1],/Navíc pro čtenáře/);
   }
-  assert.match(textPages[4],/Poskládejte okno/);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   await page.waitForFunction(()=>Number(document.querySelector('[data-detective-builder]').height)!==910);
   assert.deepEqual(await frame.evaluate(()=>{

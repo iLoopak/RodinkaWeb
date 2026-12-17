@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/assets/free-tools/detective.css">
   <title>Připravit vlastní detektivku | Rodinka</title>
@@ -41,12 +41,18 @@
       </fieldset>
       <fieldset>
         <legend><span class="det-step" aria-hidden="true">2</span> Kde doma schováte karty?</legend>
-        <p class="det-help det-fieldset-help">Vyberte tři různé předměty, na které děti bezpečně dosáhnou. Hádanky v PDF se podle nich změní.</p>
+        <p class="det-help det-fieldset-help">Šest schovek už je předvolených. Pokud některou doma nemáte, vyberte jinou. Dvě schovky spolu můžete prohodit přímo v nabídce.</p>
         <div class="det-field-grid det-route">
           <div class="det-field"><label for="hide-1">První schovka</label><select id="hide-1"></select></div>
           <div class="det-field"><label for="hide-2">Druhá schovka</label><select id="hide-2"></select></div>
+
           <div class="det-field"><label for="hide-3">Třetí schovka</label><select id="hide-3"></select></div>
+          <div class="det-field"><label for="hide-4">Čtvrtá schovka</label><select id="hide-4"></select></div>
+          <div class="det-field"><label for="hide-5">Pátá schovka</label><select id="hide-5"></select></div>
+          <div class="det-field"><label for="hide-6">Poslední schovka</label><select id="hide-6"></select></div>
         </div>
+        <p class="det-help">Předměty mají být na různých místech a bezpečně v dosahu dětí.</p>
+        <p class="visually-hidden" id="route-status" role="status" aria-live="polite"></p>
       </fieldset>
       <fieldset>
         <legend><span class="det-step" aria-hidden="true">3</span> Jak chcete hrát a tisknout?</legend>

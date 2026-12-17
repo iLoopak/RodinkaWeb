@@ -1,26 +1,22 @@
-import {paperSize, wrapText} from '../document.mjs';
-import {CARD_MARKS, HIDING_SPOTS, SCRIPT, TEAM_MARKS, TILE_ORDER} from './detective-data.mjs';
-import {caseMark, objectIcon, PALETTES, printTile, puzzleArt, runawayQuilt, softRect, teamMark} from './detective-art.mjs';
+import {paperSize, translatedGraphics, trimMarks, wrapText} from '../document.mjs';
+import {HIDING_SPOTS, SCRIPT, TEAM_MARKS, TILE_ORDER, TILE_SIZE} from './detective-data.mjs';
+import {envelopeMark, contour, PALETTES, softRect, stroke, teamMark, twinkle} from './detective-art.mjs';
+import {SCENE} from './detective-puzzles.mjs';
 
-const headings = ['Podezřelé šlápoty', 'Co svítí ve tmě?', 'Nit, která utekla', 'Poskládejte okno'];
+const headings = ['Záhada v nočním pokoji', 'Stín v kuželu světla', 'Bludiště za zdí', 'Stopy pod tužkou', 'Klíč k tajné schránce', 'Poštovní pečeť'];
 const instructions = [
-  'Porovnejte podrážky. Která cestička patří bačkoře z obrázku?',
-  'Podívejte se do světla baterky. Který předmět vrhá takový stín?',
-  'Sledujte prstem nit, která vede z peřiny. U čeho končí?',
-  'Poproste dospělého o vystřižení čtyř dílků. Položte je k sobě podle obrázku.',
+  'Někde v pokoji zůstala stejná pruhovaná látka. Který předmět ji má?',
+  'Baterka na stěně odhalila stín. Ke kterému předmětu patří?',
+  'Pomozte myšímu detektivovi ven. Mezi zdmi veďte prst až ke schovce.',
+  'Vybarvěte jen políčka s tlapkou. Jaký předmět se z nich objevil?',
+  'Dospělý vystřihne klíč. Přiložte ho k zámkům. Ke kterému pasuje?',
+  'Velká pečeť je otisk z obálky. Která obálka má stejnou značku?',
 ];
-const basicCallouts = [
-  'Stejné stopy patří k sobě. Najděte doma předmět pod nimi.',
-  'Najděte doma předmět, který má stejný tvar jako stín.',
-  'Sledujte nit až k předmětu. U stejného hledejte další kartu.',
-  'Až se ukáže, co peřina schovává, požádejte o doručenku.',
-];
-const pageNotes = [
-  'Dílek si schovejte. Je ze stejného okna jako ostatní.',
-  'Nezahazujte ani první kartu. Dílky budete potřebovat.',
-  'Už zbývá jen jedna stopa. Všechny dílky držte pohromadě.',
-  'Značky v rozích ukážou, jak k sobě dílky patří.',
-];
+
+export const SHEET_COUNT = 5;
+export const CHILD_FRAME = Object.freeze({x:61.5, y:150, size:TILE_SIZE*2});
+export const TILE_ROW = Object.freeze({x:13, y:205, gap:3.3, size:TILE_SIZE});
+export const CARD_CUT = 148.5;
 
 function text(g,value,x,y,p,size=3.45,color=p.ink,align='left'){
   g.text(value,x,y,{size,color,align});
@@ -50,96 +46,146 @@ function dash(g,x,y,xx,yy,color,size=.34){
     g.line(x+dx*n,y+dy*n,x+dx*t,y+dy*t,color,size);
   }
 }
-
 function cutOutline(g,x,y,w,h,p){
   for(const args of [[x,y,x+w,y],[x+w,y,x+w,y+h],[x+w,y+h,x,y+h],[x,y+h,x,y]])dash(g,...args,p.muted);
 }
-
 function footer(g,p,n){
   g.line(13,286,197,286,p.outline,0.3);
   text(g,'Rodinka / Dětská detektivka na doma',13,291,p,2.6,p.muted);
-  text(g,`${n} / 5`,197,291,p,2.6,p.muted,'right');
+  text(g,`${n} / ${SHEET_COUNT}`,197,291,p,2.6,p.muted,'right');
 }
 
-function introPage(g,story,p){
-  const paperInk=story.print==='ink'?p.ink:p.paper;
-  softRect(g,13,12,184,70,5,p.night,null);
-  text(g,'TAJNÝ LIST PRO DOSPĚLÉHO',19,21,p,3.3,story.print==='ink'?p.ink:p.stars);
-  text(g,'Peřina v šesti',19,37,p,10.4,paperInk);
-  text(g,'bačkorách',19,49,p,10.4,paperInk);
-  runawayQuilt(g,102,30,95,p);
-  block(g,`Případ zadává: ${story.investigator}`,19,58,p,{width:90,size:3.4,leading:4.15,cap:2,color:paperInk});
-  if(story.location)block(g,`Okrsek: ${story.location}`,19,67,p,{width:90,size:3.4,leading:4.15,cap:2,color:paperInk});
-  text(g,'Tento list dětem zatím neukazujte.',19,78,p,3.15,paperInk);
-  text(g,'Detektivní tým',13,91,p,5.25);
+function namesGrid(g,story,p,{y,x=13,w=184,fill=true}){
+  const width=(w-3)/2;
   for(const [i,name] of story.children.entries()){
-    const x=13+(i%2)*93,y=94+Math.floor(i/2)*10;
-    softRect(g,x,y,90,8.5,2.5,p.cream,null);
-    teamMark(g,TEAM_MARKS[i],x+1,y+0.6,7.3,p);
-    fit(g,name,x+11,y+5.9,75,p,3.65,2.7);
+    const xx=x+(i%2)*(width+3),yy=y+Math.floor(i/2)*10;
+    if(fill)softRect(g,xx,yy,width,8.5,2.5,p.cream,null);
+    teamMark(g,TEAM_MARKS[i],xx+1,yy+0.6,7.3,p);
+    fit(g,name,xx+11,yy+5.9,width-14,p,3.8,2.7);
   }
-  softRect(g,13,117,184,31,4,p.mint,null);
-  text(g,'Přečtěte dětem nahlas',18,124,p,4.05);
-  block(g,SCRIPT.intro,18,131,p,{width:173,size:3.52,leading:4.7,cap:3,min:3.15});
-  text(g,'Dětem dejte první kartu. Připravte tři schovky:',13,156,p,4.45);
-  for(const [i,id] of story.route.entries()){
-    const y=160+14*i, spot=HIDING_SPOTS[id];
-    softRect(g,13,y,184,12,2.3,i%2?p.cream:p.rose,null);
-    objectIcon(g,id,14,y+0.1,12,p);
-    text(g,`Karta ${i+2}: ${spot.label}`,29,y+4.4,p,3.65);
-    fit(g,spot.setup,29,y+9.4,164,p,3.15,2.8,p.muted);
+}
+
+function blankTile(g,x,y,w,rotation,p){
+  const c=Math.cos(rotation),s=Math.sin(rotation);
+  const corners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[x+(a*c-b*s)*w/2,y+(a*s+b*c)*w/2]);
+  contour(g,corners,p.paper,p.outline,.63);
+  g.line(x-1,y,x+1,y,p.outline,.45);
+  g.line(x,y-1,x,y+1,p.outline,.45);
+}
+
+async function startSheet(g,story,p,art){
+  const dark=story.print==='ink'?p.ink:p.paper;
+  softRect(g,13,12,184,59,5,p.night,null);
+  text(g,'PŘÍPAD 01 / START PRO DETEKTIVY',19,21,p,3.2,story.print==='ink'?p.ink:p.stars);
+  text(g,'Peřina v šesti',19,37,p,10.4,dark);
+  text(g,'bačkorách',19,49,p,10.4,dark);
+  await g.image(art.cover,117,14,78,56);
+  block(g,`Případ zadává: ${story.investigator}`,19,56,p,{width:87,size:3.3,leading:3.7,cap:2,color:dark});
+  if(story.location)block(g,`Okrsek: ${story.location}`,19,65,p,{width:90,size:3.18,leading:3.7,cap:2,color:dark});
+  softRect(g,13,75,184,23,3.5,p.mint,null);
+  block(g,SCRIPT.intro,18,81,p,{width:174,size:3.6,leading:4.7,cap:3,min:3.2});
+  namesGrid(g,story,p,{y:102});
+
+  text(g,'Poskládejte okno',105,132,p,7.1,p.ink,'center');
+  text(g,'Sem patří čtyři nalezené dílky.',105,140,p,3.8,p.muted,'center');
+
+  const {x,y,size}=CHILD_FRAME;
+  softRect(g,x-4,y-4,size+8,size+8,4,p.sand,p.outline,.78);
+  g.rect(x,y,size,size,p.paper);
+  for(const args of [[x,y,x+size,y],[x+size,y,x+size,y+size],[x+size,y+size,x,y+size],[x,y+size,x,y]])g.line(...args,p.outline,.77);
+  dash(g,x+size/2,y,x+size/2,y+size,p.muted,.43);
+  dash(g,x,y+size/2,x+size,y+size/2,p.muted,.43);
+  softRect(g,x-6,y+size+2,size+12,4,1.8,p.amber,p.outline,.6);
+  for(const [a,b,r] of [[22,160,2.5],[185,160,2],[20,215,2],[184,216,2.5],[42,239,2]])twinkle(g,a,b,r,p);
+  for(const [a,b,r] of [[31,175,-.34],[30,193,.21],[176,174,.36],[176,193,-.16]])blankTile(g,a,b,12,r,p);
+  for(const [a,b,d] of [[39,184,1],[170,184,-1]]){
+    const e=a+d*12;
+    stroke(g,[[a,b],[e,b]],p.outline,1);
+    stroke(g,[[e-d*3,b-3],[e,b],[e-d*3,b+3]],p.outline,1);
   }
-  block(g,'Samostatně, obrázkem dolů, ale viditelně a v dosahu. Bez lezení nebo otevírání spotřebičů. Děti se střídají podle jmen na listech, poslední hádanku řeší všechny.',13,207,p,{width:184,size:3.2,leading:4.3,cap:2,min:3.03});
-  text(g,'Až děti složí okno',13,221,p,4.22);
-  block(g,SCRIPT.ending,13,227,p,{width:184,size:3.3,leading:4.4,cap:2,min:3.05});
-  text(g,'Doručenku níže oddělte a nechte si ji až na konec.',13,239,p,3.0,p.muted);
-  cutOutline(g,13,243,184,39,p);
-  softRect(g,14.4,244.4,181.2,36.2,2.5,p.cream,null);
-  caseMark(g,'envelope',18,248,14,p);
-  text(g,'PEŘINOVÁ POŠTA',34,253,p,4.65);
-  text(g,'Zásilka: společné zachumlání. Dobírka: jedno obří zívnutí.',34,259,p,3.1);
-  for(const [i,name] of story.children.entries()){
-    const x=20+(i%2)*89,y=263+Math.floor(i/2)*8.2;
-    teamMark(g,TEAM_MARKS[i],x,y-0.2,6.65,p);
-    fit(g,name,x+9,y+4.75,77,p,3.6,2.75);
-  }
+  softRect(g,13,253,184,18,3,p.rose,null);
+  text(g,'Nechte tento list na stole. Až najdete všechny dílky, vraťte se k oknu.',105,264.5,p,3.9,p.ink,'center');
   footer(g,p,1);
 }
 
-function activityPage(g,story,p,index){
-  const card=story.cards[index], fill=[p.rose,p.sand,p.mint,p.lilac][index];
-  softRect(g,13,12,184,44,4,p.cream,null);
-  softRect(g,17,17,25,31,4,fill,null);
-  caseMark(g,card.mark,19,20,21,p);
-  text(g,`PEŘINA V ŠESTI BAČKORÁCH / STOPA ${index+1}`,49,22,p,3.0,p.muted);
-  fit(g,headings[index],49,34,140,p,7.1,4.2);
-  teamMark(g,TEAM_MARKS[card.lead],49,38,9,p);
-  fit(g,story.children[card.lead],61,44.5,65,p,4.15,2.85);
-  if(index===3)text(g,'Potom společně!',189,44.5,p,3.35,p.muted,'right');
-  fit(g,instructions[index],14,63,183,p,3.45,2.9);
-  puzzleArt(g,index,card,p,15,69);
-  const wordRiddle=story.mode==='reader'
-    ? (index<3 ? HIDING_SPOTS[card.target].riddle : 'Čtyři stopy, jedno okno. Kdo nám poslal obálku?') : null;
-  softRect(g,13,201,184,15,3.5,fill,null);
-  text(g,wordRiddle ? 'Záhada pro čtenáře' : 'Co teď?',17,206,p,3.15,p.muted);
-  fit(g,wordRiddle || basicCallouts[index],17,212,176,p,3.7,2.9);
-  const tileSize=54, tx=14, ty=224;
-  printTile(g,tx,ty,tileSize,TILE_ORDER.indexOf(index),CARD_MARKS[index],p);
-  cutOutline(g,tx-0.55,ty-0.55,tileSize+1.1,tileSize+1.1,p);
-  text(g,'DÍLEK DO OKNA',75,235,p,4.15);
-  block(g,pageNotes[index],75,243,p,{width:116,size:3.5,leading:4.8,cap:2});
-  if(index<3){
-    block(g,'Dílek vystřihne dospělý až po čtvrté stopě.',75,256,p,{width:116,size:3.2,leading:4.4,cap:2,color:p.muted});
-  }else{
-    block(g,'Zvládli jste to! Dospělý má pro váš tým poslední obálku.',75,256,p,{width:116,size:3.2,leading:4.4,cap:2,color:p.muted});
-  }
-  footer(g,p,index+2);
+function miniFinish(g,p){
+  // A pictorial reminder on the final card: found square → original four-pane window.
+  blankTile(g,157,137,8,-.25,p);
+  stroke(g,[[163,137],[174,137]],p.outline,.65);
+  stroke(g,[[171.8,135],[174,137],[171.8,139]],p.outline,.65);
+  softRect(g,177,131.5,11,11,1,p.paper,p.outline,.64);
+  g.line(182.5,132,182.5,142,p.outline,.42);g.line(177.5,137,187.5,137,p.outline,.42);
 }
 
-export function detectivePages(story){
-  const p=PALETTES[story.print], format=paperSize('a4');
+async function activityCard(g,story,p,index,art){
+  const card=story.cards[index], fill=[p.rose,p.sand,p.mint,p.lilac,p.sky,p.rose][index];
+  softRect(g,13,8,184,18,3.2,fill,null);
+  text(g,`PEŘINA V ŠESTI BAČKORÁCH / STOPA ${index+1}`,17,13.8,p,2.76,p.muted);
+  fit(g,headings[index],17,22,126,p,6.1,3.9);
+  teamMark(g,TEAM_MARKS[card.lead],145,11.4,10.6,p);
+  block(g,story.children[card.lead],158,16.9,p,{width:35,size:3.25,leading:4.2,cap:2,min:2.55});
+  fit(g,instructions[index],13,32,184,p,3.6,3.15);
+  const scene=art.scene(card);
+  try { await g.image(scene,13,37,SCENE.width,SCENE.height); }
+  finally { scene.width=scene.height=1; }
+  if(story.mode==='reader'){
+    const w=index===5?137:182;
+    fit(g,`Navíc pro čtenáře: ${HIDING_SPOTS[card.target].riddle}`,14,137,w,p,3.42,2.9,p.muted);
+  }
+  if(index===5)miniFinish(g,p);
+}
+
+async function middle(g,story,p,pair,art){
+  await activityCard(g,story,p,pair*2,art);
+  dash(g,13,CARD_CUT,197,CARD_CUT,p.muted);
+  await activityCard(translatedGraphics(g,0,CARD_CUT),story,p,pair*2+1,art);
+}
+
+async function parentSheet(g,story,p,art){
+  softRect(g,13,12,184,31,5,p.lilac,null);
+  text(g,'Neukazovat dětem / list pro dospělého',19,20,p,3.4,p.muted);
+  text(g,'Kam schovat důkazy',19,31,p,6.8);
+  text(g,'Dětem dejte úvod s oknem. Až schováte zbytek, předejte stopu číslo jedna.',19,38,p,3.25);
+  block(g,'Rozstřihněte tři archy na šest karet podél středové čáry. Vystřihněte čtyři dílky z tohoto listu. Papírový klíč vystřihne dospělý při páté úloze. Stopy i dílky mají být vidět a v dosahu, bez lezení a otevírání spotřebičů.',13,50,p,{width:184,size:3.38,leading:4.65,cap:3,min:3.1});
+  text(g,'Takhle vede vaše trasa',13,68,p,5.25);
+  for(const [i,entry] of story.placements.entries()){
+    const y=72+14.2*i, spot=HIDING_SPOTS[entry.spot];
+    softRect(g,13,y,184,12,2.5,i%2?p.cream:p.mint,null);
+    text(g,`${i+1}. ${spot.label}`,18,y+4.4,p,3.62);
+    const found=entry.next?`Stopa ${entry.next}${entry.piece?` + dílek ${entry.piece}`:''}`:`Jen dílek ${entry.piece} / konec trasy`;
+    fit(g,found,193,y+4.4,88,p,3.4,2.9,p.ink,'right');
+    fit(g,spot.setup,18,y+9.3,174,p,3.11,2.82,p.muted);
+  }
+  text(g,'Až děti složí okno',13,164,p,4.7);
+  block(g,SCRIPT.ending,13,170,p,{width:184,size:3.35,leading:4.55,cap:2,min:3.1});
+  text(g,'VYSTŘIHNĚTE ČTYŘI DÍLKY',13,187,p,4.0);
+  text(g,'Stříhejte přesně po hraně obrázků. Písmena patří jen k ukrytí.',13,193,p,3.2,p.muted);
+  for(const [i,quadrant] of TILE_ORDER.entries()){
+    const x=TILE_ROW.x+i*(TILE_SIZE+TILE_ROW.gap), y=TILE_ROW.y;
+    text(g,`DÍLEK ${'ABCD'[i]}`,x+TILE_SIZE/2,201,p,3.3,p.ink,'center');
+    const tile=art.tile(quadrant);
+    try { await g.image(tile,x,y,TILE_SIZE,TILE_SIZE); }
+    finally { tile.width=tile.height=1; }
+    trimMarks(g,x,y,TILE_SIZE,TILE_SIZE,.32,1.22);
+  }
+  cutOutline(g,13,255,184,28,p);
+  softRect(g,14.4,256.4,181.2,25.2,3,p.cream,null);
+  envelopeMark(g,17,259,9,p);
+  text(g,'PEŘINOVÁ POŠTA',27,263,p,3.9);
+  text(g,'Zásilka: společné zachumlání. Dobírka: jedno obří zívnutí.',69,263,p,3.15);
+  for(const [i,name] of story.children.entries()){
+    const x=18+(i%2)*89,y=267+Math.floor(i/2)*6.8;
+    teamMark(g,TEAM_MARKS[i],x,y-0.25,5.8,p);
+    fit(g,name,x+7.5,y+4.15,78,p,3.25,2.7);
+  }
+  footer(g,p,5);
+}
+
+export function detectivePages(story,art){
+  const p=PALETTES[story.print],format=paperSize('a4');
   return [
-    {...format,label:'Tajný list pro dospělého',draw:(g)=>introPage(g,story,p)},
-    ...story.cards.map((_,i)=>({...format,label:`Stopa ${i+1}`,draw:(g)=>activityPage(g,story,p,i)})),
+    {...format,label:'Start a okno pro tým',draw:(g)=>startSheet(g,story,p,art)},
+    ...[0,1,2].map((pair)=>({...format,label:`Stopy ${pair*2+1} a ${pair*2+2}`,draw:(g)=>middle(g,story,p,pair,art)})),
+    {...format,label:'Tajný plán, dílky a doručenka',draw:(g)=>parentSheet(g,story,p,art)},
   ];
 }

@@ -1,4 +1,4 @@
-/** A small, local graph: handout → three distinct real objects → assemble. */
+/** A small, local graph: first clue → six distinct real objects → assemble. */
 export const LIMITS = Object.freeze({children: 4, name: 24, adult: 36, location: 36});
 
 export const HIDING_SPOTS = Object.freeze(Object.fromEntries([
@@ -18,18 +18,20 @@ export const HIDING_SPOTS = Object.freeze(Object.fromEntries([
     'Po koupání tě osuším a pak schneme každý po svém.'],
   ['bag', 'Batoh', 'Vedle viditelného batohu na zemi, ne do kapsy.',
     'Mám dva popruhy. Na výlety se vozím lidem na zádech.'],
-  ['hat', 'Čepice', 'Vedle čepice na nízké ploše, ne na věšák vysoko.',
-    'Na hlavu si sedám, když se uším nelíbí zima.'],
+  ['armchair', 'Křeslo', 'Na okraj sedáku nebo vedle křesla, kde bude papír vykukovat.',
+    'Mám dvě opěrky a na klidné čtení v sobě místo jen pro jednoho.'],
   ['box', 'Krabice na hračky', 'Před otevřenou krabici s hračkami v dosahu. Nic nepřesouvejte.',
     'Když se hračky vracejí domů, schovají se do mě.'],
 ].map(([id, label, setup, riddle]) => [id, Object.freeze({label, setup, riddle})])));
 
-export const DEFAULT_ROUTE = Object.freeze(['sofa', 'toy', 'pillow']);
+export const DEFAULT_ROUTE = Object.freeze(['sofa', 'chair', 'pillow', 'towel', 'shoe', 'book']);
 export const TEAM_MARKS = Object.freeze(['star', 'moon', 'diamond', 'drop']);
 export const MARK_NAMES = Object.freeze(['hvězda', 'měsíc', 'kosočtverec', 'kapka']);
-export const CARD_MARKS = Object.freeze(['sole', 'lamp', 'thread', 'envelope']);
-/** Encounter order is not picture order. */
-export const TILE_ORDER = Object.freeze([2, 0, 1, 3]);
+export const CLUE_KINDS = Object.freeze(['evidence', 'shadow', 'maze', 'coloring', 'key', 'seal']);
+export const PIECE_STOPS = Object.freeze([0, 2, 4, 5]);
+/** A, B, C, D are labels outside the cut line, not answers on the pieces. */
+export const TILE_ORDER = Object.freeze([2, 0, 3, 1]);
+export const TILE_SIZE = 43.5;
 
 const namesPattern = /^[A-Za-zÀ-ÖØ-öø-ÿĀ-ž0-9 .,'’\-]+$/u;
 
@@ -51,8 +53,8 @@ export function prepareDetectiveCase(input) {
   const location = personText(input.location);
   if (!matches(adult, LIMITS.adult, false)) throw new RangeError('adult_name');
   if (!matches(location, LIMITS.location, false)) throw new RangeError('location');
-  if (!Array.isArray(input.route) || input.route.length !== 3 ||
-      input.route.some((id) => !Object.hasOwn(HIDING_SPOTS, id)) || new Set(input.route).size !== 3) {
+  if (!Array.isArray(input.route) || input.route.length !== CLUE_KINDS.length ||
+      input.route.some((id) => !Object.hasOwn(HIDING_SPOTS, id)) || new Set(input.route).size !== CLUE_KINDS.length) {
     throw new RangeError('route');
   }
   if (!['picture', 'reader'].includes(input.mode) || !['color', 'ink'].includes(input.print)) {
@@ -64,19 +66,23 @@ export function prepareDetectiveCase(input) {
   const signature = route.join('').split('').reduce((sum, ch, idx) => sum + ch.codePointAt(0) * (idx + 1), 0);
   const cards = route.map((target, index) => {
     const start = (signature + index * 3) % options.length;
-    const choices = [options[start], options[(start + 2) % options.length]];
+    const choices = [options[start], options[(start + 1) % options.length]];
     const correct = (signature + index + 1) % 3;
     choices.splice(correct, 0, target);
-    return {mark: CARD_MARKS[index], target, choices, correct, lead: index % children.length};
+    return {kind: CLUE_KINDS[index], target, choices, correct, lead: index % children.length};
   });
-  cards.push({mark: CARD_MARKS[3], lead: 3 % children.length});
+  const placements = route.map((spot, index) => {
+    const pieceIndex = PIECE_STOPS.indexOf(index);
+    return {spot, next: index < route.length - 1 ? index + 2 : null,
+      piece: pieceIndex < 0 ? null : 'ABCD'[pieceIndex]};
+  });
   return {
-    children, adult, location, route, cards, mode: input.mode, print: input.print,
+    children, adult, location, route, cards, placements, mode: input.mode, print: input.print,
     investigator: adult || 'Inspektorka Tlapka',
   };
 }
 
 export const SCRIPT = Object.freeze({
-  intro: 'Přes chodbu právě přecupitala peřina! Koukal z ní roh obálky a šest pruhovaných bačkor. Pak se ozvalo: „Pšššt! Vzbudíte nám zásilku!“ Kdo se pod ní schovává? A pro koho je ten dopis? Vydejte se po stopách. Každou nalezenou kartu si nechte.',
-  ending: 'Tři myší pošťačky! Říkaly, ať nevzbudíme zásilku, ale ta obálka je pro vás. Copak si vás spletly s balíčkem? Otevřete doručenku. Dobírka je jedno obrovské zívnutí.',
+  intro: 'Přes chodbu přecupitala peřina! Koukal z ní roh obálky a šest pruhovaných bačkor. Pak něco cinklo a z okna vypadly čtyři papírové dílky. Kdo se pod peřinou schoval? Vydejte se po stopách, najděte všechny čtyři dílky a přineste je sem.',
+  ending: 'Tři myší pošťačky! Schovaly se, aby nezvedly rámus, a přišly doručit zásilku právě pro váš tým. Předejte dětem doručenku. Dobírka je jedno obří zívnutí.',
 });

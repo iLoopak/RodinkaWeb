@@ -1,5 +1,6 @@
 import {DEFAULT_ROUTE, HIDING_SPOTS, LIMITS, MARK_NAMES, prepareDetectiveCase} from './detective-data.mjs';
 import {detectivePages} from './detective-layout.mjs';
+import {makeArtwork} from './detective-artwork.mjs';
 import {exportPdf} from '../document.mjs';
 
 const $=(id)=>document.getElementById(id);
@@ -9,6 +10,8 @@ const children=$('children');
 const adult=$('adult');
 const locationField=$('location');
 const route=DEFAULT_ROUTE.map((_,i)=>$(`hide-${i+1}`));
+const routeStatus=$('route-status');
+let previousRoute=[...DEFAULT_ROUTE];
 const mode=$('puzzle-mode');
 const print=$('print-mode');
 const error=$('case-error');
@@ -56,11 +59,16 @@ function updateChildren(){
     input.required=!input.disabled;
   }
 }
-function updateRoute(){
-  const values=route.map((select)=>select.value);
-  for(const [i,select] of route.entries()){
-    for(const option of select.options)option.disabled=values.some((id,j)=>i!==j && id===option.value);
+function updateRoute(index){
+  const wanted=route[index].value;
+  const other=previousRoute.findIndex((value,i)=>value===wanted && i!==index);
+  if(other!==-1){
+    route[other].value=previousRoute[index];
+    routeStatus.textContent='Tyto dvě schovky se prohodily. Všech šest míst zůstalo různých.';
+  }else{
+    routeStatus.textContent='';
   }
+  previousRoute=route.map((select)=>select.value);
 }
 function discardOutput(){
   if(outputUrl)URL.revokeObjectURL(outputUrl);
@@ -89,7 +97,7 @@ function fieldError(code){
     child_name:'Vyplňte jméno každého dítěte. Fungují písmena s diakritikou, mezery a běžné oddělovače.',
     adult_name:'Označení dospělého napište jen písmeny a běžnými oddělovači, bez obrázkových znaků.',
     location:'Zadejte kratší název města nebo čtvrti bez obrázkových znaků.',
-    route:'Vyberte tři různé schovky.',
+    route:'Vyberte šest různých schovek.',
     unsupported_text:'Některý znak neumíme vytisknout. Zkuste jméno nebo označení zapsat bez obrázkových či neobvyklých znaků.',
     layout_overflow:'Některý text se nevejde na list. Zkuste prosím kratší jméno nebo označení.',
     export_failed:'PDF se nepodařilo připravit. Zkuste to ještě jednou.',
@@ -99,7 +107,7 @@ function fieldError(code){
 
 form.addEventListener('input',reset);
 count.addEventListener('change',updateChildren);
-for(const select of route)select.addEventListener('change',updateRoute);
+for(const [i,select] of route.entries())select.addEventListener('change',()=>updateRoute(i));
 
 // The iframe deliberately has no allow-forms capability. Do not rely on submit events.
 form.addEventListener('submit',(event)=>event.preventDefault());
@@ -129,9 +137,12 @@ prepare.addEventListener('click',async()=>{
   const controller=new AbortController();
   job=controller;
   prepare.disabled=true;
-  status.textContent='Připravuji detektivní spis…';
+  status.textContent='Připravuji obrázky a detektivní spis…';
+  let art;
   try {
-    const blob=await exportPdf(detectivePages(story),{
+    art=await makeArtwork(story.print);
+    controller.signal.throwIfAborted();
+    const blob=await exportPdf(detectivePages(story,art),{
       signal:controller.signal,
       onProgress:(done,total)=>{if(job===controller)status.textContent=`Připravuji listy: ${done} / ${total}`;},
     });
@@ -140,13 +151,14 @@ prepare.addEventListener('click',async()=>{
     download.href=outputUrl;
     download.hidden=false;
     prepare.hidden=true;
-    status.textContent='Hotovo: 5 listů A4. Vytiskněte je jednostranně v měřítku 100 %. První list je jen pro dospělého.';
+    status.textContent='Hotovo: 5 listů A4. Tiskněte jednostranně na 100 %. První list patří dětem, poslední jen dospělému.';
     download.focus();
   } catch(e) {
     if(job!==controller || controller.signal.aborted)return;
     status.textContent=initialStatus;
     showError(fieldError(e.message));
   } finally{
+    art?.dispose();
     if(job===controller){job=undefined;prepare.disabled=false;}
   }
 });
@@ -155,7 +167,6 @@ window.addEventListener('pagehide',(event)=>{
 });
 
 updateChildren();
-updateRoute();
 form.hidden=false;
 if(window.parent!==window){
   const report=()=>{
