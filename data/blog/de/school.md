@@ -1,6 +1,7 @@
 ---
 slug: erster-schultag-was-vorher-vorbereiten
 title: Was vor dem ersten Schultag wirklich bereitliegen muss
+seo_title: Was vor dem ersten Schultag bereitliegen muss
 description: Eine kurze Checkliste für die letzten Ferientage: Schulschluss klären, das Nötigste packen und mit dem großen Einkauf auf die Materialliste warten.
 ---
 

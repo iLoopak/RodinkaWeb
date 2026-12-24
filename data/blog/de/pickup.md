@@ -1,6 +1,7 @@
 ---
 slug: wer-holt-mein-kind-aus-der-kita-ab
 title: Wer holt mein Kind heute aus der Kita ab? Eine klare Nachricht genügt
+seo_title: Kita-Abholung absprechen: Nachricht mit Beispiel
 description: Vier Angaben für die Abholung, eine feste Zusage und ein einfacher Wechsel bei Verspätung. Mit Textbeispiel für Eltern und Großeltern.
 ---
 

@@ -1,6 +1,7 @@
 ---
 slug: vylet-s-detmi-kdyz-ma-prset
 title: Výlet s dětmi, když má pršet: jak vymyslet plán B bez druhého výletu
+seo_title: Výlet s dětmi, když má pršet: jednoduchý plán B
 description: Jak vybrat kratší smyčku, místo k otočení a jednu záložní činnost, aby změna počasí neznamenala nové plánování od nuly.
 ---
 

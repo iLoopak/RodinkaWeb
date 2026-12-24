@@ -1,6 +1,7 @@
 ---
 slug: tygodniowy-jadlospis-gdy-brakuje-czasu-na-gotowanie
 title: Jak ułożyć jadłospis na tydzień, gdy przez dwa wieczory nie ma czasu gotować?
+seo_title: Tygodniowy jadłospis, gdy brakuje czasu na gotowanie
 description: Zacznij od dni z późnym powrotem i wykorzystaj część składników w dwóch posiłkach. Przykładowy plan bez pięciu osobnych list zakupów.
 ---
 

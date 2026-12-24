@@ -1,6 +1,7 @@
 ---
 slug: divide-household-chores-without-reminders
 title: How to divide household chores without one person doing all the reminding
+seo_title: Divide household chores without constant reminders
 description: Hand over a whole small responsibility, not just the visible job. A swimming-bag example and three questions that define what “done” means.
 ---
 

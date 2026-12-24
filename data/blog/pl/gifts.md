@@ -1,6 +1,7 @@
 ---
 slug: jak-uniknac-podwojnych-prezentow-dla-dziecka
 title: Jak uniknąć dwóch takich samych prezentów dla dziecka?
+seo_title: Jak uniknąć dwóch takich samych prezentów?
 description: Rodzinna lista życzeń, na której widać różnicę między pomysłem, rezerwacją a zakupem. Bez zdradzania niespodzianki i bez ujawniania budżetu.
 ---
 

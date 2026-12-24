@@ -1,6 +1,7 @@
 ---
 slug: hausarbeit-aufteilen-ohne-staendige-erinnerungen
 title: Wie teilen wir Hausarbeit auf, ohne dass einer ständig erinnern muss?
+seo_title: Hausarbeit aufteilen ohne ständige Erinnerungen
 description: Eine Zuständigkeit vom Bemerken bis zum Abschluss abgeben. Ein Beispiel mit der Schwimmtasche und drei Fragen für eine klare Vereinbarung.
 ---
 

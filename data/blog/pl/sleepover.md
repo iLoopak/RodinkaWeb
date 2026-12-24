@@ -1,6 +1,7 @@
 ---
 slug: co-spakowac-dziecku-na-noc-u-dziadkow
 title: Co spakować dziecku na jedną noc u dziadków?
+seo_title: Co spakować dziecku na jedną noc u dziadków?
 description: Krótka lista do torby na nocowanie, notatka o zasypianiu i trzy miejsca do sprawdzenia przed powrotem. Bez pakowania tego, co już czeka u dziadków.
 ---
 

@@ -1,6 +1,7 @@
 ---
 slug: split-christmas-visits-between-two-families
 title: How to split Christmas visits between two families without spending the day in the car
+seo_title: Splitting Christmas visits between two families
 description: Allow for goodbyes as well as driving, offer a visit you can actually keep and try a two-day plan. Includes a message for relatives.
 ---
 

@@ -1,6 +1,7 @@
 ---
 slug: tyzdenny-jedalnicek-ked-nestihate-varit
 title: Ako zostaviť týždenný jedálniček, keď dva večery nestíhate variť
+seo_title: Týždenný jedálniček, keď nestíhate variť
 description: Začnite dňami s neskorým návratom a až potom doplňte recepty. Príklad piatich večerí, pri ktorých netreba päť úplne rôznych nákupov.
 ---
 

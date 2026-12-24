@@ -1,6 +1,7 @@
 ---
 slug: what-to-prepare-before-the-first-day-of-school
 title: What to get ready before the first day of school (and what can wait)
+seo_title: First day of school: what to get ready
 description: A back-to-school checklist for the last week of summer: confirm the finish time, pack the essentials and save the big stationery shop until you have the list.
 ---
 

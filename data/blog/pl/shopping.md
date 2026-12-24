@@ -1,6 +1,7 @@
 ---
 slug: wspolna-lista-zakupow-bez-podwojnych-zakupow
 title: Jak prowadzić wspólną listę zakupów, żeby nie kupić mleka dwa razy?
+seo_title: Wspólna lista zakupów bez kupowania dwa razy
 description: Jedna lista, jasne ilości i odhaczanie dopiero przy wózku. Prosta umowa dla rodziny, w której kilka osób robi zakupy lub rozdziela się w sklepie.
 ---
 

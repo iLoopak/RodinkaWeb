@@ -1,6 +1,7 @@
 ---
 slug: ako-naplanovat-vianocne-navstevy-s-detmi
 title: Ako naplánovať vianočné návštevy u oboch rodín bez celodenného presúvania
+seo_title: Ako rozdeliť vianočné návštevy medzi dve rodiny
 description: Vzor správy pre starých rodičov, reálny čas medzi návštevami a nápad, ako ponúknuť iný termín bez porovnávania počtu hodín.
 ---
 

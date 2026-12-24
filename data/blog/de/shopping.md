@@ -1,6 +1,7 @@
 ---
 slug: gemeinsame-einkaufsliste-doppelte-einkaeufe-vermeiden
 title: Wie führt man eine gemeinsame Einkaufsliste, ohne Milch doppelt zu kaufen?
+seo_title: Eine gemeinsame Einkaufsliste ohne doppelte Käufe
 description: Eine Liste, konkrete Mengen und ein Haken erst am Einkaufswagen: eine kleine Abmachung für Familien, in denen mehrere Personen einkaufen.
 ---
 

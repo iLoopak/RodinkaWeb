@@ -1,6 +1,7 @@
 ---
 slug: strazenie-deti-cez-prazdniny-ked-rodicia-pracuju
 title: Ako zabezpečiť stráženie cez prázdniny, keď rodičia pracujú
+seo_title: Ako zabezpečiť stráženie cez školské prázdniny
 description: Rozpis po častiach dňa namiesto neurčitého „streda u deda“. Vzor odovzdania, cesta zo zmeny a záloha na nepokrytý čas.
 ---
 

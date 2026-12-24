@@ -1,6 +1,7 @@
 ---
 slug: kto-vyzdvihne-dieta-zo-skolky
 title: Kto dnes vyzdvihne dieťa zo škôlky? Dohoda, ktorá sa nekončí slovom „asi“
+seo_title: Kto vyzdvihne dieťa zo škôlky? Vzor dohody
 description: Vzor správy o vyzdvihnutí, jasné potvrdenie a postup pri meškaní. Ako dostať tú istú informáciu k rodičovi, starému rodičovi aj do škôlky.
 ---
 

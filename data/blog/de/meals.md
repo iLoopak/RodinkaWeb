@@ -1,6 +1,7 @@
 ---
 slug: wochenplan-abendessen-familie-wenig-zeit
 title: Wie plane ich das Abendessen für eine Woche mit zwei knappen Abenden?
+seo_title: Essensplan für die Familie bei wenig Zeit
 description: Plane zuerst die späten Heimkehrtage und nutze Zutaten für mehrere Mahlzeiten. Ein Beispiel für fünf Abende ohne fünf verschiedene Einkaufslisten.
 ---
 

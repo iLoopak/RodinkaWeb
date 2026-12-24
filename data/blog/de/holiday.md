@@ -1,6 +1,7 @@
 ---
 slug: ferienbetreuung-planen-wenn-eltern-arbeiten
 title: Wie planen wir die Ferienbetreuung, wenn beide Eltern arbeiten?
+seo_title: Ferienbetreuung planen, wenn die Eltern arbeiten
 description: Vormittag, Nachmittag und Übergabe getrennt notieren. Ein Beispiel für einen Betreuungstag zeigt, wo zwischen zwei Zusagen noch eine Stunde fehlt.
 ---
 

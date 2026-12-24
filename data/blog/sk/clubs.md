@@ -1,6 +1,7 @@
 ---
 slug: ako-zladit-kruzky-dvoch-deti
 title: Ako zladiť krúžky dvoch detí, keď jeden končí a druhý čaká na odvoz
+seo_title: Ako zladiť krúžky dvoch detí a odvoz
 description: Pripočítajte prezliekanie aj cestu od dverí k dverám. Na príklade plávania a hudobnej školy uvidíte, kedy stačí rozdeliť jednu jazdu.
 ---
 

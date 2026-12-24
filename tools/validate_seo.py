@@ -16,6 +16,7 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+import family_blog as blog  # noqa: E402
 import founder  # noqa: E402
 import free_family_tools as ft  # noqa: E402
 import release_news_copy as news  # noqa: E402
@@ -76,6 +77,7 @@ for _code, _module in (("de", locale_de), ("pl", locale_pl)):
         FAMILIES[_family][_code] = _path
 
 FAMILIES.update(ft.tool_paths())
+FAMILIES.update(blog.PATHS)
 if news.RELEASE_NEWS_PUBLISHED:
     FAMILIES["news"] = news.PATHS
 

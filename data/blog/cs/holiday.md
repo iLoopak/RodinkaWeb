@@ -1,6 +1,7 @@
 ---
 slug: hlidani-deti-o-prazdninach-kdyz-rodice-pracuji
 title: Jak naplánovat hlídání o prázdninách, když rodiče pracují
+seo_title: Jak zajistit hlídání o prázdninách při práci
 description: Přehled podle části dne místo vágního „středa u dědy“. Vzor rozpisu směn, předání dítěte a zálohy pro nepokrytý čas.
 ---
 

@@ -1,6 +1,7 @@
 ---
-slug: co-sbalit-diteti-na-prespanicku-u-babicky
+slug: co-sbalit-diteti-na-noc-u-babicky
 title: Co sbalit dítěti na jednu noc u babičky
+seo_title: Co sbalit dítěti na jednu noc u babičky
 description: Krátký seznam na přespání, večerní domluva a věci, které radši nechte doma. Jedna taška, kterou pomůže sbalit i samotné dítě.
 ---
 

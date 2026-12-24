@@ -1,6 +1,7 @@
 ---
 slug: spolocny-nakupny-zoznam-bez-duplicit
 title: Ako viesť spoločný nákupný zoznam, aby ste mlieko nekúpili dvakrát
+seo_title: Spoločný nákupný zoznam bez duplicít
 description: Jeden zoznam, skutočné množstvo a odškrtnutie až pri vozíku. Dohoda pre domácnosť, v ktorej sa pri nakupovaní striedate alebo rozdelíte.
 ---
 

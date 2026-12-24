@@ -1,6 +1,7 @@
 ---
 slug: familienausflug-bei-wechselhaftem-wetter-plan-b
 title: Familienausflug bei Regenrisiko: ein Plan B ohne zweiten Tagesausflug
+seo_title: Familienausflug bei Regenrisiko: ein Plan B
 description: Einen Umkehrpunkt bestimmen, den Rückweg prüfen und daheim etwas Schönes einplanen. So bleibt der Familienausflug bei wechselhaftem Wetter überschaubar.
 ---
 

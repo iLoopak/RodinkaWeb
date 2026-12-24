@@ -1,6 +1,7 @@
 ---
 slug: tydenni-jidelnicek-kdyz-neni-cas-varit
 title: Jak sestavit týdenní jídelníček, když dva večery nestíháte vařit
+seo_title: Týdenní jídelníček, když není čas vařit
 description: Naplánujte nejdřív krátké večery, pak využijte suroviny ve více jídlech. Ukázkový jídelníček bez sedmi různých receptů.
 ---
 

@@ -1,6 +1,7 @@
 ---
 slug: jak-zvladnout-ranni-odchod-s-detmi
 title: Jak zvládnout ranní odchod s dětmi bez věčného „dělej“
+seo_title: Ranní odchod s dětmi bez věčného pobízení
 description: Spočítejte ráno odzadu, nechte dítě vybrat jen mezi dvěma možnostmi a přesuňte jednu zdržující věc na večer. Příklad odchodu v 7:35.
 ---
 

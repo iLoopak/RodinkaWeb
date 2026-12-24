@@ -1,6 +1,7 @@
 ---
 slug: jak-zdazyc-rano-z-dziecmi-do-szkoly
 title: Jak zdążyć rano z dziećmi do szkoły bez ciągłego poganiania?
+seo_title: Jak zdążyć rano z dziećmi do szkoły?
 description: Zacznij od godziny wyjścia, ogranicz wybór do dwóch rzeczy i przenieś jedną poranną przeszkodę na wieczór. Przykład wyjścia o 7:35.
 ---
 

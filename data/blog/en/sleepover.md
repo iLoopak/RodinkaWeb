@@ -1,6 +1,7 @@
 ---
 slug: packing-list-one-night-at-grandparents
 title: What to pack for one night at the grandparents' house
+seo_title: Packing list for one night at the grandparents’
 description: An overnight bag for a child, a short bedtime handover and three places to check before you leave. Skip the things already waiting at the other house.
 ---
 

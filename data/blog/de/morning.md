@@ -1,6 +1,7 @@
 ---
 slug: morgens-puenktlich-aus-dem-haus-mit-kindern
 title: Wie komme ich morgens mit Kindern pünktlich aus dem Haus?
+seo_title: Morgens mit Kindern pünktlich aus dem Haus
 description: Rechne von der Haustür rückwärts, biete nur zwei Kleidungsstücke zur Wahl an und verlege eine Suchaktion auf den Vorabend. Ein Beispiel für 7:35 Uhr.
 ---
 

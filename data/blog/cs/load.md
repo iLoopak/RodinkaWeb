@@ -1,6 +1,7 @@
 ---
 slug: jak-si-rozdelit-domaci-prace-bez-pripominani
 title: Jak si rozdělit domácí práce, aby jeden nemusel všem připomínat úkoly
+seo_title: Jak si rozdělit domácí práce bez připomínání
 description: Předejte jednu povinnost od všimnutí po dokončení. Příklad s plaváním a tři otázky, které ujasní, co znamená „mám to na starosti“.
 ---
 

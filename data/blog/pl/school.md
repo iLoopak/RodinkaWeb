@@ -1,6 +1,7 @@
 ---
 slug: co-przygotowac-przed-pierwszym-dniem-szkoly
 title: Co przygotować przed pierwszym dniem szkoły, a z czym poczekać?
+seo_title: Co przygotować przed pierwszym dniem szkoły?
 description: Lista na koniec wakacji: co sprawdzić w szkole, co włożyć do tornistra i dlaczego z częścią wyprawki warto poczekać na wskazówki wychowawcy.
 ---
 

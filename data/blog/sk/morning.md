@@ -1,6 +1,7 @@
 ---
 slug: ako-zvladnut-ranny-odchod-s-detmi
 title: Ako zvládnuť ranný odchod s deťmi bez ustavičného súrenia
+seo_title: Ranný odchod s deťmi bez ustavičného súrenia
 description: Naplánujte posledných pár minút odzadu, dajte na výber z dvoch možností a presuňte jedno hľadanie na večer. Príklad odchodu o 7:35.
 ---
 

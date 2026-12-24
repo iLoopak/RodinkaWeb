@@ -1,6 +1,7 @@
 ---
 slug: doppelte-geschenke-fuer-kinder-vermeiden
 title: Wie vermeiden wir doppelte Geschenke für Kinder in der Familie?
+seo_title: Doppelte Geschenke für Kinder vermeiden
 description: Eine Wunschliste mit Ideen, Reservierungen und gekauften Geschenken. So stimmen sich Erwachsene ab, ohne die Überraschung oder das Budget zu verraten.
 ---
 

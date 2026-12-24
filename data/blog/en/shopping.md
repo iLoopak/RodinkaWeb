@@ -1,6 +1,7 @@
 ---
 slug: shared-grocery-list-without-buying-duplicates
 title: How to share a grocery list without buying the milk twice
+seo_title: How to share a grocery list without duplicates
 description: Use one list, say how many you need and tick items off as they go into the trolley. A simple agreement for households where more than one person shops.
 ---
 

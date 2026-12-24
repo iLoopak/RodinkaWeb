@@ -1,6 +1,7 @@
 ---
 slug: school-morning-routine-out-the-door-on-time
 title: A school morning routine that gets everyone out of the door on time
+seo_title: A school morning routine for getting out on time
 description: Work backwards from the time you need to leave, offer two choices instead of ten and move one recurring hold-up to the night before.
 ---
 

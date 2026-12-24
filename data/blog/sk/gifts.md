@@ -1,6 +1,7 @@
 ---
 slug: ako-zladit-darceky-pre-deti-v-rodine
 title: Ako sa dohodnúť na darčekoch pre deti, aby pod stromčekom neboli dva rovnaké
+seo_title: Ako v rodine predísť rovnakým darčekom pre deti
 description: Rodinný zoznam želaní, na ktorom rozoznáte tip, rezerváciu a kúpený darček. Jednoduchá dohoda bez prezradenia prekvapenia.
 ---
 

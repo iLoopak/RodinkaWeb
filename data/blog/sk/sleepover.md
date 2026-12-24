@@ -1,6 +1,7 @@
 ---
 slug: co-zbalit-dietatu-na-noc-u-starych-rodicov
 title: Čo zbaliť dieťaťu na jednu noc u starých rodičov
+seo_title: Čo zbaliť dieťaťu na noc u starých rodičov
 description: Krátky zoznam na prenocovanie, jednoduchá poznámka k zaspávaniu a kontrola pred cestou späť. Jedna taška, ktorú pomôže zbaliť aj dieťa.
 ---
 

@@ -1,6 +1,7 @@
 ---
 slug: wycieczka-z-dziecmi-gdy-moze-padac
 title: Wycieczka z dziećmi, gdy może padać: plan B bez drugiej wyprawy
+seo_title: Wycieczka z dziećmi, gdy może padać: plan B
 description: Wybierz miejsce, w którym można zawrócić, krótki powrót i jedną przyjemność w domu. Sposób na rodzinne wyjście przy niepewnej pogodzie.
 ---
 

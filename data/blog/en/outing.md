@@ -1,6 +1,7 @@
 ---
 slug: rainy-weather-family-day-trip-backup-plan
 title: A backup plan for a family day out when it might rain
+seo_title: A rainy-weather backup plan for family outings
 description: Choose a real turning point, a short way back and one thing to look forward to indoors. No need to plan a second full day out.
 ---
 

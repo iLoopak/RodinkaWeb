@@ -1,6 +1,7 @@
 ---
 slug: co-pripravit-pred-prvym-skolskym-dnom
 title: Čo pripraviť pred prvým školským dňom a čo pokojne nechať na september
+seo_title: Čo pripraviť pred prvým školským dňom
 description: Zoznam na koniec augusta: čo si zistiť v škole, čo patrí do aktovky a ktoré pomôcky sa oplatí kúpiť až po pokynoch učiteľa.
 ---
 

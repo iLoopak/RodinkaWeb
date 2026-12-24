@@ -1,6 +1,7 @@
 ---
 slug: weihnachtsbesuche-bei-beiden-familien-mit-kindern
 title: Wie teilen wir Weihnachtsbesuche bei beiden Familien mit Kindern auf?
+seo_title: Weihnachtsbesuche auf beide Familien aufteilen
 description: Plant Abschied und Fahrzeit mit ein und bietet einen Besuch an, den ihr gut einhalten könnt. Mit einer Nachricht für die Großeltern und einer Alternative.
 ---
 

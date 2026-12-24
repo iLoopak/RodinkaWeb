@@ -1,6 +1,7 @@
 ---
 slug: jak-sladit-darky-pro-deti-v-rodine
 title: Jak se domluvit na dárcích pro děti, aby pod stromkem nebyly dvě stejné věci
+seo_title: Jak v rodině předejít stejným dárkům pro děti
 description: Jednoduchý seznam přání pro dospělé: rozdíl mezi tipem a rezervací, postup pro nákup v obchodě a nenápadná cesta, jak neprozradit překvapení.
 ---
 

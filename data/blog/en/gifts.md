@@ -1,6 +1,7 @@
 ---
 slug: avoid-duplicate-gifts-for-kids-family
 title: How to stop relatives buying the same gift for a child
+seo_title: How to avoid duplicate gifts for kids
 description: A family wish list that tells ideas apart from reserved and bought gifts, without spoiling the surprise or sharing everyone's budget.
 ---
 

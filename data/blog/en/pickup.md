@@ -1,6 +1,7 @@
 ---
 slug: who-is-picking-up-my-child-from-preschool
 title: Who's picking up from preschool? A handover message that leaves no doubt
+seo_title: Preschool pickup: a clear handover message
 description: A four-detail collection message, one place to confirm it and a simple way to change the plan when a parent or grandparent is running late.
 ---
 

@@ -1,6 +1,7 @@
 ---
 slug: vylet-s-detmi-ked-ma-prsat
 title: Výlet s deťmi, keď má pršať: plán B bez druhého celodenného programu
+seo_title: Výlet s deťmi, keď má pršať: jednoduchý plán B
 description: Vyberte si bod na otočenie, krátku cestu späť a jednu činnosť, na ktorú sa dá tešiť aj po návrate. Príprava výletu pri neistom počasí.
 ---
 

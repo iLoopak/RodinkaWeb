@@ -1,6 +1,7 @@
 ---
 slug: hobbys-zwei-kinder-fahrdienste-abstimmen
 title: Wie stimmen wir die Fahrten zu den Hobbys von zwei Kindern ab?
+seo_title: Fahrten zu den Hobbys von zwei Kindern abstimmen
 description: Umziehen, Fußweg zum Auto und Fahrt zur nächsten Tür zählen mit. Ein konkretes Beispiel zeigt, wann es reicht, eine einzige Abholung zu teilen.
 ---
 

@@ -1,6 +1,7 @@
 ---
 slug: kto-odbiera-dziecko-z-przedszkola
 title: Kto dziś odbiera dziecko z przedszkola? Ustalenie bez domysłów
+seo_title: Kto odbiera dziecko z przedszkola? Wzór wiadomości
 description: Wzór wiadomości, sposób na potwierdzenie odbioru i kolejność działania przy spóźnieniu. Jedna wersja planu dla rodziców i dziadków.
 ---
 

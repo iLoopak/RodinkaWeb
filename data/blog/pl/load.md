@@ -1,6 +1,7 @@
 ---
 slug: jak-podzielic-obowiazki-domowe-bez-przypominania
 title: Jak podzielić obowiązki domowe, żeby jedna osoba nie musiała o wszystkim przypominać?
+seo_title: Jak podzielić obowiązki domowe bez przypominania?
 description: Oddajcie odpowiedzialność za całą małą sprawę, nie tylko za jej wykonanie. Przykład z basenem i trzy pytania, które pomogą ustalić, co znaczy „gotowe”.
 ---
 

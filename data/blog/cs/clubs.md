@@ -1,6 +1,7 @@
 ---
 slug: jak-sladit-krouzky-dvou-deti
 title: Jak sladit kroužky dvou dětí, když jeden začíná a druhý končí
+seo_title: Jak sladit kroužky dvou dětí a vyzvedávání
 description: Vezměte časy od dveří ke dveřím, přidejte převlékání a rozhodněte, kdo veze kterou cestu. Příklad dvou souběžných kroužků.
 ---
 

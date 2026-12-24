@@ -1,6 +1,7 @@
 ---
 slug: packliste-eine-nacht-bei-den-grosseltern
 title: Packliste: Was braucht ein Kind für eine Nacht bei den Großeltern?
+seo_title: Packliste für eine Nacht bei den Großeltern
 description: Eine überschaubare Übernachtungstasche, ein kurzer Hinweis fürs Zubettgehen und drei Stellen für den letzten Blick vor der Heimfahrt.
 ---
 

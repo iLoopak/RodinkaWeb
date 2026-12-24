@@ -1,6 +1,7 @@
 ---
 slug: jak-podzielic-swieta-miedzy-dwie-rodziny-z-dziecmi
 title: Jak podzielić świąteczne wizyty między dwie rodziny, gdy ma się dzieci?
+seo_title: Jak podzielić świąteczne wizyty między dwie rodziny?
 description: Dolicz pożegnania i dojazd, zaproponuj realne godziny i rozważ spotkania w dwa różne dni. Z przykładową wiadomością do dziadków.
 ---
 

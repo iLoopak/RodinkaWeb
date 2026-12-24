@@ -1,6 +1,7 @@
 ---
 slug: after-school-activities-two-kids-same-time
 title: How to juggle two children's after-school activities when timings clash
+seo_title: How to juggle two kids’ after-school activities
 description: Add changing and door-to-door travel to the timetable, then split one leg of a journey. A worked example for a swimming lesson and a music class.
 ---
 

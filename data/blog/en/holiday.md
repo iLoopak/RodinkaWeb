@@ -1,6 +1,7 @@
 ---
 slug: school-holiday-childcare-rota-for-working-parents
 title: How to make a school holiday childcare rota when parents are working
+seo_title: A school holiday childcare rota for working parents
 description: Map mornings, afternoons and handovers rather than writing “Wednesday at Grandad's”. A sample row shows how to spot and cover the missing hour.
 ---
 

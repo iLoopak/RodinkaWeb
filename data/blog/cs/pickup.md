@@ -1,6 +1,7 @@
 ---
 slug: kdo-vyzvedne-dite-ze-skolky
 title: Kdo dnes vyzvedne dítě ze školky? Domluva, která nekončí slovem „asi“
+seo_title: Kdo vyzvedne dítě ze školky? Vzor domluvy
 description: Vzor zprávy pro vyzvednutí dítěte, potvrzení od doprovodu a jednoduchý postup, když se člověk nebo místo na poslední chvíli změní.
 ---
 

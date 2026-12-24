@@ -1,6 +1,7 @@
 ---
 slug: weekly-family-meal-plan-two-busy-evenings
 title: How to plan family dinners for a week with two busy evenings
+seo_title: A family meal plan for two busy evenings
 description: Start with the evenings you get home late, then plan the shopping around food you can use twice. A five-day example without five separate sets of ingredients.
 ---
 

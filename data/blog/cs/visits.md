@@ -1,6 +1,7 @@
 ---
 slug: jak-naplanovat-vanocni-navstevy-s-detmi
 title: Jak naplánovat vánoční návštěvy u obou rodin a nemuset celý den přejíždět
+seo_title: Jak rozdělit vánoční návštěvy mezi dvě rodiny
 description: Vzor zprávy pro prarodiče, výpočet času mezi návštěvami a možnost, jak odmítnout druhý přesun bez soutěžení o počet hodin.
 ---
 

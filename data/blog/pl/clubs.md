@@ -1,6 +1,7 @@
 ---
 slug: jak-pogodzic-zajecia-dodatkowe-dwojga-dzieci
 title: Jak pogodzić zajęcia dodatkowe dwojga dzieci, gdy godziny się zazębiają?
+seo_title: Jak pogodzić zajęcia dodatkowe dwojga dzieci?
 description: Dolicz przebieranie, przejście do auta i przejazd pod właściwe drzwi. Przykład basenu i szkoły muzycznej pokazuje, kiedy warto podzielić jeden kurs.
 ---
 

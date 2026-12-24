@@ -1,6 +1,7 @@
 ---
 slug: opieka-nad-dzieckiem-w-ferie-gdy-rodzice-pracuja
 title: Jak zaplanować opiekę nad dzieckiem podczas przerwy szkolnej, gdy rodzice pracują?
+seo_title: Opieka podczas przerwy szkolnej a praca rodziców
 description: Rozpiska poranków, popołudni i odbiorów zamiast ogólnego „środa u dziadka”. Przykład pokazuje, jak znaleźć nieobsadzoną godzinę między zmianami.
 ---
 
