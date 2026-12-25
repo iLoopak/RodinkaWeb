@@ -345,14 +345,16 @@ def main() -> int:
             errors.append(f"{path}: incorrect og:locale")
         edition = ft.tool_edition(family, locale)
         default_og_image = "og-image.png" if locale == "cs" else f"og-image-{locale}.png"
-        expected_og_image = f"{SITE}{edition.sample}" if edition else f"{SITE}/{default_og_image}"
+        photo = blog.story_photo(family)
+        expected_og_image = (f"{SITE}{edition.sample}" if edition else
+                             f"{SITE}{photo.share}" if photo else f"{SITE}/{default_og_image}")
         if parser.meta.get("og:image") != expected_og_image or parser.meta.get("twitter:image") != expected_og_image:
             errors.append(f"{path}: social image is not localized for {locale}")
         image_file = ROOT / urlparse(expected_og_image).path.lstrip("/")
-        if edition and not image_file.is_file():
-            errors.append(f"{path}: missing localized sample {edition.sample}")
+        if (edition or photo) and not image_file.is_file():
+            errors.append(f"{path}: missing social image {expected_og_image}")
         if image_file.is_file():
-            width, height = (640, 480) if edition else png_dimensions(image_file)
+            width, height = (640, 480) if edition else blog.PHOTO_SIZE if photo else png_dimensions(image_file)
             if parser.meta.get("og:image:width") != str(width) or parser.meta.get("og:image:height") != str(height):
                 errors.append(f"{path}: incorrect social image dimensions")
 

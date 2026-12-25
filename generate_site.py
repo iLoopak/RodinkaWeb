@@ -2259,6 +2259,8 @@ def social_preview(page_key: str, locale: str) -> tuple[str, int, int]:
     edition = ft.tool_edition(page_key, locale)
     if edition:
         return canonical(edition.sample), 640, 480
+    if photo := blog.story_photo(page_key):
+        return canonical(photo.share), *blog.PHOTO_SIZE
     return og_image_url(locale), OG_IMAGE_WIDTH, OG_IMAGE_HEIGHT
 
 
@@ -2277,7 +2279,7 @@ def head(page_key: str, locale: str, data: dict) -> str:
         if page_key in FREE_TOOL_PATHS else ""
     )
     if page_key in blog.PATHS:
-        tool_style += '    <link rel="stylesheet" href="/assets/blog/blog.css?v=1" />\n'
+        tool_style += '    <link rel="stylesheet" href="/assets/blog/blog.css?v=2" />\n'
     return f'''  <head>
     <meta charset="UTF-8" />
     <meta name="format-detection" content="telephone=no" />
