@@ -14,6 +14,7 @@ from pathlib import Path
 
 import comparisons as cmp
 import founder
+import family_blog as blog
 import free_family_tools as ft
 import locale_de
 import locale_pl
@@ -2170,6 +2171,9 @@ def schema(page_key: str, locale: str, name: str, description: str) -> str:
             },
         ],
     }
+    if page_key in blog.PATHS:
+        webpage = next(item for item in graph["@graph"] if item["@type"] == "WebPage")
+        graph["@graph"].extend(blog.schema_nodes(page_key, locale, webpage, PATHS, canonical, LOCALES[locale]["home"]))
     if page_key in COMPARE_KEYS:
         graph["@graph"].extend(comparison_schema_nodes(page_key, locale, name, description))
     if page_key in FREE_TOOL_PATHS:
@@ -2272,6 +2276,8 @@ def head(page_key: str, locale: str, data: dict) -> str:
         f'    <link rel="stylesheet" href="{ft.ASSETS}tools.css?v={ASSET_VERSION}" />\n'
         if page_key in FREE_TOOL_PATHS else ""
     )
+    if page_key in blog.PATHS:
+        tool_style += '    <link rel="stylesheet" href="/assets/blog/blog.css?v=1" />\n'
     return f'''  <head>
     <meta charset="UTF-8" />
     <meta name="format-detection" content="telephone=no" />
@@ -2296,7 +2302,7 @@ def head(page_key: str, locale: str, data: dict) -> str:
 {alternates(page_key)}
     <meta property="og:title" content="{esc(data["og_title"])}" />
     <meta property="og:description" content="{esc(data["og_description"])}" />
-    <meta property="og:type" content="{"article" if page_key in (*VS_KEYS, "best") else "website"}" />
+    <meta property="og:type" content="{"article" if page_key in (*VS_KEYS, "best") or page_key.startswith(blog.PREFIX) else "website"}" />
     <meta property="og:url" content="{canonical(path)}" />
     <meta property="og:site_name" content="Rodinka" />
     <meta property="og:locale" content="{cfg["og_locale"]}" />
@@ -2620,6 +2626,7 @@ def page_shell(page_key: str, locale: str, data: dict, main: str) -> str:
         f'    <script type="module" src="{ft.ASSETS}page.mjs?v={ASSET_VERSION}"></script>\n'
         if page_key in FREE_TOOL_PATHS else ""
     )
+    blog_script = '    <script defer src="/assets/blog/archive.js?v=1"></script>\n' if page_key == blog.ARCHIVE else ""
     return f'''<!doctype html>
 <html lang="{locale}">
 {head(page_key, locale, data)}
@@ -2632,7 +2639,7 @@ def page_shell(page_key: str, locale: str, data: dict, main: str) -> str:
 {site_footer(locale)}
 {consent_panel(locale)}
     <script src="/script.js?v={ASSET_VERSION}" defer></script>
-{tool_script}  </body>
+{tool_script}{blog_script}  </body>
 </html>
 '''
 
@@ -3285,6 +3292,7 @@ def render_home(locale: str) -> str:
       </div>
 {render_trust(locale)}
 {render_directory(locale)}
+{blog.home_teaser(locale)}
       <section class="section band"><figure class="family-quote reveal">{STATIC_MARK}<blockquote><p>{esc(data["quote"])}</p></blockquote><figcaption>{esc(data["quote_by"])}</figcaption></figure></section>
 {render_home_pro(locale)}
 {render_novak_finale(locale)}{founder_teaser}
@@ -3652,7 +3660,7 @@ def render_founder(locale: str) -> str:
 
 
 def render_sitemap() -> str:
-    page_order = ("home", *TOPIC_KEYS, *COMPARE_KEYS, *INFO_KEYS, "founder")
+    page_order = ("home", *TOPIC_KEYS, *COMPARE_KEYS, *INFO_KEYS, "founder", *blog.PATHS)
     if news.RELEASE_NEWS_PUBLISHED:
         page_order += ("news",)
     urls = "\n".join(
@@ -3686,6 +3694,7 @@ def render_llms_txt() -> str:
             for key in ("home", *TOPIC_KEYS, *COMPARE_KEYS, *INFO_KEYS, *LEGAL_KEYS)
         )
         links += f'\n- [{founder.COPY[locale][0]}]({canonical(PATHS["founder"][locale])})'
+        links += f'\n- [{blog.L[locale].title}]({canonical(PATHS[blog.ARCHIVE][locale])})'
         if news.RELEASE_NEWS_PUBLISHED:
             links += f'\n- [{news.COPY[locale]["short"]}]({canonical(PATHS["news"][locale])})'
         if locale in FREE_TOOL_PATHS.get(ft.CATALOG_KEY, {}):
@@ -4278,6 +4287,7 @@ install_locale("pl", locale_pl)
 FREE_TOOL_PATHS = ft.tool_paths()
 PATHS.update(FREE_TOOL_PATHS)
 PATHS["news"] = news.PATHS
+PATHS.update(blog.PATHS)
 
 
 def write_free_tool_pages(locale: str) -> None:
@@ -4316,6 +4326,9 @@ def main() -> None:
             write_page(output_path(PATHS[page_key][locale]), render_info(page_key, locale))
         for page_key in LEGAL_KEYS:
             write_page(output_path(PATHS[page_key][locale]), render_legal(page_key, locale, legal))
+        for key in blog.PATHS:
+            content = blog.render(key, locale, PATHS, LOCALES[locale]["home"], LOCALES[locale]["breadcrumb"])
+            write_page(output_path(PATHS[key][locale]), page_shell(key, locale, blog.metadata(key, locale), content))
         write_free_tool_pages(locale)
     write_page(ROOT / "sitemap.xml", render_sitemap())
     write_page(ROOT / "llms.txt", render_llms_txt())
