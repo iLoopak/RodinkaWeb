@@ -1,6 +1,6 @@
 # Rodinka: praktický rodinný blog
 
-Statický blog je vygenerovaný stejně jako zbytek webu. Český rozcestník je na `/blog/`, ostatní na `/{sk,en,de,pl}/blog/`. Na web se dostane až s vydáním této větve. Adresy článků mají v každém jazyce vlastní slug; přepínač otevírá tentýž článek, nikoli jazykovou homepage.
+Statický blog je vygenerovaný stejně jako zbytek webu. Český rozcestník je na `/blog/`, ostatní na `/{sk,en,de,pl}/blog/`. Adresy článků mají v každém jazyce vlastní slug; přepínač otevírá tentýž článek, nikoli jazykovou homepage.
 
 ## Redakční řada 2026
 
@@ -21,7 +21,7 @@ Každý článek odpovídá na jednu praktickou otázku. Jde o výběr podle pot
 | 9. 12. | visits | Jak rozdělit vánoční návštěvy mezi dvě rodiny, včetně času na cestu |
 | 19. 12. | holiday | Jak překrýt směny rodičů s hlídáním a najít chybějící hodinu |
 
-Redakční data určují pořadí archivu. Nejde o tvrzení, že v těch dnech byly stránky na webu. U článku je i skutečný den přípravy textu. Do `datePublished` patří až ověřené datum prvního veřejného vydání; před nasazením jej záměrně negenerujeme. Datum přípravy v `dateCreated` není datum indexace ani publikace. Po vydání nastavte u příslušného tématu jeho skutečné `first_published`. Pro později připravené články nastavte vlastní `created`; starší data neměňte.
+Redakční data určují pořadí archivu. Nejde o tvrzení, že v těch dnech byly stránky na webu. V článku se zobrazuje jen redakční datum v archivu. Den přípravy zůstává samostatně ve strukturovaných datech, nikoli jako popisek pro čtenáře. Do `datePublished` patří až ověřené datum prvního veřejného vydání; před nasazením jej záměrně negenerujeme. Datum přípravy v `dateCreated` není datum indexace ani publikace. Po vydání nastavte u příslušného tématu jeho skutečné `first_published`. Pro později připravené články nastavte vlastní `created`; starší data neměňte.
 
 ## Údržba
 
@@ -31,6 +31,8 @@ Redakční data určují pořadí archivu. Nejde o tvrzení, že v těch dnech b
 - Rozcestníky a texty jsou plně dostupné bez JavaScriptu. Filtr rubrik jen zužuje existující HTML seznam a nezakládá sady duplicitních indexovatelných URL.
 - Discovery: odkaz z každé lokální homepage, indexovatelný rozcestník, související články, mapa webu a lokální odkazy v llms.txt. llms.txt není záruka citace. V HTML je jeden H1, vlastní title/description, canonical, reciproční hreflang, x-default a strukturovaná data Blog nebo BlogPosting s vydavatelem Rodinka, jazykem a drobečkovou navigací.
 - Po skutečném vydání ověřte dostupnost HTTP 200 na veřejných cestách, správný canonical a načtení sitemap v Search Console. Sledujte imprese, kliknutí, dotazy a cílové stránky pro cestu obsahující `/blog/` podle jazyka. Před nasazením nelze potvrdit indexaci, návštěvnost ani citace.
+
+Původ, licence a webové velikosti tří volitelných redakčních fotografií: [fotografie blogu](blog-photography.md).
 
 ## Reprodukce
 

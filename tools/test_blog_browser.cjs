@@ -15,7 +15,8 @@ const {chromium} = require('playwright');
     });
     const origin=new URL(line.match(/https?:\/\/\S+/)[0]).origin;
     browser=await chromium.launch({executablePath:process.env.RODINKA_BROWSER || undefined,headless:true,args:['--no-sandbox']});
-    const errors=[];
+    const errors=[]; let illustrated=0;
+    const oldCaption=/Text připraven:|Text pripravený:|Text prepared:|Text erstellt:|Tekst opracowano:/u;
     const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
     await context.route('**/*',r=>new URL(r.request().url()).origin===origin ? r.continue() : r.abort());
     await context.addInitScript(()=>localStorage.setItem('rodinka_analytics_consent',JSON.stringify({version:1,analytics:'denied'})));
@@ -27,6 +28,7 @@ const {chromium} = require('playwright');
       await page.goto(origin+prefix+'blog/');
       assert.equal(await page.locator('html').getAttribute('lang'),code);
       assert.equal(await page.locator('.blog-grid .blog-card:visible').count(),12);
+      assert.equal(await page.locator('.blog-card-foot img').count(),3);
       for(const cat of ['school','care','home','time']){
         await page.locator('[data-show-category="'+cat+'"]').press('Enter');
         assert.equal(await page.locator('.blog-card:visible').count(),3);
@@ -38,6 +40,19 @@ const {chromium} = require('playwright');
       const urls=await page.locator('.blog-card h2 a').evaluateAll(els=>els.map(e=>e.href));
       for(const url of urls){
         assert.equal((await page.goto(url)).status(),200);
+        const story=page.locator('.blog-article');
+        assert.doesNotMatch(await story.innerText(),oldCaption);
+        assert.equal(await story.locator('time').count(),1);
+        const photo=story.locator('.blog-story-photo');
+        if(await photo.count()){
+          const image=await photo.evaluate(async img=>{await img.decode(); return {url:img.currentSrc,alt:img.alt,
+              actual:img.getBoundingClientRect().width,available:img.parentElement.clientWidth};});
+          assert.equal(new URL(image.url).origin,origin); assert.ok(image.alt.trim());
+          assert.equal(await page.locator('meta[property="og:image:alt"]').getAttribute('content'),image.alt);
+          assert.ok(image.actual>0 && image.actual<=image.available+1);
+          assert.match(new URL(image.url).pathname, /^\/assets\/blog\/photos\/.+-480\.webp$/);
+          illustrated++;
+        }
         const sections=await page.locator('.blog-body h2').count();
         assert.ok(sections >= 2);
         assert.equal(await page.locator('.blog-toc a').count(),sections);
@@ -48,9 +63,15 @@ const {chromium} = require('playwright');
         assert.equal(overflow,0,'Mobile overflow at '+url);
       }
     }
+    assert.equal(illustrated,15);
     await page.setViewportSize({width:1280,height:850});
     await page.goto(origin+'/blog/');
     await page.locator('.blog-card').last().locator('a').click();
+    const desktop=await page.locator('.blog-masthead-illustrated').evaluate(async node=>{
+      const img=node.querySelector('img'); await img.decode();
+      const a=img.getBoundingClientRect(), b=node.querySelector('h1').getBoundingClientRect();return a.left>=b.right-1;
+    });
+    assert.equal(desktop,true,'Photo should sit beside the headline at desktop width');
     const expected=await page.locator('link[hreflang="pl"]').getAttribute('href');
     await page.locator('details.language-switcher summary').click();
     await page.locator('details.language-switcher a[hreflang="pl"]').click();
@@ -65,7 +86,9 @@ const {chromium} = require('playwright');
     assert.equal(await plain.locator('.blog-card:visible').count(),12);
     assert.equal(await plain.locator('.blog-filter:visible').count(),0);
     await plain.locator('.blog-card a').first().click(); assert.equal(await plain.locator('.blog-body h2').count(),3);
+    await plain.goto(origin+'/de/blog/'); await plain.locator('.blog-card').last().locator('a').click();
+    assert.ok(await plain.locator('.blog-story-photo').evaluate(async img=>{await img.decode();return img.complete && img.naturalWidth>0}));
     assert.deepEqual(errors,[]);
-    console.log('Blog browser PASS: homepage entry, 5 archives × 4 keyboard filters and reset, 60 mobile articles, same-story language switching, TOC, related/archive links and no-JS access.');
+    console.log('Blog browser PASS: homepage entry, 5 archives × 4 keyboard filters and reset, 60 mobile articles (15 decoded local photos, no preparation captions), desktop photo layout, same-story language switching, TOC, related/archive links and no-JS access.');
   } finally { if(browser) await browser.close(); server.kill(); }
 })().catch(err=>{console.error(err);process.exitCode=1;});
